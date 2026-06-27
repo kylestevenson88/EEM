@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vodka — EEM Thai BBQ Spirit Guide</title>
+<meta name="description" content="Vodka Spirit Guide — EEM Thai BBQ, Portland">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 220px !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 230px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #bcd9f0 0%, #8ab8e0 35%, #4f86b8 70%, #2a5a8a 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(42,90,138,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Lineup table */
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+  }
+
+  .build-col-head {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .lineup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .lineup-table th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b09070;
+    font-weight: 500;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #f0e8d8;
+  }
+
+  .lineup-table th.num, .lineup-table td.num { text-align: right; }
+
+  .lineup-table tr.row { border-bottom: 1px solid #f0e8d8; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 7px 6px 7px 0; vertical-align: middle; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .lineup-table .vbase {
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+  }
+
+  .lineup-table .vflavor {
+    color: #3a2a1a;
+    font-weight: 500;
+  }
+
+  .lineup-table .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0374a;
+  }
+
+  /* Use-case section */
+  .prep-section {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+
+  .prep-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+
+
+  @page { size: Letter; margin: 0; }
+
+  @media print {
+    html, body {
+      width: 8.5in;
+      min-height: 11in;
+      background: #fdf8f0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .card {
+      width: 100% !important;
+      max-width: none !important;
+      min-height: 11in;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 14px 38px 10px !important;
+    }
+
+    .top-section {
+      display: grid !important;
+      grid-template-columns: 285px 1fr !important;
+      margin: 0 38px !important;
+      min-height: 230px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .photo-pane {
+      min-height: 230px !important;
+    }
+
+    .info-pane {
+      border-left: 1px solid #e8dece !important;
+      border-top: 0 !important;
+    }
+
+    .build-section {
+      margin: 12px 38px 0 !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .prep-section {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr 1fr !important;
+      margin: 12px 38px 0 !important;
+      gap: 12px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .digital-footer {
+      padding: 12px 14px !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Vodka <em>101</em></div>
+    <div class="glass-badge">Spirit Guide</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Clean &amp; Versatile</div>
+      <div class="photo-hint">Cartoon</div>
+      <!-- Cartoon vodka bottle & glass -->
+      <svg width="180" height="200" viewBox="0 0 220 220">
+        <!-- Ice cubes floating -->
+        <rect x="18" y="40" width="20" height="20" rx="3" fill="#fff" opacity="0.5" transform="rotate(-12,28,50)"/>
+        <rect x="170" y="150" width="18" height="18" rx="3" fill="#fff" opacity="0.5" transform="rotate(10,179,159)"/>
+        <!-- Bottle -->
+        <rect x="78" y="30" width="20" height="18" rx="3" fill="#e8f3fb"/>
+        <rect x="68" y="46" width="40" height="120" rx="10" fill="#eef7fd" stroke="#c9e3f5" stroke-width="2"/>
+        <!-- Label -->
+        <rect x="74" y="86" width="28" height="40" rx="4" fill="#c0374a"/>
+        <text x="88" y="103" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#fdf8f0" text-anchor="middle">EEM</text>
+        <text x="88" y="116" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1.5" fill="#fdf8f0" text-anchor="middle">VODKA</text>
+        <!-- Bottle cap -->
+        <rect x="80" y="22" width="16" height="10" rx="2" fill="#e8a020"/>
+        <!-- Cartoon face on bottle -->
+        <circle cx="80" cy="68" r="3" fill="#2a1a0e"/>
+        <circle cx="96" cy="68" r="3" fill="#2a1a0e"/>
+        <path d="M80 76 Q88 82 96 76" stroke="#2a1a0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Sparkle marks -->
+        <path d="M50 60 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.7"/>
+        <path d="M155 95 l3 -7 l3 7 l-3 7 z" fill="#fff" opacity="0.7"/>
+        <path d="M140 50 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.6"/>
+        <!-- Martini glass -->
+        <polygon points="130,150 175,150 154,180 154,180" fill="none"/>
+        <polygon points="128,150 178,150 153,182" fill="#eef7fd" stroke="#c9e3f5" stroke-width="2"/>
+        <polygon points="134,154 172,154 153,176" fill="#bcd9f0" opacity="0.7"/>
+        <rect x="151" y="182" width="4" height="22" fill="#eef7fd" stroke="#c9e3f5" stroke-width="1.5"/>
+        <rect x="138" y="204" width="30" height="4" rx="2" fill="#eef7fd" stroke="#c9e3f5" stroke-width="1.5"/>
+        <!-- Olive on pick -->
+        <circle cx="153" cy="160" r="4" fill="#5c7a3a"/>
+        <line x1="153" y1="160" x2="165" y2="148" stroke="#9a7a50" stroke-width="1.5"/>
+        <!-- Lemon twist near bottle -->
+        <path d="M40 130 q10 -6 20 0 q-10 6 -20 0 z" fill="#e8a020" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Team</div>
+        <p class="desc">Vodka is a neutral spirit — distilled until it's nearly free of flavor and aroma, made from grain, potatoes, or sometimes other bases like grapes. Because it's so clean, it's the most versatile spirit behind the bar: it carries other flavors instead of fighting them, which is why it shows up in everything from a simple soda to a stirred martini.</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-blue">Neutral</span>
+          <span class="pill p-blue">Clean</span>
+          <span class="pill p-amber">Grain-Based</span>
+          <span class="pill p-amber">Potato-Based</span>
+          <span class="pill p-red">Mixable</span>
+        </div>
+        <p class="sub-note">Great for: guests who say "I don't really like a strong taste" · clean &amp; simple drinkers</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lineup -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Our Lineup</div>
+      <div class="sec-head" style="margin:0;">Vodka, by the Glass</div>
+    </div>
+
+    <table class="lineup-table">
+      <tr>
+        <th style="width:46%;">Vodka</th>
+        <th>Flavor Notes</th>
+        <th class="num">Price</th>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Lewis &amp; Clark</span><span class="vtag">Well</span><br><span class="vbase">Grain · Oregon</span></td>
+        <td class="vflavor">Clean, neutral, smooth</td>
+        <td class="num price">$9</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Timberline</span><br><span class="vbase">Grain · Oregon</span></td>
+        <td class="vflavor">Soft, mellow, easy</td>
+        <td class="num price">$9</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Ketel One</span><br><span class="vbase">Wheat · Netherlands</span></td>
+        <td class="vflavor">Crisp, mineral, dry</td>
+        <td class="num price">$10</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Tito's</span><br><span class="vbase">Corn · Texas</span></td>
+        <td class="vflavor">Smooth, slightly sweet</td>
+        <td class="num price">$10</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Luksusowa</span><br><span class="vbase">Potato · Poland</span></td>
+        <td class="vflavor">Rich, creamy, round</td>
+        <td class="num price">$10</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Grey Goose</span><br><span class="vbase">Wheat · France</span></td>
+        <td class="vflavor">Silky, delicate, floral</td>
+        <td class="num price">$11</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Use Cases -->
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Everyday Pours</div>
+      <ul class="prep-list">
+        <li>Vodka Soda — Lewis &amp; Clark or Timberline keep it light on the wallet</li>
+        <li>Vodka Tonic — same idea, a little more bitterness</li>
+        <li>Mules — grain vodkas hold up well against ginger beer</li>
+      </ul>
+    </div>
+    <div class="prep-card">
+      <div class="prep-title">Martini Territory</div>
+      <ul class="prep-list">
+        <li>Ketel One — classic, dry, mineral backbone</li>
+        <li>Grey Goose — softer, floral, great for guests who want "smooth"</li>
+        <li>Luksusowa — for guests who like a richer, rounder mouthfeel</li>
+      </ul>
+    </div>
+    <div class="prep-card">
+      <div class="prep-title">Talking Points</div>
+      <ul class="prep-list">
+        <li>"Neutral" doesn't mean flavorless — base ingredient still shapes texture</li>
+        <li>Potato vodkas (Luksusowa) tend to feel heavier/creamier</li>
+        <li>When in doubt, Tito's is the friendly, familiar choice</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

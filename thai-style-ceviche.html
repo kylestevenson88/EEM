@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thai-Style Ceviche - EEM Thai BBQ</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .card {
+    width: 8.5in;
+    height: 11in;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-bar { height: 5px; background: #c0374a; flex: 0 0 auto; }
+  .accent-bar { height: 3px; background: #e8a020; flex: 0 0 auto; }
+
+  .header {
+    padding: 13px 34px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .title-cluster { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .dish-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 31px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.05;
+  }
+
+  .title-pills { display: flex; gap: 5px; align-items: center; }
+
+  .title-pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1a5c35;
+    background: #ddf0e4;
+    white-space: nowrap;
+  }
+
+  .price-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .allergen-bar {
+    margin: 0 34px 8px;
+    border: 1px solid #c0374a;
+    border-radius: 8px;
+    padding: 6px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .allergen-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    margin-right: 4px;
+  }
+
+  .allergen-tag {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8b1a2a;
+    background: #f5dade;
+    border-radius: 20px;
+    padding: 2px 7px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 34px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 200px;
+    flex: 0 0 auto;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #062632 0%, #0f586b 54%, #06232e 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    overflow: hidden;
+  }
+
+  .photo-pane svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(5,45,58,0.9);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 2px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #3a2a1a;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 8.6px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .p-red    { background: #f5dade; color: #8b1a2a; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-green  { background: #ddf0e4; color: #1a5c35; }
+  .p-blue   { background: #dde8f5; color: #1a3a6e; }
+  .p-purple { background: #ecddf5; color: #4a1a6e; }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  .section-box {
+    margin: 8px 34px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 10px 21px 11px;
+    flex: 0 0 auto;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+  .knowledge p {
+    font-size: 11.3px;
+    color: #2a1a0a;
+    line-height: 1.58;
+  }
+
+  .knowledge em {
+    display: block;
+    font-size: 9.2px;
+    color: #b09070;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+
+  .callout {
+    background: #fdf3e0;
+    border: 1px solid #f0d8a0;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .callout p,
+  .callout li {
+    font-size: 10px;
+    color: #2a1a0a;
+    line-height: 1.45;
+  }
+
+  .callout ul { list-style: none; }
+  .callout li { padding: 2px 0 2px 13px; position: relative; }
+  .callout li::before { content: '·'; position: absolute; left: 0; color: #e8a020; font-weight: 700; }
+
+  .prep-section {
+    margin: 8px 34px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 9px 12px 10px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.33;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+    font-size: 9.5px;
+    top: 3px;
+  }
+
+  .small-note {
+    font-size: 9px;
+    color: #b09070;
+    font-style: italic;
+    line-height: 1.35;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #eee3d4;
+  }
+
+  .mods-section {
+    margin: 8px 34px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 10px 21px 11px;
+    flex: 0 0 auto;
+  }
+
+  .mods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; margin-top: 7px; }
+
+  .mod-type {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .mod-item {
+    font-size: 10.5px;
+    color: #3a2a1a;
+    padding: 3px 0;
+    border-bottom: 1px solid #f5ede0;
+    line-height: 1.35;
+  }
+
+  .mod-item:last-child { border-bottom: none; }
+
+  .qr-section {
+    margin: 8px 34px 8px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 7px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+  }
+
+  .qr-sq {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 9.8px; color: #5a4020; line-height: 1.45; }
+  .qr-copy strong { display: block; font-size: 10.2px; font-weight: 700; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { flex: 1; min-height: 0; }
+  .bottom-accent { height: 3px; background: #e8a020; flex: 0 0 auto; }
+  .bottom-bar { height: 5px; background: #c0374a; flex: 0 0 auto; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 8px 14px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+    flex: 0 0 auto;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="title-cluster">
+      <div class="dish-name">Thai-Style Ceviche</div>
+      <div class="title-pills">
+        <span class="title-pill">Gluten Free</span>
+      </div>
+    </div>
+    <div class="price-badge">Dinner Only · $17.5</div>
+  </div>
+
+  <div class="allergen-bar">
+    <span class="allergen-label">Allergens ·</span>
+    <span class="allergen-tag">Seafood</span>
+    <span class="allergen-tag">Allium</span>
+    <span class="allergen-tag">Citrus</span>
+    <span class="allergen-tag">Cilantro</span>
+    <span class="allergen-tag">Nightshades</span>
+    <span class="allergen-tag">Soybean Oil</span>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <svg viewBox="0 0 285 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="285" height="200" fill="#06232e"/>
+        <ellipse cx="142" cy="137" rx="126" ry="70" fill="#0f586b" opacity="0.62"/>
+        <ellipse cx="142" cy="170" rx="105" ry="24" fill="#b8c8c0"/>
+        <ellipse cx="142" cy="166" rx="105" ry="22" fill="#e7efe8"/>
+        <ellipse cx="142" cy="162" rx="95" ry="18" fill="#f8f6eb"/>
+        <ellipse cx="142" cy="164" rx="104" ry="22" fill="none" stroke="#b9b78e" stroke-width="1.4"/>
+        <!-- yuzu nam jim pool -->
+        <ellipse cx="143" cy="151" rx="78" ry="15" fill="#e6bd43" opacity="0.62"/>
+        <ellipse cx="140" cy="150" rx="65" ry="12" fill="#d6a42e" opacity="0.36"/>
+        <!-- kanpachi slices -->
+        <ellipse cx="96" cy="142" rx="32" ry="11" fill="#f2dfc9" transform="rotate(-18,96,142)"/>
+        <ellipse cx="96" cy="139" rx="28" ry="8" fill="#fff2de" transform="rotate(-18,96,139)" opacity="0.9"/>
+        <ellipse cx="123" cy="134" rx="35" ry="12" fill="#f2dfc9" transform="rotate(-6,123,134)"/>
+        <ellipse cx="123" cy="131" rx="30" ry="9" fill="#fff2de" transform="rotate(-6,123,131)" opacity="0.9"/>
+        <ellipse cx="153" cy="134" rx="35" ry="12" fill="#f2dfc9" transform="rotate(6,153,134)"/>
+        <ellipse cx="153" cy="131" rx="30" ry="9" fill="#fff2de" transform="rotate(6,153,131)" opacity="0.9"/>
+        <ellipse cx="184" cy="142" rx="33" ry="11" fill="#f2dfc9" transform="rotate(18,184,142)"/>
+        <ellipse cx="184" cy="139" rx="28" ry="8" fill="#fff2de" transform="rotate(18,184,139)" opacity="0.9"/>
+        <ellipse cx="140" cy="150" rx="34" ry="11" fill="#f3ddc4" transform="rotate(1,140,150)"/>
+        <ellipse cx="140" cy="147" rx="29" ry="8" fill="#fff2de" transform="rotate(1,140,147)" opacity="0.9"/>
+        <!-- cucumber and shallot -->
+        <rect x="87" y="123" width="8" height="8" rx="2" fill="#8ac07b" transform="rotate(20,91,127)"/>
+        <rect x="115" y="121" width="8" height="8" rx="2" fill="#87bd79" transform="rotate(-14,119,125)"/>
+        <rect x="172" y="122" width="8" height="8" rx="2" fill="#8ac07b" transform="rotate(18,176,126)"/>
+        <rect x="197" y="132" width="8" height="8" rx="2" fill="#87bd79" transform="rotate(-18,201,136)"/>
+        <circle cx="109" cy="128" r="2.4" fill="#b76b79"/>
+        <circle cx="146" cy="121" r="2.2" fill="#b76b79"/>
+        <circle cx="177" cy="132" r="2.1" fill="#b76b79"/>
+        <circle cx="132" cy="156" r="2" fill="#b76b79"/>
+        <!-- chili and black garlic -->
+        <circle cx="125" cy="124" r="2.2" fill="#c0374a"/>
+        <circle cx="158" cy="122" r="2.1" fill="#c0374a"/>
+        <circle cx="191" cy="129" r="1.9" fill="#c0374a"/>
+        <circle cx="103" cy="135" r="1.8" fill="#c0374a"/>
+        <ellipse cx="116" cy="151" rx="4.6" ry="2.8" fill="#271a11" opacity="0.92"/>
+        <ellipse cx="167" cy="149" rx="4.6" ry="2.8" fill="#271a11" opacity="0.92"/>
+        <!-- micro cilantro -->
+        <path d="M96 116 Q89 104 98 97 Q107 107 96 116Z" fill="#66a84f"/>
+        <path d="M201 120 Q211 108 203 100 Q192 110 201 120Z" fill="#66a84f"/>
+        <path d="M145 111 Q138 98 147 91 Q156 103 145 111Z" fill="#75b75d"/>
+        <circle cx="121" cy="114" r="2" fill="#72b65b"/>
+        <circle cx="163" cy="113" r="2" fill="#72b65b"/>
+        <circle cx="185" cy="116" r="1.8" fill="#72b65b"/>
+        <path d="M88 152 Q114 146 144 147 Q173 148 199 142" stroke="#f6d865" stroke-width="1.7" fill="none" opacity="0.45"/>
+        <path d="M103 149 Q127 143 155 145" stroke="#fff3c5" stroke-width="1" fill="none" opacity="0.35"/>
+      </svg>
+      <div class="float-tag">Kanpachi · 2oz · 5 pcs</div>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Delicate slices of Hawaiian kanpachi cured in a bright, herbaceous yuzu nam jim. Black garlic, salted cucumber, and micro cilantro round out each bite with depth, freshness, and Thai soul."</p>
+      </div>
+      <div class="divider-h"></div>
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-blue">Citrusy &amp; Bright</span>
+          <span class="pill p-green">Fresh Herb</span>
+          <span class="pill p-amber">Yuzu &amp; Lime</span>
+          <span class="pill p-purple">Umami Depth</span>
+          <span class="pill p-red">Allium</span>
+          <span class="pill p-amber">Mild Heat</span>
+          <span class="pill p-green">Crisp Cucumber</span>
+        </div>
+      </div>
+      <div class="divider-h"></div>
+      <div>
+        <div class="sec-eyebrow">Dietary Notes</div>
+        <div class="pills">
+          <span class="pill p-green">Gluten Free</span>
+          <span class="pill p-green">Dairy Free</span>
+          <span class="pill p-green">Egg Free</span>
+          <span class="pill p-green">Nut Free</span>
+          <span class="pill p-green">Shellfish Free</span>
+          <span class="pill p-green">Sesame Free</span>
+          <span class="pill p-green">Mushroom Free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box two-col">
+    <div class="knowledge">
+      <div class="sec-eyebrow">Know the Dish</div>
+      <div class="sec-head">Why this ceviche works</div>
+      <p>Hawaiian kanpachi gets a bright cure from yuzu nam jim - yuzu, lime, orange juice, fish sauce, sugar, Thai chili, galangal, garlic, and cilantro. Black garlic brings deep molasses-like umami, while salted cucumber keeps the dish crisp and refreshing.</p>
+      <em>Great for raw fish lovers, light starters, citrus-forward palates, and pescatarians.</em>
+    </div>
+    <div class="callout">
+      <div class="sec-eyebrow" style="color:#c0374a;">Guest Navigation</div>
+      <ul>
+        <li><strong>Raw fish:</strong> Hawaiian kanpachi, served raw - always flag when asked.</li>
+        <li><strong>Not vegetarian:</strong> yuzu nam jim contains fish sauce.</li>
+        <li><strong>Spice level:</strong> mild heat from Thai chili, more bright than hot.</li>
+        <li><strong>Dinner only:</strong> do not ring for lunch service.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Plate Build</div>
+      <ul class="prep-list">
+        <li data-n="·">Yuzu nam jim - bright ceviche liquid placed as the base</li>
+        <li data-n="·">Kanpachi - 2oz per order, 5 pieces, served raw</li>
+        <li data-n="·">Brunoise shallot - folded into yuzu nam jim</li>
+        <li data-n="·">Salted cucumber - small dice for crunch and balance</li>
+        <li data-n="·">Black garlic - dots or smear for sweet-savory depth</li>
+        <li data-n="·">Micro cilantro - finished on top</li>
+      </ul>
+      <p class="small-note">Bright, tart, herbaceous, gently spicy - built around clean fish and deep umami contrast.</p>
+    </div>
+
+    <div class="prep-card">
+      <div class="prep-title">Prep Notes</div>
+      <ul class="prep-list">
+        <li data-n="·"><strong>Yuzu nam jim:</strong> yuzu, lime juice, orange juice, fish sauce, sugar, Thai chili, galangal, garlic, cilantro</li>
+        <li data-n="·"><strong>Black garlic:</strong> black garlic and salt - deep, sweet, molasses-like umami</li>
+        <li data-n="·"><strong>Salted cucumber:</strong> Persian cucumber, small dice, salted to draw moisture, then patted dry</li>
+        <li data-n="·"><strong>Brunoise shallot:</strong> finely diced and folded into the yuzu nam jim</li>
+      </ul>
+      <p class="small-note">Allergens: seafood, allium, citrus, cilantro, nightshades, and soybean oil.</p>
+    </div>
+  </div>
+
+  <div class="mods-section">
+    <div class="sec-eyebrow" style="margin-bottom:2px;">Approved Modifications</div>
+    <div class="mods-grid">
+      <div>
+        <div class="mod-type">No ·</div>
+        <div class="mod-item">Micro cilantro</div>
+      </div>
+      <div>
+        <div class="mod-type">On the Side ·</div>
+        <div class="mod-item">Micro cilantro</div>
+      </div>
+    </div>
+    <p class="small-note">Gluten free as written. No substitutions beyond approved mods.</p>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="38" height="38" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>The Thai-Style Ceviche Process: Prep, Plating, and Service Notes</strong>
+      Scan for the full walkthrough video. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

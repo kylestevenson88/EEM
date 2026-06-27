@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Silk Stocking — EEM Thai BBQ</title>
+<meta name="description" content="Black Silk Stocking cocktail — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page { size: Letter; margin: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: #fdf8f0;
+    margin: 0;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    min-height: 100vh;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 240px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #eee3d4; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 16px !important;
+      margin-right: 16px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 10px 38px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #1a1a1a; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    margin: 0 38px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 40%, #0d0d0d 75%, #000 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 240px;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(192,55,74,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 2px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 3px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+  .p-dark  { background: #e0dde8; color: #2a1a4e; }
+
+  .sub-note {
+    font-size: 9px;
+    color: #9a7a50;
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  .build-section {
+    margin: 8px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 10px 22px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+
+  }
+
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .build-table tr { border-bottom: 1px solid #f0e8d8; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 4px 0; vertical-align: top; }
+
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 68px;
+  }
+
+  .build-table .ing { color: #2a1a0a; }
+
+  .build-table .note-row td {
+    color: #b09070;
+    font-size: 9px;
+    font-style: italic;
+    padding: 1px 0 3px;
+  }
+
+  .prep-section {
+    margin: 8px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 8px;
+    padding: 9px 11px 11px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  /* Secret Serendipity style: red quantity + ingredient table */
+  .prep-ing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5px;
+  }
+  .prep-ing-table tr { border-bottom: 1px solid #f5ede0; }
+  .prep-ing-table tr:last-child { border-bottom: none; }
+  .prep-ing-table td { padding: 3px 0; vertical-align: top; font-size: 10px; }
+  .prep-ing-table .pm {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 38px;
+    padding-right: 4px;
+    white-space: nowrap;
+  }
+  .prep-ing-table .pi { color: #2a1a0a; line-height: 1.45; }
+
+  .prep-steps-head {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin: 5px 0 3px;
+    padding-top: 4px;
+    border-top: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.55;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 500;
+    font-size: 9px;
+    top: 5px;
+  }
+
+  .prep-list li.warn { color: #c0374a; font-weight: 500; }
+  .prep-list li.warn::before { color: #c0374a; }
+
+  .change-note {
+    color: #b09070;
+    font-style: italic;
+    font-size: 9px;
+  }
+
+  .qr-section {
+    margin: 8px 38px 10px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+  }
+
+  .qr-sq {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: #1a1a1a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10px; color: #5a4020; line-height: 1.55; }
+  .qr-copy strong { display: block; font-size: 10.5px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; flex-shrink: 0; }
+  .bottom-bar { height: 5px; background: #c0374a; flex-shrink: 0; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 8px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Black <em>Silk</em> Stocking</div>
+    <div class="glass-badge">Ice-Cold Coupe</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Toasted Coconut Crown</div>
+      <div class="photo-hint">Insert photo</div>
+      <svg width="120" height="232" viewBox="0 0 150 290">
+        <ellipse cx="75" cy="90" rx="58" ry="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+        <path d="M18 92 Q18 160 75 165 Q132 160 132 92 Z" fill="#1a0d05" opacity="0.92"/>
+        <ellipse cx="75" cy="92" rx="57" ry="16" fill="#e8dfd0" opacity="0.95"/>
+        <circle cx="55" cy="90" r="5" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="70" cy="88" r="7" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="85" cy="91" r="5" fill="rgba(255,255,255,0.38)"/>
+        <circle cx="95" cy="89" r="4" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="63" cy="93" r="4" fill="rgba(255,255,255,0.28)"/>
+        <ellipse cx="65" cy="88" rx="6" ry="2" fill="#c8a050" opacity="0.8" transform="rotate(-15,65,88)"/>
+        <ellipse cx="80" cy="86" rx="5" ry="1.5" fill="#b08030" opacity="0.75" transform="rotate(20,80,86)"/>
+        <ellipse cx="90" cy="90" rx="4" ry="1.5" fill="#d4aa60" opacity="0.7" transform="rotate(-5,90,90)"/>
+        <ellipse cx="72" cy="92" rx="4" ry="1.5" fill="#c0902a" opacity="0.65" transform="rotate(30,72,92)"/>
+        <rect x="72" y="165" width="6" height="78" rx="3" fill="rgba(255,255,255,0.25)"/>
+        <ellipse cx="75" cy="244" rx="30" ry="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M18 90 Q20 75 75 72 Q130 75 132 90" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Our take on the espresso martini — rich coconut cold brew meets coffee and orange liqueur, velvet-smooth vodka, and a whisper of vanilla. Bold, silky, and just a little addictive."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-dark">Coffee &amp; Espresso</span>
+          <span class="pill p-amber">Toasted Coconut</span>
+          <span class="pill p-amber">Vanilla</span>
+          <span class="pill p-amber">Brown Sugar</span>
+          <span class="pill p-red">Orange</span>
+          <span class="pill p-blue">Vodka</span>
+          <span class="pill p-dark">Rich &amp; Silky</span>
+        </div>
+        <p class="sub-note">Great for: espresso martini fans · dessert-curious · after-dinner · coffee lovers · non-whiskey drinkers</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Build Spec -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink</div>
+      <div class="sec-head" style="margin:0;">Method: Shake with Ice · Double Strain · Ice-Cold Coupe</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas">3 dashes</td>
+        <td class="ing">Fee Foam (egg white alternative)</td>
+      </tr>
+      <tr>
+        <td class="meas">3 oz</td>
+        <td class="ing">Batch Blend</td>
+      </tr>
+      <tr>
+        <td class="meas">1 oz</td>
+        <td class="ing">Coconut cold brew</td>
+      </tr>
+      <tr>
+        <td class="meas">1 oz</td>
+        <td class="ing">Brown sugar simple syrup (2:1)</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— shake with ice to activate foam —</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— double strain into ice-cold coupe —</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— let settle like a Guinness, foam crown will rise —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9px; color:#b09070; font-weight:400;">garnish</td>
+        <td class="ing">Small pinch of toasted coconut flakes on foam</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:10.5px; color:#3a2a1a; line-height:1.65;">
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Shake <em>hard</em> — the Fee Foam needs aggressive agitation to build the crown.</li>
+        <li style="padding:4px 0 4px 14px; position:relative;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Give it a moment after straining — the foam will bloom up like a Guinness pour. Garnish once settled.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Prep Specs -->
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Coconut Cold Brew</div>
+      <table class="prep-ing-table">
+        <tr><td class="pm">4.5 cups</td><td class="pi">Ground coffee</td></tr>
+        <tr><td class="pm">4.5 cups</td><td class="pi">Toasted coconut flakes <span class="change-note">(from kitchen)</span></td></tr>
+        <tr><td class="pm">4.5 L</td><td class="pi">Coconut water</td></tr>
+      </table>
+      <div class="prep-steps-head">Steps</div>
+      <ol class="prep-list">
+        <li data-n="1.">Combine all three in a container.</li>
+        <li data-n="2.">Steep for 24 hours.</li>
+        <li data-n="3.">Strain through a coffee cone filter.</li>
+        <li data-n="4.">Bottle, label, and date. Refrigerate.</li>
+        <li data-n="⚠" class="warn">Good for 7 days.</li>
+      </ol>
+    </div>
+    <div class="prep-card">
+      <div class="prep-title">Brown Sugar Syrup (2:1)</div>
+      <table class="prep-ing-table">
+        <tr><td class="pm">4 bags</td><td class="pi">Brown sugar</td></tr>
+        <tr><td class="pm">32 oz</td><td class="pi">Water</td></tr>
+      </table>
+      <div class="prep-steps-head">Steps</div>
+      <ol class="prep-list">
+        <li data-n="1.">Using induction burner and pot, bring water to a boil.</li>
+        <li data-n="2.">Add 4 bags of brown sugar. Stir until fully dissolved.</li>
+        <li data-n="3.">Remove from heat and allow to cool completely.</li>
+        <li data-n="4.">Bottle, label, and date.</li>
+      </ol>
+    </div>
+    <div class="prep-card">
+      <div class="prep-title">Batch Blend</div>
+      <table class="prep-ing-table">
+        <tr><td class="pm">3 L</td><td class="pi">Lewis &amp; Clark Vodka</td></tr>
+        <tr><td class="pm">2 L</td><td class="pi">Coffee Liqueur</td></tr>
+        <tr><td class="pm">1 L</td><td class="pi">Licor 43</td></tr>
+      </table>
+      <div class="prep-steps-head">Steps</div>
+      <ol class="prep-list">
+        <li data-n="1.">Combine all in a large container.</li>
+        <li data-n="2.">Stir well to fully incorporate.</li>
+        <li data-n="3.">Bottle for service, label, and store.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="38" height="38" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Prep Video — Watch Before Your First Build</strong>
+      Scan to watch the full walkthrough: the drink being made start to finish, making the coconut cold brew, and preparing the brown sugar syrup. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

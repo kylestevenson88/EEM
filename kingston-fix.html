@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kingston Fix — EEM Thai BBQ</title>
+<meta name="description" content="Kingston Fix frozen cocktail — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media print {
+    html, body { padding: 0 !important; margin: 0 !important; background: #fdf8f0 !important; }
+    .card { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; }
+    @page { size: Letter; margin: 0; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #eee3d4; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .allergy-banner, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 14px 38px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── Allergy Banner ── */
+  .allergy-banner {
+    margin: 0 38px 10px;
+    background: #fff5f0;
+    border: 1.5px solid #e87040;
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .allergy-icon {
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .allergy-text {
+    font-size: 9px;
+    line-height: 1.45;
+    color: #5a2010;
+  }
+
+  .allergy-text strong {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #c0374a;
+    margin-bottom: 1px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 415px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #f5c842 0%, #e8821a 35%, #c0374a 65%, #6b1530 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 415px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(192,55,74,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+  .p-gold  { background: #fef3d0; color: #6a4200; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* ── Batch Build (full-width, 3-col ingredients) ── */
+  .batch-section {
+    margin: 10px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 11px 24px 12px;
+  }
+
+  .batch-head {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .batch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+
+  .batch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .batch-table tr { border-bottom: 1px solid #f0e8d8; }
+  .batch-table tr:last-child { border-bottom: none; }
+  .batch-table td { padding: 4px 0; vertical-align: top; }
+
+  .batch-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 62px;
+  }
+
+  .batch-table .ing { color: #2a1a0a; }
+
+  .batch-table .note-row td {
+    color: #b09070;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+
+  .batch-total-row {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #eee3d4;
+    font-size: 9.5px;
+    color: #9a7a50;
+    display: flex;
+    gap: 18px;
+  }
+
+  .batch-total-row strong { color: #c0374a; }
+
+  /* ── Prep Section ── */
+  .prep-section {
+    margin: 8px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 13px 16px 14px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 4px 0 4px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 500;
+    font-size: 9.5px;
+    top: 5px;
+  }
+
+  .change-note {
+    color: #b09070;
+    font-style: italic;
+    font-size: 9.5px;
+  }
+
+  /* ── QR Section ── */
+  .qr-section {
+    margin: 10px 38px 16px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qr-sq {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10px; color: #5a4020; line-height: 1.5; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Kingston <em>Fix</em></div>
+    <div class="glass-badge">Frozen · Frosty Winchester Glass</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Frozen · Slushy Machine</div>
+      <div class="photo-hint">Insert photo</div>
+      <!-- Frozen drink illustration -->
+      <svg width="140" height="288" viewBox="0 0 150 300">
+        <!-- Winchester/pint glass shape -->
+        <path d="M38 55 L28 270 L122 270 L112 55 Z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+        <!-- Frozen slush fill -->
+        <path d="M40 90 L30 268 L120 268 L110 90 Z" fill="#f5c030" opacity="0.55"/>
+        <path d="M40 90 L30 200 L120 200 L110 90 Z" fill="#e87820" opacity="0.6"/>
+        <!-- frost/ice texture lines -->
+        <line x1="45" y1="120" x2="60" y2="140" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <line x1="95" y1="130" x2="108" y2="155" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <line x1="50" y1="170" x2="70" y2="185" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <!-- ice crystals -->
+        <circle cx="55" cy="145" r="4" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="100" cy="160" r="3" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="70" cy="200" r="5" fill="rgba(255,255,255,0.22)"/>
+        <!-- straw -->
+        <rect x="108" y="30" width="5" height="190" rx="2" fill="rgba(255,255,255,0.6)"/>
+        <!-- lime wheel garnish -->
+        <circle cx="95" cy="52" r="18" fill="#4ab040" opacity="0.9"/>
+        <circle cx="95" cy="52" r="14" fill="#6acc58" opacity="0.7"/>
+        <circle cx="95" cy="52" r="7" fill="#b8f090" opacity="0.5"/>
+        <line x1="95" y1="34" x2="95" y2="70" stroke="#3a8030" stroke-width="1" opacity="0.6"/>
+        <line x1="77" y1="52" x2="113" y2="52" stroke="#3a8030" stroke-width="1" opacity="0.6"/>
+        <line x1="82" y1="39" x2="108" y2="65" stroke="#3a8030" stroke-width="0.8" opacity="0.5"/>
+        <line x1="108" y1="39" x2="82" y2="65" stroke="#3a8030" stroke-width="0.8" opacity="0.5"/>
+        <!-- frost on glass exterior -->
+        <path d="M38 55 L28 270 L122 270 L112 55 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"A frosty tropical escape — lush mango meets the warm punch of overproof rum and cachaça, mellowed by toasty hazelnut and a bright squeeze of lime. Slushy, bold, and impossibly refreshing."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-amber">Mango</span>
+          <span class="pill p-amber">Tropical</span>
+          <span class="pill p-gold">Hazelnut</span>
+          <span class="pill p-green">Citrus</span>
+          <span class="pill p-green">Lime</span>
+          <span class="pill p-red">Overproof Rum</span>
+          <span class="pill p-blue">Earthy &amp; Nutty</span>
+          <span class="pill p-amber">Frozen</span>
+        </div>
+        <p class="sub-note" style="margin-top:2px;">Great for: frozen drink lovers · rum fans · mango-forward seekers</p>
+        <div class="allergy-banner" style="margin: 6px 0 0; padding: 6px 10px;">
+          <div class="allergy-icon">⚠️</div>
+          <div class="allergy-text">
+            <strong>Tree Nut Allergy Alert — Contains Hazelnut &amp; Walnut</strong>
+            Frangelico (hazelnut) and Nonino Green Walnut Liqueur are both tree nuts. If a guest mentions any tree nut or nut allergy — even if they don't name these specifically — do not serve this drink.
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Service Note</div>
+        <p class="sub-note" style="font-size:9.5px; color:#5a3a1a; margin-top:2px;">Served frozen straight from the slushy machine hopper. Should flow like a thick slurpee, not pour liquid or stand solid. Serve in a frosty winchester glass. Keep glasses in the freezer.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch Build Spec -->
+  <div class="batch-section">
+    <div class="batch-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Batch Spec</div>
+      <div class="sec-head" style="margin:0;">Method: Combine · Blend · Split into Two Containers · Load Hopper</div>
+    </div>
+
+    <div class="batch-grid">
+      <table class="batch-table">
+        <tr>
+          <td class="meas">2 L</td>
+          <td class="ing">Cachaça</td>
+        </tr>
+        <tr>
+          <td class="meas">1 L</td>
+          <td class="ing">Frangelico <span style="color:#c0374a; font-size:9.5px; font-style:italic;">(hazelnut — see allergy alert)</span></td>
+        </tr>
+        <tr>
+          <td class="meas">225 ml</td>
+          <td class="ing">Wray &amp; Nephew Overproof Rum</td>
+        </tr>
+        <tr>
+          <td class="meas">225 ml</td>
+          <td class="ing">Nonino Green Walnut Liqueur <span style="color:#c0374a; font-size:9.5px; font-style:italic;">(walnut — see allergy alert)</span></td>
+        </tr>
+        <tr class="note-row">
+          <td colspan="2">— combine all spirits first —</td>
+        </tr>
+      </table>
+
+      <table class="batch-table">
+        <tr>
+          <td class="meas">2.5 L</td>
+          <td class="ing">Mango Boba Syrup</td>
+        </tr>
+        <tr>
+          <td class="meas">750 ml</td>
+          <td class="ing">Fresh Lime Juice</td>
+        </tr>
+        <tr>
+          <td class="meas">6 L</td>
+          <td class="ing">Water</td>
+        </tr>
+        <tr class="note-row">
+          <td colspan="2">— add to spirits, mix thoroughly —</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="batch-total-row">
+      <span><strong>Total Batch:</strong> ~12.7 L</span>
+      <span><strong>Split Into:</strong> Two containers for easier hopper loading</span>
+    </div>
+  </div>
+
+  <!-- Prep Specs -->
+  <div class="prep-section" style="grid-template-columns: 1fr;">
+    <div class="prep-card">
+      <div class="prep-title">Batching &amp; Loading the Hopper</div>
+      <ol class="prep-list">
+        <li data-n="1.">Combine all spirits (cachaça, Frangelico, overproof rum, green walnut liqueur) in a large container and blend well.</li>
+        <li data-n="2.">Add mango boba syrup, lime juice, and water. Blend thoroughly until fully incorporated.</li>
+        <li data-n="3.">Split into two containers for easier handling when loading the hopper.</li>
+        <li data-n="4.">Pour into slushy machine hopper. Label and date any overflow batches and store in the walk-in cooler.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="36" height="36" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Prep Video — Watch Before Your First Build</strong>
+      Scan to see the full prep walkthrough: batch ratios and mixing order, splitting into containers, loading the hopper, checking frozen consistency, and proper glass storage. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

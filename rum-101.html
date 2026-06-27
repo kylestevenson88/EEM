@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Rum 101 - EEM Thai BBQ Spirit Guide</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', 'Aptos', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 180px !important; }
+    .types-section { grid-template-columns: 1fr 1fr !important; }
+    .lineup-grid { grid-template-columns: 1fr !important; }
+    .header, .top-section, .types-section, .build-section, .cocktail-section, .price-flag-note { margin-left: 18px !important; margin-right: 18px !important; }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 14px 38px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 170px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #f5d8b8 0%, #d9a868 35%, #a8651e 70%, #5c2e10 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(92,46,16,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 3px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9px;
+    color: #9a7a50;
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  .types-section {
+    margin: 10px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 9px 18px 11px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .types-section .sec-eyebrow { grid-column: span 3; }
+
+  .type-item .type-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 1px;
+  }
+
+  .type-item p {
+    font-size: 9px;
+    line-height: 1.45;
+    color: #5a4020;
+  }
+
+  .build-section { margin: 10px 38px 0; }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .lineup-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 10px 16px 4px;
+  }
+
+  .lineup-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  .lineup-table tr.row { border-bottom: 1px solid #f5ede0; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 6px 0; vertical-align: top; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+    white-space: nowrap;
+  }
+
+  .lineup-table .vtag.alt { color: #1a5c35; background: #ddf0e4; }
+  .lineup-table .vtag.gold { color: #7a4800; background: #fdecd0; }
+
+  .lineup-table .vflavor {
+    font-size: 9px;
+    color: #9a7a50;
+    font-style: italic;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .lineup-table .num {
+    text-align: right;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c0374a;
+    white-space: nowrap;
+    padding-left: 8px;
+  }
+
+  .lineup-table .num.missing {
+    font-family: 'DM Sans', 'Aptos', Arial, sans-serif;
+    font-size: 8.5px;
+    font-weight: 500;
+    color: #c0374a;
+    font-style: italic;
+  }
+
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .story-card { background: #fff; border: 1px solid #e8dece; border-radius: 12px; padding: 9px 12px 8px; min-height: 91px; }
+  .story-title { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+  .story-name { font-family: 'Playfair Display', Georgia, serif; font-size: 12px; font-weight: 700; color: #2a1a0a; line-height: 1.05; }
+  .story-price { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 700; color: #c0374a; white-space: nowrap; }
+  .story-meta { font-size: 7.5px; letter-spacing: 1px; text-transform: uppercase; color: #c0374a; background: #f5dade; border-radius: 10px; padding: 1px 6px; display: inline-block; margin-bottom: 4px; }
+  .story-meta.alt { color: #1a5c35; background: #ddf0e4; }
+  .story-meta.gold { color: #7a4800; background: #fdecd0; }
+  .story-text { font-size: 8.8px; line-height: 1.35; color: #5a4020; }
+  .story-cue { margin-top: 4px; font-size: 8.4px; line-height: 1.3; color: #9a7a50; font-style: italic; }
+
+
+  .cocktail-section {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 8px 16px 10px;
+  }
+  .cocktail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 16px;
+  }
+  .cocktail-section .sec-eyebrow {
+    margin-bottom: 5px;
+  }
+  .cocktail-item .cocktail-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 1px;
+  }
+  .cocktail-item p {
+    font-size: 8.4px;
+    line-height: 1.25;
+    color: #5a4020;
+  }
+
+  .price-flag-note {
+    margin: 8px 38px 0;
+    font-size: 9px;
+    color: #9a7a50;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+
+  @page { size: Letter portrait; margin: 0; }
+  @media print {
+    html, body {
+      width: 8.5in !important; height: 11in !important; margin: 0 !important; padding: 0 !important;
+      background: #fdf8f0 !important; overflow: hidden !important;
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+    }
+    .card { width: 8.5in !important; height: 11in !important; max-width: none !important; min-height: 11in !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; position: relative !important; overflow: hidden !important; }
+    .spacer { display: none !important; }
+    .price-flag-note { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 42px !important; margin: 0 !important; }
+    .bottom-accent { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 34px !important; height: 3px !important; }
+    .bottom-bar { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 29px !important; height: 5px !important; }
+    .digital-footer { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; padding: 9px 12px !important; }
+  }
+
+
+  @media print {
+    .header { padding-top: 13px !important; padding-bottom: 8px !important; }
+    .top-section { min-height: 150px !important; }
+    .photo-pane { min-height: 150px !important; }
+    .info-pane { padding-top: 10px !important; padding-bottom: 9px !important; gap: 6px !important; }
+    .desc { font-size: 9.8px !important; line-height: 1.42 !important; }
+    .types-section { margin-top: 8px !important; padding: 8px 16px 9px !important; gap: 5px 14px !important; }
+    .type-item .type-name { font-size: 10.3px !important; }
+    .type-item p { font-size: 8.15px !important; line-height: 1.34 !important; }
+    .build-section { margin-top: 8px !important; }
+
+    .cocktail-section { position: absolute !important; left: 38px !important; right: 38px !important; bottom: 74px !important; margin: 0 !important; padding: 7px 14px 8px !important; }
+    .cocktail-grid { gap: 5px 14px !important; }
+    .cocktail-item .cocktail-name { font-size: 10px !important; }
+    .cocktail-item p { font-size: 8px !important; line-height: 1.2 !important; }
+    .lineup-card { padding: 7px 14px 3px !important; }
+    .lineup-table td { padding: 4px 0 !important; }
+    .lineup-table .vname { font-size: 10.3px !important; }
+    .lineup-table .vflavor { font-size: 8.15px !important; }
+    .lineup-table .num { font-size: 11.2px !important; }
+    .lineup-table .vtag { font-size: 6.7px !important; padding: 1px 5px !important; }
+  }
+</style></head><body><div class="card">
+  <div class="top-bar"></div><div class="accent-bar"></div>
+  <div class="header"><div class="drink-name">Rum <em>101</em></div><div class="glass-badge">Spirit Guide</div></div>
+  <div class="top-section"><div class="photo-pane"><div class="float-tag">Sugarcane &amp; Molasses</div><div class="photo-hint">Cartoon</div>
+      <svg width="150" height="160" viewBox="0 0 220 220" aria-label="Cartoon rum bottle and barrel">
+        <g fill="#3abf68">
+          <ellipse cx="40" cy="165" rx="30" ry="10" transform="rotate(-25,40,165)"/>
+          <ellipse cx="45" cy="185" rx="26" ry="9" transform="rotate(10,45,185)"/>
+          <ellipse cx="180" cy="165" rx="30" ry="10" transform="rotate(25,180,165)"/>
+        </g>
+        <rect x="120" y="135" width="55" height="50" rx="8" fill="#a8651e" stroke="#6e3a14" stroke-width="2"/>
+        <rect x="120" y="148" width="55" height="5" fill="#6e3a14"/>
+        <rect x="120" y="168" width="55" height="5" fill="#6e3a14"/>
+        <rect x="78" y="26" width="20" height="16" rx="3" fill="#fbe8d2"/>
+        <rect x="68" y="42" width="40" height="120" rx="10" fill="#fdf0dc" stroke="#e0c098" stroke-width="2"/>
+        <rect x="74" y="84" width="28" height="40" rx="4" fill="#5c2e10"/>
+        <text x="88" y="101" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#fdf8f0" text-anchor="middle">EEM</text>
+        <text x="88" y="114" font-family="Arial, sans-serif" font-size="6" letter-spacing="1.5" fill="#fdf8f0" text-anchor="middle">RUM</text>
+        <rect x="80" y="18" width="16" height="10" rx="2" fill="#e8a020"/>
+        <circle cx="80" cy="64" r="3" fill="#2a1a0e"/>
+        <circle cx="96" cy="64" r="3" fill="#2a1a0e"/>
+        <path d="M80 72 Q88 80 96 72" stroke="#2a1a0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M45 50 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.6"/>
+        <path d="M130 110 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.5"/>
+      </svg>
+</div>
+    <div class="info-pane"><div><div class="sec-eyebrow">For the Team</div><p class="desc">Rum is a wide family of sugarcane spirits: some start as molasses, others as fresh cane juice. Do not sell rum by color alone. Sell it by job: clean and mixable, dark and round, grassy and cane-driven, funky and Jamaican, overproof and loud, or aged enough to sip.</p></div>
+    <div class="divider-h"></div><div><div class="sec-eyebrow">Flavor Profile</div><div class="sec-head">What to listen for</div><div class="pills"><span class="pill p-amber">Molasses</span><span class="pill p-amber">Caramel</span><span class="pill p-green">Funky / Ester</span><span class="pill p-green">Grassy</span><span class="pill p-red">Spice</span></div><p class="sub-note">Great for: tropical drinkers · whiskey drinkers exploring · sweeter sippers · guests asking for something bold</p></div></div></div>
+  <div class="types-section"><div class="sec-eyebrow">Good to Know - Types of Rum</div><div class="type-item"><div class="type-name">White / Light</div><p>Unaged or lightly aged, often filtered for clarity. Clean and mixable - the rum equivalent of vodka.</p></div>
+<div class="type-item"><div class="type-name">Gold / Dark</div><p>Aged in oak or built for deeper color and flavor. Expect caramel, vanilla, baking spice, and roundness.</p></div>
+<div class="type-item"><div class="type-name">Black Strap</div><p>Very dark, rich, bittersweet molasses energy. Great when a drink needs bass notes and depth.</p></div>
+<div class="type-item"><div class="type-name">Overproof</div><p>Bottled above standard 80-proof. Bigger, hotter, louder, and useful when the rum needs to cut through.</p></div>
+<div class="type-item"><div class="type-name">Navy / Gunpowder</div><p>Historic British naval style - usually blended and higher proof, with spice, weight, and backbone.</p></div>
+<div class="type-item"><div class="type-name">Agricole / Cane</div><p>Made from fresh sugarcane juice instead of molasses. Grassy, vegetal, funky, and very expressive.</p></div>
+<div class="type-item"><div class="type-name">Pot Still</div><p>Traditional pot-still distillation creates bigger texture and ester-heavy funk, especially with Jamaican rums.</p></div>
+<div class="type-item"><div class="type-name">Demerara</div><p>Guyana style named for the Demerara River. Rich molasses, smoke, brown sugar, and deep spice.</p></div>
+<div class="type-item"><div class="type-name">Cachaça &amp; Pisco</div><p>Not technically rum: cachaça is Brazilian sugarcane spirit; pisco is Peruvian grape brandy. Kept here for ease of search.</p></div></div>
+  <div class="build-section"><div class="lineup-grid"><div class="lineup-card"><table class="lineup-table"><tr class="row"><td><span class="vname">Planteray 3 Star</span><span class="vtag gold">Well</span><span class="vflavor">White, light, clean - Caribbean</span></td><td class="num">$9</td></tr>
+<tr class="row"><td><span class="vname">Old Monk</span><span class="vtag">Dark</span><span class="vflavor">Vanilla, caramel, smooth - India</span></td><td class="num">$9</td></tr>
+<tr class="row"><td><span class="vname">Havana Club</span><span class="vtag gold">Gold</span><span class="vflavor">Light, clean, citrus - Puerto Rico</span></td><td class="num">$9</td></tr>
+<tr class="row"><td><span class="vname">Barbancourt</span><span class="vtag alt">Cane</span><span class="vflavor">Grassy, floral, oak - Haiti</span></td><td class="num">$9</td></tr>
+<tr class="row"><td><span class="vname">Smith &amp; Cross</span><span class="vtag">Pot Still</span><span class="vflavor">Funky, ester, bold - Jamaica</span></td><td class="num">$10</td></tr>
+<tr class="row"><td><span class="vname">Wray &amp; Nephew</span><span class="vtag">Overproof</span><span class="vflavor">White, raw, intense - Jamaica</span></td><td class="num">$10</td></tr>
+<tr class="row"><td><span class="vname">Planteray O.F.T.D.</span><span class="vtag">Overproof</span><span class="vflavor">Rich, intense, dark Caribbean blend</span></td><td class="num">$11</td></tr>
+<tr class="row"><td><span class="vname">Clément</span><span class="vtag alt">Agricole</span><span class="vflavor">Grassy, vegetal, fresh - Martinique</span></td><td class="num">$12</td></tr>
+<tr class="row"><td><span class="vname">Gosling&#x27;s Black Seal</span><span class="vtag">Dark</span><span class="vflavor">Caramel, spice, rich - Bermuda</span></td><td class="num">$12</td></tr>
+<tr class="row"><td><span class="vname">Hamilton Pot Still Black</span><span class="vtag">Pot Still</span><span class="vflavor">Funky, rich, dark - Jamaica</span></td><td class="num">$12</td></tr>
+<tr class="row"><td><span class="vname">Cruzan Black Strap</span><span class="vtag">Black Strap</span><span class="vflavor">Molasses, bittersweet, very dark - St. Croix</span></td><td class="num">$13</td></tr>
+<tr class="row"><td><span class="vname">Cane Island Thailand 5 Year</span><span class="vtag gold">Aged</span><span class="vflavor">Soft oak, vanilla, tropical - Thailand</span></td><td class="num">$14</td></tr></table></div><div class="lineup-card"><table class="lineup-table"><tr class="row"><td><span class="vname">Doctor Bird Jamaica Rum</span><span class="vtag">Pot Still</span><span class="vflavor">Tropical fruit, hogo, funk - Jamaica</span></td><td class="num">$15</td></tr>
+<tr class="row"><td><span class="vname">Doctor Bird Pineapple</span><span class="vtag">Flavored</span><span class="vflavor">Pineapple, tropical, sweet - Jamaica</span></td><td class="num">$15</td></tr>
+<tr class="row"><td><span class="vname">Diplomatico Reserva Exclusiva</span><span class="vtag gold">Aged</span><span class="vflavor">Rich, round, vanilla - Venezuela</span></td><td class="num">$15</td></tr>
+<tr class="row"><td><span class="vname">Paranubes Oaxacan</span><span class="vtag alt">Cane</span><span class="vflavor">Earthy, herbal, wild sugarcane - Oaxaca</span></td><td class="num">$16</td></tr>
+<tr class="row"><td><span class="vname">Appleton Estate 8 Year Reserve</span><span class="vtag gold">Aged</span><span class="vflavor">Orange peel, oak, spice - Jamaica</span></td><td class="num">$18</td></tr>
+<tr class="row"><td><span class="vname">Pusser&#x27;s Gunpowder Proof</span><span class="vtag">Navy</span><span class="vflavor">Bold, spice, strong - Guyana blend</span></td><td class="num">$18</td></tr>
+<tr class="row"><td><span class="vname">Foursquare 15 Year Single Cask Nation</span><span class="vtag gold">Aged</span><span class="vflavor">Dry oak, Barbados structure</span></td><td class="num">$19</td></tr>
+<tr class="row"><td><span class="vname">Hamilton 151 Demerara</span><span class="vtag">Demerara</span><span class="vflavor">Rich, smoky, intense - Guyana</span></td><td class="num">$19</td></tr>
+<tr class="row"><td><span class="vname">Don Q 151</span><span class="vtag">Overproof</span><span class="vflavor">Strong, light, neutral - Puerto Rico</span></td><td class="num missing">price TBD</td></tr>
+<tr class="row"><td><span class="vname">Cachaça 51</span><span class="vtag alt">Not Rum</span><span class="vflavor">Grassy, bright sugarcane - Brazil</span></td><td class="num missing">price TBD</td></tr>
+<tr class="row"><td><span class="vname">Novo Fogo Passion Fruit</span><span class="vtag alt">Not Rum</span><span class="vflavor">Bright passion fruit cachaça - Brazil</span></td><td class="num">$16</td></tr>
+<tr class="row"><td><span class="vname">Control Pisco Premium</span><span class="vtag alt">Not Rum</span><span class="vflavor">Floral, grape, smooth - Peru</span></td><td class="num missing">price TBD</td></tr></table></div></div></div>
+
+  <div class="cocktail-section"><div class="sec-eyebrow">Cocktail Moves - Quick Recommendations</div><div class="cocktail-grid">
+    <div class="cocktail-item"><div class="cocktail-name">Daiquiri / Mojito</div><p>Planteray 3 Star for clean, bright, classic builds.</p></div>
+    <div class="cocktail-item"><div class="cocktail-name">Funky Daiquiri</div><p>Smith &amp; Cross or Doctor Bird when the guest wants bigger Jamaican flavor.</p></div>
+    <div class="cocktail-item"><div class="cocktail-name">Dark &amp; Stormy</div><p>Gosling's is the classic. Old Monk is rounder; Pusser's is bolder.</p></div>
+    <div class="cocktail-item"><div class="cocktail-name">Rum Old Fashioned</div><p>Appleton 8, Cane Island Thailand 5, or Diplomatico for rounded aged sweetness.</p></div>
+    <div class="cocktail-item"><div class="cocktail-name">Punch / Float / Fire</div><p>O.F.T.D., Hamilton 151, Wray, or Don Q 151 when the drink needs volume.</p></div>
+    <div class="cocktail-item"><div class="cocktail-name">Cane Fresh</div><p>Clément, Barbancourt, or Paranubes for grassy, earthy, sugarcane-driven drinks.</p></div>
+  </div></div>
+  <div class="price-flag-note">Planteray Original Dark moved to Reserve Rum. Prices marked "TBD" still need to be confirmed.</div>
+  <div class="spacer"></div><div class="bottom-accent"></div><div class="bottom-bar"></div><div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div></body></html>

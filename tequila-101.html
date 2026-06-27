@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tequila — EEM Thai BBQ Spirit Guide</title>
+<meta name="description" content="Tequila Spirit Guide — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 200px !important; }
+    .lineup-grid { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 200px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #fde9c8 0%, #f0c878 35%, #d99a3a 70%, #a8651e 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(168,101,30,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Three styles callout */
+  .styles-section {
+    margin: 10px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 9px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 16px;
+  }
+
+  .styles-section .sec-eyebrow {
+    grid-column: span 3;
+  }
+
+  .style-col {
+    padding: 2px 0 4px;
+  }
+
+  .style-col:not(:first-child) {
+    border-left: 1px solid #f0d8b0;
+    padding-left: 16px;
+  }
+
+  .style-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 2px;
+  }
+
+  .style-col p {
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: #5a4020;
+  }
+
+  /* Lineup grid */
+  .build-section {
+    margin: 10px 38px 0;
+  }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .lineup-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 11px 14px 13px;
+  }
+
+  .lineup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 3px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .lineup-sub {
+    font-size: 9px;
+    color: #9a7a50;
+    font-style: italic;
+    margin-top: -8px;
+    margin-bottom: 8px;
+  }
+
+  .lineup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .lineup-table tr.row { border-bottom: 1px solid #f5ede0; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 5px 0; vertical-align: top; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .lineup-table .vflavor {
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .lineup-table .num {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    white-space: nowrap;
+    padding-left: 8px;
+  }
+
+  /* Talking points */
+  .prep-section {
+    margin: 10px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 10px 18px 12px;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  .prep-list li {
+    padding: 2px 0 2px 14px;
+    position: relative;
+  }
+
+  .prep-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Tequila <em>101</em></div>
+    <div class="glass-badge">Spirit Guide</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">100% Agave</div>
+      <div class="photo-hint">Cartoon</div>
+      <!-- Cartoon agave plant & bottle -->
+      <svg width="170" height="185" viewBox="0 0 220 220">
+        <!-- Agave plant leaves -->
+        <g fill="#3abf68">
+          <ellipse cx="40" cy="160" rx="34" ry="11" transform="rotate(-25,40,160)"/>
+          <ellipse cx="45" cy="180" rx="30" ry="10" transform="rotate(10,45,180)"/>
+          <ellipse cx="180" cy="160" rx="34" ry="11" transform="rotate(25,180,160)"/>
+          <ellipse cx="175" cy="180" rx="30" ry="10" transform="rotate(-10,175,180)"/>
+        </g>
+        <g fill="#1e7a40">
+          <ellipse cx="30" cy="195" rx="2.5" ry="7" transform="rotate(-20,30,195)"/>
+          <ellipse cx="190" cy="195" rx="2.5" ry="7" transform="rotate(20,190,195)"/>
+        </g>
+        <!-- Bottle -->
+        <rect x="80" y="26" width="20" height="16" rx="3" fill="#fdf3e0"/>
+        <rect x="70" y="42" width="40" height="124" rx="10" fill="#fff8ec" stroke="#f0d8b0" stroke-width="2"/>
+        <!-- Label -->
+        <rect x="76" y="86" width="28" height="40" rx="4" fill="#a8651e"/>
+        <text x="90" y="103" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#fdf8f0" text-anchor="middle">EEM</text>
+        <text x="90" y="116" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1.5" fill="#fdf8f0" text-anchor="middle">TEQUILA</text>
+        <!-- Bottle cap -->
+        <rect x="82" y="18" width="16" height="10" rx="2" fill="#c0374a"/>
+        <!-- Cartoon face on bottle -->
+        <circle cx="82" cy="64" r="3" fill="#2a1a0e"/>
+        <circle cx="98" cy="64" r="3" fill="#2a1a0e"/>
+        <path d="M82 72 Q90 78 98 72" stroke="#2a1a0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Shot glass with lime -->
+        <rect x="130" y="135" width="36" height="42" rx="4" fill="#fff8ec" stroke="#f0d8b0" stroke-width="2"/>
+        <rect x="133" y="150" width="30" height="27" rx="2" fill="#fde9c8" opacity="0.7"/>
+        <!-- Lime wedge -->
+        <path d="M168,150 a14,14 0 0,1 14,14 l-14,0 z" fill="#a8d96a" stroke="#5c9a3a" stroke-width="1.5"/>
+        <!-- Sparkles -->
+        <path d="M55 50 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.7"/>
+        <path d="M145 45 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Team</div>
+        <p class="desc">Tequila is made from the blue agave plant, primarily in and around Jalisco, Mexico. The agave heart (piña) is roasted, crushed, fermented, and distilled. Look for "100% agave" on the label — that means nothing but agave was used, versus "mixto" tequilas that are cut with other sugars. The aging process after distillation is what creates the three styles we carry.</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-green">Earthy</span>
+          <span class="pill p-green">Vegetal</span>
+          <span class="pill p-amber">Citrus</span>
+          <span class="pill p-amber">Pepper</span>
+          <span class="pill p-red">Oak &amp; Vanilla</span>
+        </div>
+        <p class="sub-note">Great for: margarita drinkers · sipping &amp; shot guests · agave-curious</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three Styles -->
+  <div class="styles-section">
+    <div class="sec-eyebrow">Good to Know</div>
+    <div class="style-col">
+      <div class="style-name">Blanco</div>
+      <p>Unaged, or aged less than two months. Bottled shortly after distillation — bright, peppery, vegetal. The purest expression of agave flavor.</p>
+    </div>
+    <div class="style-col">
+      <div class="style-name">Reposado</div>
+      <p>"Rested" — aged 2–12 months in oak barrels. Picks up light caramel, vanilla, and spice notes while keeping its agave backbone.</p>
+    </div>
+    <div class="style-col">
+      <div class="style-name">Añejo</div>
+      <p>"Aged" — at least 1 year in oak, often longer. Richer, smoother, and more whiskey-like, with deep caramel, oak, and dried fruit notes.</p>
+    </div>
+  </div>
+
+  <!-- Lineup -->
+  <div class="build-section">
+    <div class="lineup-grid">
+
+      <div class="lineup-card">
+        <div class="lineup-title">Blanco</div>
+        <div class="lineup-sub">Unaged, bright &amp; vegetal</div>
+        <table class="lineup-table">
+          <tr class="row">
+            <td><span class="vname">Pueblo Viejo</span><span class="vtag">Well</span><span class="vflavor">Bright, peppery, clean</span></td>
+            <td class="num">$9</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Batanga</span><span class="vflavor">Light, citrus-forward</span></td>
+            <td class="num">$9</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Terramana</span><span class="vflavor">Clean, mineral, fresh</span></td>
+            <td class="num">$11</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Acre Largo</span><span class="vflavor">Earthy, herbal, robust</span></td>
+            <td class="num">$13</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Espolòn</span><span class="vflavor">Crisp, citrus, pepper</span></td>
+            <td class="num">$13</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Volcán</span><span class="vflavor">Elegant, smooth, refined</span></td>
+            <td class="num">$22</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="lineup-card">
+        <div class="lineup-title">Reposado</div>
+        <div class="lineup-sub">2 to 12 months oak, caramel &amp; spice</div>
+        <table class="lineup-table">
+          <tr class="row">
+            <td><span class="vname">Batanga</span><span class="vflavor">Soft caramel, agave</span></td>
+            <td class="num">$9</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Terramana</span><span class="vflavor">Light oak, smooth</span></td>
+            <td class="num">$12</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Leyenda del Milagro</span><span class="vflavor">Vanilla, mellow agave</span></td>
+            <td class="num">$13</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Siete Leguas</span><span class="vflavor">Rich, balanced, oaky</span></td>
+            <td class="num">$18</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Arette</span><span class="vflavor">Round, spice, smooth</span></td>
+            <td class="num">$22</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Volcán</span><span class="vflavor">Refined, layered oak</span></td>
+            <td class="num">$27</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="lineup-card">
+        <div class="lineup-title">Añejo</div>
+        <div class="lineup-sub">1+ year oak, rich &amp; smooth</div>
+        <table class="lineup-table">
+          <tr class="row">
+            <td><span class="vname">San Matias</span><span class="vflavor">Smooth, mellow oak</span></td>
+            <td class="num">$15</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Siete Leguas</span><span class="vflavor">Deep caramel, dried fruit</span></td>
+            <td class="num">$22</td>
+          </tr>
+          <tr class="row">
+            <td><span class="vname">Casa Noble</span><span class="vflavor">Rich, vanilla, oak</span></td>
+            <td class="num">$22</td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Talking Points -->
+  <div class="prep-section">
+    <div class="sec-eyebrow" style="margin-bottom:6px;">Talking Points</div>
+    <ul class="prep-list">
+      <li>Blanco = best for margaritas, showcases pure agave</li>
+      <li>Reposado = great "sipping" upgrade, still mixable</li>
+      <li>Añejo = best for neat pours or guests who like whiskey</li>
+      <li>Same brand, different age = same agave, different barrel time</li>
+    </ul>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

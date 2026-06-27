@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Very Spicy Papaya Salad - EEM Thai BBQ</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .card {
+    width: 8.5in;
+    height: 11in;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-bar { height: 5px; background: #c0374a; flex: 0 0 auto; }
+  .accent-bar { height: 3px; background: #e8a020; flex: 0 0 auto; }
+
+  .header {
+    padding: 11px 34px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .title-cluster { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .dish-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.05;
+  }
+
+  .title-pills { display: flex; gap: 5px; align-items: center; }
+
+  .title-pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1a5c35;
+    background: #ddf0e4;
+    white-space: nowrap;
+  }
+
+  .price-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .allergen-bar {
+    margin: 0 34px 6px;
+    border: 1px solid #c0374a;
+    border-radius: 8px;
+    padding: 6px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .allergen-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    margin-right: 4px;
+  }
+
+  .allergen-tag {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8b1a2a;
+    background: #f5dade;
+    border-radius: 20px;
+    padding: 2px 7px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 34px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 188px;
+    flex: 0 0 auto;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #3a0808 0%, #8c1a1a 45%, #214018 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 188px;
+    overflow: hidden;
+  }
+
+  .photo-pane svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(58,8,8,0.92);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 2px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #3a2a1a;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 8.6px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .p-red    { background: #f5dade; color: #8b1a2a; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-green  { background: #ddf0e4; color: #1a5c35; }
+  .p-blue   { background: #dde8f5; color: #1a3a6e; }
+  .p-purple { background: #ecddf5; color: #4a1a6e; }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  .section-box {
+    margin: 6px 34px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 8px 21px 9px;
+    flex: 0 0 auto;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+  .knowledge p {
+    font-size: 11.3px;
+    color: #2a1a0a;
+    line-height: 1.58;
+  }
+
+  .knowledge em {
+    display: block;
+    font-size: 9.2px;
+    color: #b09070;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+
+  .callout {
+    background: #fdf3e0;
+    border: 1px solid #f0d8a0;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+
+  .callout li {
+    font-size: 10px;
+    color: #2a1a0a;
+    line-height: 1.45;
+  }
+
+  .callout ul { list-style: none; }
+  .callout li { padding: 2px 0 2px 13px; position: relative; }
+  .callout li::before { content: '·'; position: absolute; left: 0; color: #e8a020; font-weight: 700; }
+
+  .spice-strip {
+    margin: 6px 34px 0;
+    background: #3a0808;
+    color: #ffd5d5;
+    border: 1px solid #8b1a2a;
+    border-radius: 10px;
+    padding: 7px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+
+  .spice-icon { font-size: 20px; line-height: 1; }
+  .spice-strip p { font-size: 10px; line-height: 1.45; }
+  .spice-strip strong { color: #ff9090; letter-spacing: .5px; text-transform: uppercase; }
+
+  .prep-section {
+    margin: 6px 34px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 8px 12px 8px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.26;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 2px 0 2px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+    font-size: 9.5px;
+    top: 3px;
+  }
+
+  .small-note {
+    font-size: 9px;
+    color: #b09070;
+    font-style: italic;
+    line-height: 1.35;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #eee3d4;
+  }
+
+  .mods-section {
+    margin: 6px 34px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 8px 21px 9px;
+    flex: 0 0 auto;
+  }
+
+  .mods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 20px; margin-top: 7px; }
+
+  .mod-type {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .mod-item {
+    font-size: 10.5px;
+    color: #3a2a1a;
+    padding: 3px 0;
+    border-bottom: 1px solid #f5ede0;
+    line-height: 1.35;
+  }
+
+  .mod-item:last-child { border-bottom: none; }
+  .locked { color:#8b1a2a; font-weight:700; }
+
+  .qr-section {
+    margin: 6px 34px 6px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+  }
+
+  .qr-sq {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 9.8px; color: #5a4020; line-height: 1.45; }
+  .qr-copy strong { display: block; font-size: 10.2px; font-weight: 700; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { display:none; }
+  .bottom-accent { height: 3px; background: #e8a020; flex: 0 0 auto; }
+  .bottom-bar { height: 5px; background: #c0374a; flex: 0 0 auto; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 6px 14px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+    flex: 0 0 auto;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="title-cluster">
+      <div class="dish-name">Very Spicy Papaya Salad</div>
+      <div class="title-pills">
+        <span class="title-pill">Gluten Free</span>
+        <span class="title-pill">Soybean Free</span>
+      </div>
+    </div>
+    <div class="price-badge">$12</div>
+  </div>
+
+  <div class="allergen-bar">
+    <span class="allergen-label">Allergens ·</span>
+    <span class="allergen-tag">Shellfish</span>
+    <span class="allergen-tag">Seafood</span>
+    <span class="allergen-tag">Peanuts</span>
+    <span class="allergen-tag">Citrus</span>
+    <span class="allergen-tag">Allium</span>
+    <span class="allergen-tag">Nightshade</span>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <svg viewBox="0 0 285 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="285" height="200" fill="#2e0a08"/>
+        <ellipse cx="142" cy="132" rx="126" ry="70" fill="#9b2d1e" opacity="0.52"/>
+        <ellipse cx="142" cy="170" rx="106" ry="24" fill="#a97b4a" opacity="0.75"/>
+        <ellipse cx="142" cy="166" rx="106" ry="22" fill="#d8c28a"/>
+        <ellipse cx="142" cy="162" rx="96" ry="18" fill="#f1dfb0"/>
+        <ellipse cx="142" cy="164" rx="104" ry="22" fill="none" stroke="#b88758" stroke-width="1.4"/>
+        <!-- green papaya shreds -->
+        <g opacity=".98">
+          <path d="M74 142 C108 116, 166 116, 211 144" stroke="#d9e48c" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M82 153 C116 132, 158 128, 204 151" stroke="#b7d36a" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M95 132 C128 154, 164 156, 195 135" stroke="#e4edaa" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M96 148 C134 118, 171 119, 203 143" stroke="#cfe184" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M90 158 C128 142, 169 142, 209 157" stroke="#a9c95f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M112 126 C134 145, 166 150, 190 128" stroke="#eff3be" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- long beans -->
+        <path d="M88 139 C116 138, 149 137, 181 139" stroke="#327b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M105 156 C137 157, 171 155, 203 156" stroke="#3e9244" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- tomatoes and lime -->
+        <circle cx="94" cy="134" r="9" fill="#c83e35"/>
+        <circle cx="194" cy="138" r="10" fill="#c83e35"/>
+        <circle cx="166" cy="154" r="8" fill="#d94f42"/>
+        <path d="M114 145 A13 9 0 1 0 139 145 A13 9 0 1 0 114 145" fill="#86b63f"/>
+        <path d="M118 145 Q126 137 136 145 Q126 152 118 145" fill="#d9f19c" opacity="0.75"/>
+        <!-- peanuts -->
+        <ellipse cx="122" cy="126" rx="7" ry="3" fill="#c9933a" transform="rotate(-18,122,126)"/>
+        <ellipse cx="142" cy="122" rx="7" ry="3" fill="#d6a04a" transform="rotate(20,142,122)"/>
+        <ellipse cx="180" cy="128" rx="7" ry="3" fill="#c9933a" transform="rotate(36,180,128)"/>
+        <ellipse cx="151" cy="162" rx="7" ry="3" fill="#d6a04a" transform="rotate(-28,151,162)"/>
+        <!-- chilies -->
+        <path d="M70 126 C83 123, 92 128, 99 138" stroke="#c51d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M204 123 C219 124, 226 133, 229 145" stroke="#c51d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M133 113 C148 111, 156 117, 161 129" stroke="#dc2424" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- dried shrimp dots -->
+        <ellipse cx="111" cy="153" rx="5" ry="3" fill="#b45f32" transform="rotate(34,111,153)"/>
+        <ellipse cx="170" cy="132" rx="5" ry="3" fill="#b45f32" transform="rotate(-25,170,132)"/>
+        <ellipse cx="143" cy="145" rx="5" ry="3" fill="#b45f32" transform="rotate(12,143,145)"/>
+        <!-- dressing gloss -->
+        <path d="M78 151 Q111 138 151 143 Q188 148 212 136" stroke="#7a3d1a" stroke-width="2.2" fill="none" opacity="0.42"/>
+        <path d="M100 134 Q133 126 169 131" stroke="#f2b657" stroke-width="1.6" fill="none" opacity="0.48"/>
+      </svg>
+      <div class="float-tag">Thai Chili · Pok Pok Build</div>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Green papaya pounded in a traditional Thai pok pok with peanuts, dried shrimp, tamarind, Thai chili, lime, tomato, garlic, and long beans. Bright, funky, crunchy, and very spicy."</p>
+      </div>
+      <div class="divider-h"></div>
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-red">Very Spicy</span>
+          <span class="pill p-amber">Tamarind Tang</span>
+          <span class="pill p-blue">Lime</span>
+          <span class="pill p-green">Crunchy Papaya</span>
+          <span class="pill p-purple">Dried Shrimp Umami</span>
+          <span class="pill p-red">Garlic</span>
+          <span class="pill p-amber">Peanut Crunch</span>
+        </div>
+      </div>
+      <div class="divider-h"></div>
+      <div>
+        <div class="sec-eyebrow">Dietary Notes</div>
+        <div class="pills">
+          <span class="pill p-green">Gluten Free</span>
+          <span class="pill p-green">Dairy Free</span>
+          <span class="pill p-green">Soybean Free</span>
+          <span class="pill p-green">Egg Free</span>
+          <span class="pill p-amber">Optional Peanut Free</span>
+          <span class="pill p-red">Not Vegan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box two-col">
+    <div class="knowledge">
+      <div class="sec-eyebrow">Know the Dish</div>
+      <div class="sec-head">Why this salad works</div>
+      <p>Shredded green papaya stays crisp while the pok pok method bruises garlic, Thai chili, long beans, tomato, lime, tamarind, and dried shrimp into one punchy dressing. Peanuts finish it with crunch and richness.</p>
+      <em>Great for heat lovers, guests who want a traditional Thai salad, and anyone asking for something bright, crunchy, tart, and intense.</em>
+    </div>
+    <div class="callout">
+      <div class="sec-eyebrow" style="color:#c0374a;">Guest Navigation</div>
+      <ul>
+        <li><strong>Spice level:</strong> very hot as written and cannot be made mild.</li>
+        <li><strong>Shellfish:</strong> dried shrimp is built into the salad.</li>
+        <li><strong>Seafood:</strong> fish sauce is part of the dressing.</li>
+        <li><strong>Peanuts:</strong> can be omitted or served on the side.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="spice-strip">
+    <div class="spice-icon">🌶</div>
+    <p><strong>Spice level cannot be adjusted.</strong> Thai chili is pounded into the base, so the heat is fully integrated. Flag this clearly for guests who are sensitive to spice.</p>
+  </div>
+
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Plate Build</div>
+      <ul class="prep-list">
+        <li data-n="·">Green papaya - shredded underripe papaya, crisp and neutral</li>
+        <li data-n="·">Garlic + Thai chili - pounded first to build heat and aromatics</li>
+        <li data-n="·">Long beans + tomato - bruised into the salad for crunch and juice</li>
+        <li data-n="·">Lime + tamarind - bright sour backbone</li>
+        <li data-n="·">Dried shrimp + fish sauce - salty, funky umami base</li>
+        <li data-n="·">Peanuts - toasted and chopped garnish on top</li>
+      </ul>
+    </div>
+
+    <div class="prep-card">
+      <div class="prep-title">Prep Notes</div>
+      <ul class="prep-list">
+        <li data-n="·"><strong>Pok pok:</strong> pound garlic and chili first, then long beans and tomato</li>
+        <li data-n="·"><strong>Dressing:</strong> tamarind, fish sauce, palm sugar, and lime</li>
+        <li data-n="·"><strong>Finish:</strong> add papaya, dried shrimp, and dressing; pound and toss</li>
+        <li data-n="·"><strong>Garnish:</strong> top with toasted chopped peanuts unless modified</li>
+        <li data-n="·"><strong>Service:</strong> remind guests this is the spiciest salad on the menu</li>
+      </ul>
+      <p class="small-note">Allergens: shellfish, seafood, peanuts, citrus, allium, and nightshade.</p>
+    </div>
+  </div>
+
+  <div class="mods-section">
+    <div class="sec-eyebrow" style="margin-bottom:2px;">Approved Modifications</div>
+    <div class="mods-grid">
+      <div>
+        <div class="mod-type">No ·</div>
+        <div class="mod-item">Peanuts</div>
+        <div class="mod-item locked">Spice level cannot be reduced</div>
+      </div>
+      <div>
+        <div class="mod-type">On the Side ·</div>
+        <div class="mod-item">Peanuts</div>
+      </div>
+    </div>
+    <p class="small-note">No vegan or vegetarian version. Dried shrimp and fish sauce are built into the salad.</p>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="38" height="38" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>The Very Spicy Papaya Salad Process: Pok Pok Build and Service Notes</strong>
+      Scan for the full walkthrough video. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

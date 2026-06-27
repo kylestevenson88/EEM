@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EEM — Bar Ingredient Glossary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #D4622A;
+  --orange-light: #E8855A;
+  --orange-pale: #FFF4EC;
+  --dark: #2E2E2E;
+  --muted: #666666;
+  --border: #DDDDDD;
+  --bg: #FFFFFF;
+  --cream: #F9F9F9;
+  --purple: #6B3FA0;
+  --purple-bg: #F5F0FA;
+  --purple-border: #C9B0E0;
+  --red: #C0392B;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: #fff;
+  color: var(--dark);
+  padding: 0;
+}
+
+.document {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cover,
+.glossary-page {
+  background: var(--bg);
+  overflow: hidden;
+  page-break-after: always;
+  border-bottom: 3px solid var(--orange);
+}
+
+.top-bar,
+.bottom-bar { display: none; }
+.accent-bar,
+.bottom-accent { height: 0; background: transparent; }
+
+.cover {
+  min-height: 10.9in;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover::before,
+.glossary-page::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--orange);
+}
+
+.cover-body {
+  padding: 2.5rem 2rem 2rem;
+  flex: 1;
+}
+
+.cover-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.cover-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--orange);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.cover-title em { font-style: italic; color: var(--orange); }
+.cover-subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.cover-divider { display: none; }
+.cover-description {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #7A3010;
+  font-weight: 300;
+}
+.category-source-grid {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.category-source-pill {
+  background: var(--cream);
+  padding: 0.8rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--dark);
+}
+.category-source-pill span {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.cover-footer-bar,
+.page-footer {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-footer-bar .logo,
+.page-header .logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.04em;
+}
+.cover-footer-bar .address,
+.page-footer span {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.page-header {
+  background: #fff;
+  border-bottom: 3px solid var(--orange);
+  padding: 1.35rem 2rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.page-header .doc-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+.page-content { padding: 1.5rem 2rem 1.75rem; }
+.category { margin-bottom: 1.75rem; }
+.category:last-child { margin-bottom: 0; }
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.category-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: var(--orange-pale) !important;
+  border: 1px solid var(--orange-light);
+}
+.category-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.category-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1.1;
+}
+.category-name em { font-style: italic; }
+.category-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+.ingredient-grid.single-col { grid-template-columns: 1fr; }
+.ingredient-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  padding: 0.85rem 1rem;
+}
+.ingredient-card.alert-border { border-left-color: var(--red); background: #fff; }
+.ingredient-card.note-border { border-left-color: var(--purple); background: var(--purple-bg); }
+.ing-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+.ing-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+}
+.ing-name em {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.ing-desc {
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--dark);
+  font-weight: 300;
+}
+.ing-found {
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+.ing-found strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--orange);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+.allergen-tags {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+.allergen-tag {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.35rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.tag-nut      { background: #fde8c8; color: #804010; }
+.tag-gluten   { background: var(--purple-bg); color: var(--purple); }
+.tag-dairy    { background: #e8f0ff; color: #1a3880; }
+.tag-egg      { background: #fffadf; color: #705c00; }
+.tag-alcohol  { background: #f4e8ff; color: #5a1080; }
+.tag-citrus   { background: #fff8e0; color: #806010; }
+.tag-sulfite  { background: #ffe8f4; color: #780050; }
+.tag-na       { background: #e8f8e8; color: #1a6020; }
+
+/* Make inline notes resemble the private event callout boxes */
+.category > p[style] {
+  font-size: 0.82rem !important;
+  color: var(--muted) !important;
+  line-height: 1.7 !important;
+  margin-bottom: 1rem !important;
+  font-weight: 300 !important;
+}
+div[style*="background:#1a1209"] {
+  background: var(--purple-bg) !important;
+  border: 1px solid var(--purple-border) !important;
+  border-left: 3px solid var(--purple) !important;
+  border-radius: 0 6px 6px 0 !important;
+  padding: 1.2rem 1.4rem !important;
+}
+div[style*="background:#1a1209"] div {
+  color: var(--dark) !important;
+}
+div[style*="background:#1a1209"] div:first-child {
+  color: var(--purple) !important;
+}
+div[style*="background:#1a1209"] strong {
+  color: var(--purple) !important;
+}
+
+
+/* ─── SERVER LOOKUP / SEARCH ─── */
+.lookup-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 0.75rem 1rem 0.9rem;
+}
+.lookup-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.lookup-label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.lookup-label-row span:last-child { color: var(--orange); text-align: right; }
+.lookup-field {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.lookup-field input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lookup-field input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(212,98,42,0.1);
+}
+.lookup-field button {
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.75rem 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lookup-field button:hover { border-color: var(--orange); color: var(--orange); }
+.no-results {
+  display: none;
+  margin-top: 0.6rem;
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 4px 4px 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+  color: #7A3010;
+  line-height: 1.5;
+}
+.no-results.show { display: block; }
+.search-hidden { display: none !important; }
+.ingredient-card.search-match {
+  border-color: var(--orange-light);
+  border-left-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(212,98,42,0.08);
+}
+.category-source-pill {
+  display: block;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.category-source-pill:hover,
+.category-source-pill:focus {
+  background: var(--orange-pale);
+  color: var(--orange);
+  outline: none;
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+.category-source-pill:hover span,
+.category-source-pill:focus span { color: var(--orange); }
+.category[id] { scroll-margin-top: 7rem; }
+.glossary-page[id] { scroll-margin-top: 7rem; }
+
+@media (max-width: 700px) {
+  .ingredient-grid, .category-source-grid { grid-template-columns: 1fr; }
+  .lookup-label-row { flex-direction: column; gap: 0.2rem; }
+  .lookup-label-row span:last-child { text-align: left; }
+  .page-header, .cover-footer-bar, .page-footer { flex-direction: column; gap: 0.35rem; text-align: center; }
+  .page-header .doc-label { text-align: center; }
+}
+
+@media print {
+  @page { size: letter; margin: 0; }
+  html, body { width: 8.5in; margin: 0; padding: 0; background: #fff; }
+  .lookup-wrap { display: none; }
+  .document { max-width: none; width: 8.5in; margin: 0; }
+  .cover, .glossary-page {
+    width: 8.5in;
+    min-height: 11in;
+    box-shadow: none;
+    margin: 0;
+    border-bottom: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover:last-child, .glossary-page:last-child { page-break-after: auto; break-after: auto; }
+  .cover-body { padding: 0.55in 0.55in 0.35in; }
+  .page-header { padding: 0.22in 0.4in 0.18in; }
+  .page-content { padding: 0.25in 0.4in 0.28in; }
+  .page-footer, .cover-footer-bar { padding: 0.12in 0.4in; }
+  .ingredient-grid { gap: 0.08in; }
+  .ingredient-card { padding: 0.09in 0.11in; }
+  .ing-desc { font-size: 8.8pt; line-height: 1.38; }
+  .ing-name { font-size: 11pt; }
+  .ing-name em { font-size: 9pt; }
+  .ing-found { font-size: 7.4pt; }
+  .category { margin-bottom: 0.18in; }
+  .category-header { margin-bottom: 0.1in; }
+}
+</style>
+</head>
+<body>
+<div class="lookup-wrap">
+<div class="lookup-inner">
+<div class="lookup-label-row">
+<span>Server Lookup</span>
+<span id="search-count">Type to search the glossary</span>
+</div>
+<div class="lookup-field">
+<input autocomplete="off" id="glossary-search" placeholder="Search by bottle, ingredient, cocktail, allergen, keyword…" spellcheck="false" type="search"/>
+<button aria-label="Clear search" id="clear-search" type="button">Clear</button>
+</div>
+<div aria-live="polite" class="no-results" id="no-results">No matches found. Try a broader word like “rum,” “nut,” “sour,” or “vermouth.”</div>
+</div>
+</div><div class="document">
+<!-- ══════════════════ COVER ══════════════════ -->
+<div class="cover">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="cover-body">
+<div class="cover-eyebrow">EEM Thai BBQ · Bar Bible Series</div>
+<div class="cover-title">Bar Ingredient<br/><em>Glossary</em></div>
+<div class="cover-subtitle">A field guide to what's behind the stick</div>
+<div class="cover-divider"></div>
+<div class="cover-description">
+        Behind every cocktail — ours and the classics guests ask for — is a specific set of ingredients. Some are household names. Many aren't. A guest who just heard the word "falernum" for the first time, or who doesn't know the difference between mezcal and tequila, is counting on you to bridge that gap without making them feel like they should have already known.
+        <br/><br/>
+        This glossary covers every spirit category we carry, every cordial and liqueur on our shelves, our mixers and modifiers, and what to say when any of them comes up. Know these the way you know the food menu: fluently, conversationally, and without hesitation.
+      </div>
+<div class="category-source-grid">
+<a aria-label="Jump to Vodka" class="category-source-pill" data-clear-search="true" href="#section-vodka" title="Jump to Vodka"><span>Section</span>Vodka &amp; Gin</a>
+<a aria-label="Jump to Gin" class="category-source-pill" data-clear-search="true" href="#section-gin" title="Jump to Gin"><span>Section</span>Tequila &amp; Mezcal</a>
+<a aria-label="Jump to Tequila &amp; Mezcal" class="category-source-pill" data-clear-search="true" href="#section-agave" title="Jump to Tequila &amp; Mezcal"><span>Section</span>Rum &amp; Cachaça</a>
+<a aria-label="Jump to Rum &amp; Cachaça" class="category-source-pill" data-clear-search="true" href="#section-rum" title="Jump to Rum &amp; Cachaça"><span>Section</span>Whiskey &amp; Scotch</a>
+<a aria-label="Jump to Whiskey" class="category-source-pill" data-clear-search="true" href="#section-whiskey" title="Jump to Whiskey"><span>Section</span>Cognac &amp; Brandy</a>
+<a aria-label="Jump to Cognac &amp; Brandy" class="category-source-pill" data-clear-search="true" href="#section-cognac" title="Jump to Cognac &amp; Brandy"><span>Section</span>Amari &amp; Bitters</a>
+<a aria-label="Jump to Amari &amp; Bitters" class="category-source-pill" data-clear-search="true" href="#section-amaro" title="Jump to Amari &amp; Bitters"><span>Section</span>Fruit &amp; Floral Liqueurs</a>
+<a aria-label="Jump to Fruit &amp; Floral Liqueurs" class="category-source-pill" data-clear-search="true" href="#section-fruit-floral" title="Jump to Fruit &amp; Floral Liqueurs"><span>Section</span>Herbal &amp; Spiced Liqueurs</a>
+<a aria-label="Jump to Herbal &amp; Spiced Liqueurs" class="category-source-pill" data-clear-search="true" href="#section-herbal-spiced" title="Jump to Herbal &amp; Spiced Liqueurs"><span>Section</span>Nut &amp; Coffee Liqueurs</a>
+<a aria-label="Jump to Nut &amp; Coffee Liqueurs" class="category-source-pill" data-clear-search="true" href="#section-nut-coffee" title="Jump to Nut &amp; Coffee Liqueurs"><span>Section</span>Vermouth &amp; Fortified</a>
+<a aria-label="Jump to Vermouth &amp; Fortified" class="category-source-pill" data-clear-search="true" href="#section-vermouth" title="Jump to Vermouth &amp; Fortified"><span>Section</span>Mixers &amp; Juices</a>
+<a aria-label="Jump to Mixers &amp; Juices" class="category-source-pill" data-clear-search="true" href="#section-mixers" title="Jump to Mixers &amp; Juices"><span>Section</span>Garnishes &amp; Allergy Ref</a>
+<a aria-label="Jump to Garnishes &amp; Allergy Ref" class="category-source-pill" data-clear-search="true" href="#section-garnish-allergy" title="Jump to Garnishes &amp; Allergy Ref"><span>Section</span>Beer &amp; Cider</a>
+<a aria-label="Jump to Beer &amp; Cider" class="category-source-pill" data-clear-search="true" href="#section-beer" title="Jump to Beer &amp; Cider"><span>Section</span>Wine by the Glass</a>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="cover-footer-bar">
+<div class="logo">eem</div>
+<div class="address">3808 N Williams Ave · Portland, Oregon</div>
+</div>
+</div>
+<!-- ══════════════════ PAGE 1: VODKA & GIN ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Vodka &amp; Gin</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Vodka" id="section-vodka">
+<div class="category-header">
+<div class="category-icon icon-spirit">🧊</div>
+<div>
+<div class="category-label">Category 01</div>
+<div class="category-name">Vodka</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Vodka <em>(well: Lewis &amp; Clark)</em></div></div>
+<div class="ing-desc">A neutral grain spirit distilled to high purity — intentionally flavorless so it doesn't compete with the other ingredients in a cocktail. Made from fermented grains (wheat, rye, corn) or potatoes. The base spirit in a Martini, Cosmopolitan, and countless others. When a guest asks "what's the well vodka?" the answer is Lewis &amp; Clark — clean, local, and solid.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Lewis &amp; Clark · Timberline · Ketel One · Tito's · Luksusowa (potato) · Grey Goose</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Luksusowa <em>(Polish potato vodka)</em></div></div>
+<div class="ing-desc">A Polish vodka made from potatoes rather than grain — slightly creamier and rounder on the palate than wheat-based vodkas. A good answer for guests who ask for something a little different, or who prefer a softer texture. Naturally gluten-free by base ingredient (though distillation removes gluten regardless). Worth knowing when guests who are gluten-concerned ask about spirit options.</div>
+<div class="ing-found"><strong>Good for</strong> Martinis, Gimlets, guests requesting a "smoother" vodka</div>
+</div>
+</div>
+</div>
+<div class="category" data-section-name="Gin" id="section-gin">
+<div class="category-header">
+<div class="category-icon icon-spirit">🌿</div>
+<div>
+<div class="category-label">Category 02</div>
+<div class="category-name">Gin</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Gin <em>(what it actually is)</em></div></div>
+<div class="ing-desc">A neutral grain spirit re-distilled with a blend of botanicals — the required one being juniper berries. Beyond juniper, each distillery adds their own mix of herbs, citrus peel, spices, and roots. The result ranges from intensely piney and dry (London Dry style) to floral, citrusy, or even savory. Gin is the base of the Negroni, Martini, Tom Collins, Gimlet, Bee's Knees, Last Word, and French 75. Guests who say they "hate gin" are often reacting to the juniper-forward classic style — floral gins like Hendrick's or Roku can convert them.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Beefeater · Bombay Sapphire · Hendrick's · Roku · The Botanist · Tanqueray Ten · Song Cai · Aria · Citadelle · Freeland</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Old Tom Gin <em>(sweeter style)</em></div></div>
+<div class="ing-desc">An older, slightly sweetened style of gin that predates the dry London style. Less bitter than London Dry, with a rounded, mellow juniper character. We carry Hayman's Old Tom and both Ransom and Freeland Old Tom. Great when a guest finds regular gin "too harsh" — a softer bridge to gin cocktails. Historically important: the Tom Collins was originally made with Old Tom gin, which is where the "Tom" comes from.</div>
+<div class="ing-found"><strong>Bottles</strong> Hayman's Old Tom · Ransom Old Tom · Freeland Old Tom</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Hendrick's</div></div>
+<div class="ing-desc">A Scottish gin distilled with cucumber and rose petal alongside the standard botanicals — the result is distinctly floral, soft, and more perfumed than a traditional London Dry. The go-to recommendation for guests who say they "don't usually like gin." Excellent in a Martini or Gimlet. One of the best-known premium gins in the world and a reliable crowd-pleaser.</div>
+<div class="ing-found"><strong>Good for</strong> Martinis, Gimlets, gin-skeptic guests</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Song Cai <em>(Vietnamese botanical gin)</em></div></div>
+<div class="ing-desc">A gin made in Vietnam using local botanicals including finger lime, Vietnamese herbs, and Southeast Asian spices. Our most unique gin and a natural fit for EEM's identity. The flavor profile is complex and aromatic — more exotic and herbal than a Western gin, with a bright citrus lift from the finger lime. Worth highlighting to guests who are curious, or who want something that reflects where we are on the menu.</div>
+<div class="ing-found"><strong>Good for</strong> Martinis, Negronis, guests who like unusual spirits</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Thai Basil Lime Leaf Gin <em>(house infusion)</em></div></div>
+<div class="ing-desc">A house gin infusion built with fresh Thai basil and lime leaf. Thai basil gives an anise-like, peppery herbal lift; lime leaf brings bright, perfumed citrus without the acid of juice. Together they turn gin into something distinctly EEM — aromatic, tropical, savory, and Thai-adjacent without tasting sweet. Infusion timing matters: too short reads flat, too long can turn overly green or vegetal.</div>
+<div class="ing-found"><strong>Used in</strong> Yes, No, Maybe So · Herbal gin builds · Thai basil/lime leaf cocktail language</div>
+</div></div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 1</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 2: TEQUILA, MEZCAL, RUM ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Tequila, Mezcal &amp; Rum</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Tequila &amp; Mezcal" id="section-agave">
+<div class="category-header">
+<div class="category-icon icon-agave">🌵</div>
+<div>
+<div class="category-label">Category 03</div>
+<div class="category-name">Tequila &amp; Mezcal</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Tequila <em>(blanco / reposado / añejo)</em></div></div>
+<div class="ing-desc">Made from blue Weber agave, grown in designated regions of Mexico (primarily Jalisco). The three main age statements: <strong>Blanco</strong> — unaged, clear, bright and vegetal. <strong>Reposado</strong> — rested 2–12 months in oak, warmer and rounder. <strong>Añejo</strong> — aged 1–3 years, richest and most complex. Blanco is standard for Margaritas; reposado adds depth; añejo is better sipped. All tequila must be 100% agave — that's always worth confirming if a guest asks.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Batanga (blanco/repo) · Espolòn · Acre Largo · Siete Leguas · Arette · Casa Noble · Volcán</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Mezcal <em>(smoky agave spirit)</em></div></div>
+<div class="ing-desc">Like tequila, mezcal is made from agave — but it can use dozens of varieties (not just blue Weber), and the piñas (hearts) are traditionally roasted in earthen pits before fermentation. That roasting is what creates mezcal's signature smokiness. Think of the difference this way: all tequila is mezcal, but not all mezcal is tequila. Our Union and Banhez are approachable entry points; Los Vecinos and Ilegal Reposado are more complex. Great in a Mezcal Negroni or Oaxacan Old Fashioned.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Union · Banhez · Los Vecinos del Campo · Ilegal Reposado</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sotol Por Siempre <em>(sotol — not tequila)</em></div></div>
+<div class="ing-desc">Sotol is often grouped with mezcal but is technically a different spirit — made from the Desert Spoon plant (Dasylirion), not agave. It's mineral, grassy, and slightly drier than most mezcals, with a unique high-desert character. A good talking point for spirit-curious guests. Listed under our tequila section on the spirit list for simplicity, but worth knowing the distinction.</div>
+<div class="ing-found"><strong>Good for</strong> Sipping, spirit-curious guests, sub for mezcal in cocktails</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Banhez <em>(ensemble mezcal)</em></div></div>
+<div class="ing-desc">An "ensemble" mezcal from Oaxaca, made from a blend of Espadin and Barril agave — approachable and fruit-forward with a lighter smoke than single-varietal mezcals. We also carry Banhez fruit spirits (mango and pineapple) on the cordial shelf, which are separate products. Worth knowing the distinction if a guest asks about them.</div>
+<div class="ing-found"><strong>Good for</strong> Mezcal beginners, cocktail applications where you want lighter smoke</div>
+</div>
+</div>
+</div>
+<div class="category" data-section-name="Rum &amp; Cachaça" id="section-rum">
+<div class="category-header">
+<div class="category-icon icon-rum">🍬</div>
+<div>
+<div class="category-label">Category 04</div>
+<div class="category-name">Rum &amp; Cachaça</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Rum <em>(the full spectrum)</em></div></div>
+<div class="ing-desc">Distilled from sugarcane juice or molasses, rum is one of the most diverse spirit categories in the world. <strong>White/light rum</strong> (Planteray 3 Star, Havana Club) — clean and crisp for Daiquiris. <strong>Aged/dark rum</strong> (Old Monk, Barbancourt, Doctor Bird) — complex, funky, or rich. <strong>Overproof</strong> (Wray &amp; Nephew, Hamilton 151) — intense, used in small amounts. The style is shaped by origin: Jamaican rums are bold and "funky" (ester-heavy); Barbadian are refined; Haitian (Barbancourt) are earthy and graceful.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Planteray 3 Star · Havana Club · Bacardi Añejo · Planteray/Plantation OFTD · Smith &amp; Cross · Doctor Bird · Gosling's · Hamilton 151 · Bacardi 151 · Wray &amp; Nephew</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Smith &amp; Cross <em>(Navy-strength Jamaican)</em></div></div>
+<div class="ing-desc">A powerhouse: 57% ABV, made in the traditional pot still Jamaican style. Intensely funky and aromatic with notes of overripe tropical fruit, banana, and molasses. Used in small amounts to add character to cocktails — a little goes a long way. "Funky" in rum terms refers to a high concentration of esters from long fermentation, not a flavor flaw. Worth explaining if a guest is curious about why Jamaican rums taste so different.</div>
+<div class="ing-found"><strong>Good for</strong> Jungle Bird, Daiquiri variations, boosting other rums</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cachaça 51 <em>(Brazilian cane spirit)</em></div></div>
+<div class="ing-desc">Cachaça is Brazil's national spirit — made from fresh-pressed sugarcane juice (not molasses), which gives it a greener, more vegetal, slightly grassy flavor than rum. Required for a proper Caipirinha. Guests sometimes ask if it tastes like rum: it's similar but distinctly lighter and more agricultural. The most consumed spirit in Brazil and one of the most consumed in the world.</div>
+<div class="ing-found"><strong>Good for</strong> Caipirinha — essentially exclusively</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Pisco <em>(Control Pisco Premium)</em></div></div>
+<div class="ing-desc">A South American grape brandy — made from specific grape varieties grown in Peru or Chile. Clear, slightly floral and fruity, with a characteristic "pisco funk" that's hard to describe but immediately recognizable. The base of a Pisco Sour, Peru's national cocktail — pisco, lime, simple syrup, and Fee Foam (our egg-free foaming agent), topped with Angostura bitters. Often mistaken for a grappa or vodka by guests who haven't encountered it.</div>
+<div class="ing-found"><strong>Good for</strong> Pisco Sour — spirit-curious guests who want something completely different</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 2</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 3: WHISKEY, COGNAC, BRANDY ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Whiskey, Cognac &amp; Brandy</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Whiskey" id="section-whiskey">
+<div class="category-header">
+<div class="category-icon icon-whiskey">🥃</div>
+<div>
+<div class="category-label">Category 05</div>
+<div class="category-name">Whiskey</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Bourbon</div></div>
+<div class="ing-desc">American whiskey made from a mash of at least 51% corn, aged in new charred oak barrels. The corn gives bourbon its characteristic sweetness; the new oak adds vanilla, caramel, and spice. Must be made in the USA. The base of an Old Fashioned, Whiskey Sour, Boulevardier, and Paper Plane. The difference between bourbon and rye: bourbon is sweeter and fuller, rye is drier and spicier. Jameson is Irish whiskey — technically separate from bourbon, though often grouped together as "American-style" by guests.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Maker's Mark · Buffalo Trace · Four Roses · Elijah Craig · Eagle Rare · Angel's Envy · Wild Turkey 101 · Evan Williams White Label Overproof</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Rye Whiskey</div></div>
+<div class="ing-desc">American (or Canadian) whiskey made from a mash of at least 51% rye grain. Drier, more spiced, and more assertive than bourbon — better suited to stirred cocktails where you want the spirit to stand out. The original base of a Manhattan and Sazerac. Rittenhouse and Sazerac are classic cocktail ryes; High West Double Rye is approachable and crowd-pleasing; Pikesville is a premium sipping rye. Always the better Manhattan choice over bourbon if you ask a bartender.</div>
+<div class="ing-found"><strong>Key Bottles</strong> George Dickel Rye · Rittenhouse · Sazerac · High West · Templeton · Basil Hayden Dark Rye · Pikesville</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Scotch Whisky</div></div>
+<div class="ing-desc">Made in Scotland from malted barley and aged a minimum of three years in oak. The flavor profile ranges dramatically: <strong>Highland Park 12</strong> is honeyed, malty, with a whisper of smoke — the most approachable. <strong>Laphroaig 10</strong> is aggressively peated and medicinal — love-it-or-hate-it. <strong>Bruichladdich Islay Barley</strong> is lightly peated and elegant. <strong>Johnnie Walker Black and Buchanan's</strong> are blended — consistent, mixable, what most guests mean when they say "Scotch." The Penicillin cocktail uses both a blended Scotch and a peated single malt together.</div>
+<div class="ing-found"><strong>Key Bottles</strong> JW Black · Buchanan's · Highland Park 12yr · Laphroaig 10yr · Bruichladdich Islay Barley</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Japanese Whisky <em>(Toki, Ohishi, Nikka)</em></div></div>
+<div class="ing-desc">Japan's whisky tradition was modeled on Scotch but evolved into something more delicate, precise, and restrained. <strong>Toki (Suntory)</strong> is light and gentle — the canonical Japanese Highball whisky. <strong>Ohishi</strong> is made from rice, giving it a uniquely soft and slightly sweet character. <strong>Nikka Coffey Grain</strong> is a continuous-still whisky with tropical, creamy notes. None of these are heavy — they're built for appreciation and sipping. The Japanese Highball (Toki + soda) is one of the most elegant simple serves in the world.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Toki (Suntory) · Ohishi (rice whisky) · Nikka Coffey Grain</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Laird's Straight Apple Brandy <em>(100 proof, bottled in bond)</em></div></div>
+<div class="ing-desc">Technically a brandy but often discussed alongside whiskey because of its age and strength. Laird's is America's oldest licensed distillery — making apple brandy since 1698. The bottled-in-bond designation means 100 proof, aged at least 4 years, all from a single distillery and season. Tastes like apple orchard and oak, with a warmth that rivals any whiskey. The base of a Jack Rose cocktail. Worth highlighting to guests who like rye or bourbon — it's a fascinating American spirit with deep historical roots.</div>
+<div class="ing-found"><strong>Good for</strong> Jack Rose, Apple Sours, sipping, historical trivia</div>
+</div>
+</div>
+</div>
+<div class="category" data-section-name="Cognac &amp; Brandy" id="section-cognac">
+<div class="category-header">
+<div class="category-icon icon-cognac">✨</div>
+<div>
+<div class="category-label">Category 06</div>
+<div class="category-name">Cognac &amp; Brandy</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cognac <em>(Hennessy VS · Cognac Park VSOP)</em></div></div>
+<div class="ing-desc">A brandy made specifically from grapes grown in the Cognac region of France. Aged in French oak, producing a spirit with fruity, floral, and sometimes toasty notes. <strong>VS</strong> (Very Special) — minimum 2 years aging. <strong>VSOP</strong> (Very Superior Old Pale) — minimum 4 years, significantly more complexity. Hennessy VS is the workhorse for cocktails (Sidecar, French 75, Vieux Carré). Cognac Park VSOP is more refined and better for sipping. Brandy + cognac are often confused — cognac is always grape-based and always French.</div>
+<div class="ing-found"><strong>Key Bottles</strong> Hennessy VS · Cognac Park VSOP</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Singani 63 <em>(Bolivian grape spirit)</em></div></div>
+<div class="ing-desc">Bolivia's national spirit and its own designated appellation — made from Muscat of Alexandria grapes grown at high altitude in the Andes. Clear like pisco, floral and aromatic like no other spirit in the world. Co-owned and championed by Steven Soderbergh. It has a perfumed, almost wine-like quality that makes it versatile but distinctive. Guests who ask about it deserve a real answer: it's not quite vodka, not quite pisco, not quite grappa — it's its own thing entirely.</div>
+<div class="ing-found"><strong>Good for</strong> Spirit-curious guests, light cocktail applications, sipping</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 3</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 4: AMARI & BITTERS ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Amari &amp; Bitters</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Amaro — Italian Bitter Liqueurs" id="section-amaro">
+<div class="category-header">
+<div class="category-icon icon-amaro">🌑</div>
+<div>
+<div class="category-label">Category 07</div>
+<div class="category-name">Amaro <em>— Italian Bitter Liqueurs</em></div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Amaro <em>(what it is)</em></div></div>
+<div class="ing-desc">Italian for "bitter." Amaro is a broad category of herbal liqueurs made from infused roots, botanicals, citrus peel, and spices, typically sweetened to balance the bitterness. Originated in Italian monasteries as digestive medicines. Today they range from barely bitter (Aperol) to brutally challenging (Fernet-Branca). The standard guest shorthand: amaro is meant to be sipped slowly after a meal as a digestif. But many have migrated into cocktails — and we use them extensively. It's one of the most interesting and underappreciated categories in spirits.</div>
+<div class="ing-found"><strong>Our Bottles</strong> Aperol · Campari · Cynar · Aperitivo Nonino · Amaro Nonino · Ramazzotti · Montenegro · Averna · Meletti · Ciociaro · Fernet-Branca · Strega · Malört</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Campari</div></div>
+<div class="ing-desc">The bright red, medium-bitter Italian aperitivo — one of the most famous bitters in the world. Made from a secret recipe of herbs and fruit, including bitter orange. The base of a Negroni, Boulevardier, Jungle Bird, Americano, and Aperol Spritz's bolder cousin. Guests who find Campari "too bitter" often do fine with Aperol. The color is natural, from carmine (historically from insects) — now the US version uses artificial red dye. No major allergen concerns.</div>
+<div class="ing-found"><strong>Cocktails</strong> Negroni · Boulevardier · Americano · Jungle Bird · Mezcal Negroni</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Aperol</div></div>
+<div class="ing-desc">Campari's lighter, sweeter, lower-ABV sibling — orange rather than red, with a gentler bitterness and a prominent orange flavor. Made by the same Campari Group. The base of the Aperol Spritz — the single most ordered cocktail in Europe for the last decade. Also in the Paper Plane (alongside Campari's territory but lighter). Great gateway amaro for guests who are new to bitter flavors. At 11% ABV, it's much lower than most spirits.</div>
+<div class="ing-found"><strong>Cocktails</strong> Aperol Spritz · Paper Plane · Naked and Famous</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cynar <em>(artichoke amaro)</em></div></div>
+<div class="ing-desc">A medium-weight Italian amaro made with 13 herbs and plants, with artichoke (cynara scolymus) as its namesake ingredient. It's earthy, vegetal, bittersweet, and herbal — slightly bitter on the finish with a surprising sweetness underneath. Don't let the "artichoke" put guests off: it doesn't taste like artichokes the way you'd expect. Beautiful in a Cynar Spritz (with prosecco and soda) or as a substitute for Campari in a Negroni riff. Underrated and worth promoting.</div>
+<div class="ing-found"><strong>Cocktails</strong> Cynar Spritz · Negroni variations · Low-ABV sipping</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fernet-Branca</div></div>
+<div class="ing-desc">The most intense and challenging amaro we carry — made from 27 herbs and spices including myrrh, rhubarb, chamomile, cardamom, aloe, and saffron, with a prominent menthol character. Very dark, very bitter, very medicinal. Beloved by industry people and adventurous guests. A Fernandito (Fernet + Coke) is Argentina's most popular cocktail. Also appears in the Toronto (with rye) and the Hanky Panky (with gin). Not a casual rec — but a great story to tell guests who are curious about what bartenders drink after their shift.</div>
+<div class="ing-found"><strong>Cocktails</strong> Fernet + Coke · Toronto · Hanky Panky · Café Correcto</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Amaro Nonino <em>(grappa-based)</em></div><div class="allergen-tags"><span class="allergen-tag tag-nut">Tree Nut adj.</span></div></div>
+<div class="ing-desc">A lighter, more elegant amaro made on a grappa base — fruity, floral, and gently bitter. One of the most food-friendly amari. Essential in the Paper Plane (alongside Aperol, bourbon, and lemon). Produced by the Nonino distillery in Friuli, Italy — a family operation known for their grappas. The "tree nut adjacent" flag: Nonino's distillery also processes walnut products — cross-contact possible for highly sensitive guests. Always check with the bar manager for current allergen guidance.</div>
+<div class="ing-found"><strong>Cocktails</strong> Paper Plane · Digestif sipping</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Amaro Montenegro · Amaro Averna · Amaro Ramazzotti · Amaro Meletti · Amaro Ciociaro</div></div>
+<div class="ing-desc">Five medium-weight amari, each with its own character. <strong>Montenegro</strong> — delicate, floral, caramel-forward. <strong>Averna</strong> — dark, rooty, and rich (used in a Black Manhattan). <strong>Ramazzotti</strong> — clean and slightly bitter, a classic Milanese style. <strong>Meletti</strong> — anise-forward and slightly sweet, made in the Marche region. <strong>Ciociaro</strong> — citrusy, herbal, and lightly bitter, made in Lazio. When guests ask which amaro they should try, Montenegro and Averna are the safest starting points.</div>
+<div class="ing-found"><strong>Good for</strong> Digestif rec, Amaro tasting, cocktail building</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Jeppson's Malört <em>(Chicago's own)</em></div></div>
+<div class="ing-desc">A wormwood-based Swedish-style bitters made in Chicago — infamously bitter, herbal, and challenging. The flavor profile is often described as "grapefruit pith, stale cigarettes, and regret" by people who love it. A cult classic, a rite of passage, and a legitimate bar conversation piece. We carry it because it's a legitimate spirit with a devoted following. Serve with a knowing smirk. Guests who order it know what they're getting into — guests who don't should be warned before their first sip.</div>
+<div class="ing-found"><strong>Good for</strong> Shots, the truly adventurous, bar conversation</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Aperitivo Nonino <em>(lighter botanical)</em></div></div>
+<div class="ing-desc">Distinct from Amaro Nonino — this is a lighter, lower-ABV aperitivo-style product from the same distillery. More floral and delicate than the amaro, positioned as a before-dinner drink rather than a digestif. Functions similarly to Aperol in terms of weight but with more herbal complexity. A good option for guests who want something lighter than a Negroni but more interesting than a straight Aperol Spritz.</div>
+<div class="ing-found"><strong>Good for</strong> Aperitivo hour, light cocktail building</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Strega <em>(Italian herbal liqueur)</em></div></div>
+<div class="ing-desc">An Italian liqueur from Benevento made from over 70 herbs and spices — yellow in color (from saffron), with a complex flavor of mint, fennel, and pine. The name means "witch" in Italian. Used in the Bijou cocktail alongside gin and sweet vermouth. Not strictly an amaro (it's slightly sweet rather than bitter-forward) but lives in the same family. Worth knowing: it's one of Italy's oldest commercial liqueurs, produced since 1860, and has a passionate cult following.</div>
+<div class="ing-found"><strong>Cocktails</strong> Bijou</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 4</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 5: LIQUEURS & CORDIALS ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Liqueurs &amp; Cordials</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Fruit &amp; Floral Liqueurs" id="section-fruit-floral">
+<div class="category-header">
+<div class="category-icon icon-liqueur">🍊</div>
+<div>
+<div class="category-label">Category 08</div>
+<div class="category-name">Fruit &amp; Floral Liqueurs</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Grand Marnier &amp; Ferrand Dry Curaçao <em>(orange liqueurs)</em></div></div>
+<div class="ing-desc">Orange liqueurs give cocktails citrus depth, sweetness, and structure. <strong>Grand Marnier</strong> is Cognac-based, richer, rounder, and more spirit-forward — a premium orange liqueur that works beautifully in Margaritas, Sidecars, Cosmos, and French 75s. <strong>Ferrand Dry Curaçao</strong> is our well curaçao: a drier, brandy-based orange liqueur made in the classic curaçao style, with bitter orange peel, warm spice, and less candy-sweetness than standard triple sec. When a spec calls for curaçao or orange liqueur, Ferrand is the default well answer; Grand Marnier is the richer, more plush upgrade.</div>
+<div class="ing-found"><strong>Cocktails</strong> Margarita · Sidecar · Cosmopolitan · French 75 · Singapore Sling · Mai Tai variations · Any curaçao/orange liqueur call</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">St-Germain <em>(elderflower liqueur)</em></div></div>
+<div class="ing-desc">Made from fresh elderflowers harvested once a year in the French Alps — pressed and macerated immediately to capture a flavor that's almost impossible to describe. Lychee, pear, tropical flower, and honey. Delicate, aromatic, and beautiful. The base of a Hugo Spritz (with prosecco and mint) and a natural pairing with gin. Often called "bartender's ketchup" because it makes almost anything taste better. Do not confuse elderflower with elderberry — completely different plants and flavors.</div>
+<div class="ing-found"><strong>Cocktails</strong> Hugo Spritz · St-Germain Cocktail · Gin pairings</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Combier Liqueurs <em>(Pamplemousse · Rosé · Cassis)</em></div></div>
+<div class="ing-desc">Three Combier fruit liqueurs from Saumur, France. <strong>Pamplemousse</strong> — grapefruit liqueur, bright and citrusy. <strong>Rosé</strong> — a delicate rose-flavored liqueur, floral and softly sweet. <strong>Cassis</strong> — black currant, deep and fruity. Combier also makes the Pêche de Vigne (see below). The Cassis is used for Kir Royale (with prosecco) and as a sub for raspberry syrup in a Clover Club. The Pamplemousse is excellent in Paloma and grapefruit-based cocktails.</div>
+<div class="ing-found"><strong>Cocktails</strong> Kir Royale (Cassis) · Paloma variations (Pamplemousse) · Clover Club (Cassis)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Combier Pêche de Vigne <em>(vineyard peach)</em></div></div>
+<div class="ing-desc">A French peach liqueur made from pêche de vigne — a small, intensely flavored variety of peach traditionally grown between vineyard rows. More complex and less cloying than standard peach schnapps. A natural sub for any recipe calling for peach schnapps (Sex on the Beach, Bellinis) while being legitimately delicious on its own. The vineyard peach has a deeper, more aromatic quality than standard peaches — worth mentioning to guests who know their spirits.</div>
+<div class="ing-found"><strong>Cocktails</strong> Sex on the Beach · Bellini · Peach cocktail riffs</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Banhez Mango &amp; Banhez Pineapple <em>(fruit distillates)</em></div></div>
+<div class="ing-desc">Oaxacan fruit distillates — technically spirits rather than liqueurs (lower sugar, higher proof, more like fruit eau de vie than sweet cordials). Made by the same producer as Banhez mezcal using locally grown tropical fruits. Intensely aromatic with a clean fruit flavor that isn't candy-sweet. Versatile as modifiers in tropical cocktails, Margarita riffs, or simply over ice. Completely different from the mezcal Banhez — same label family, different product.</div>
+<div class="ing-found"><strong>Good for</strong> Tropical cocktail riffs, spirit-forward fruit builds</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Giffard Banane du Brésil <em>(banana liqueur)</em></div></div>
+<div class="ing-desc">A premium French banana liqueur from the house of Giffard, made with Brazilian bananas. More complex and less artificial-tasting than generic crème de banane — tastes of ripe banana rather than banana runts candy. Used in tropical cocktail builds and as a modifier. Giffard's quality is well above standard fruit liqueurs; they're a benchmark producer. Worth knowing if a guest asks about banana in a cocktail.</div>
+<div class="ing-found"><strong>Good for</strong> Tropical cocktails, Daiquiri riffs, banana Old Fashioned variations</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Orchard Apricot Liqueur <em>(Rothman &amp; Winter)</em></div></div>
+<div class="ing-desc">An Austrian apricot liqueur made from Klosterneuburger apricots — the same variety used in traditional Viennese pastry. Intensely fruity and true to the fruit, with a pleasant almond-like note from the pit. One of the classic components of tropical and tiki-style cocktails, and a staple in many spec cocktails. Not cloyingly sweet — more like concentrated fresh apricot than jam. A good answer when guests are looking for something fruit-forward but not sugary.</div>
+<div class="ing-found"><strong>Good for</strong> Tropical builds, Daiquiri riffs, fruit-forward cocktails</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Lillet Blanc <em>(French aperitif wine)</em></div></div>
+<div class="ing-desc">A French aromatized wine — a blend of Bordeaux wines and citrus liqueurs, lightly sweet and floral. More wine-like than a vermouth, slightly sweeter and less herb-forward. The crucial ingredient in a Corpse Reviver #2. James Bond originally specified Kina Lillet (a more bitter predecessor) in his Vesper Martini — Lillet Blanc is the modern approximation. Stores like an open bottle of wine: keep refrigerated, use within a few weeks of opening.</div>
+<div class="ing-found"><strong>Cocktails</strong> Corpse Reviver #2 · Vesper Martini (sub)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Luxardo Maraschino <em>(cherry liqueur)</em></div></div>
+<div class="ing-desc">Made from Marasca cherries — the same small, dark, sour Croatian cherries used to make Luxardo's Maraschino cherries. The liqueur is clear, complex, and only gently sweet — it tastes of cherry pit and almond more than cherry fruit. Essential in a Hemingway Daiquiri, Last Word, and Aviation. Not the same as the bright red "maraschino" flavor most people know from their childhood — this is the serious, original version. A small amount adds a floral, nutty complexity that can't be replicated.</div>
+<div class="ing-found"><strong>Cocktails</strong> Hemingway Daiquiri · Last Word · Aviation</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Midori <em>(Japanese melon liqueur)</em></div></div>
+<div class="ing-desc">A Japanese liqueur made from two varieties of Japanese muskmelon (Yubari and Musk). Bright green, sweet, and unmistakably melon. Launched in the US at Studio 54 in 1978 and immediately iconic. Used in Midori Sours, Japanese Slippers, and Melon Balls. The sweetness is real — balance with citrus. Guests who remember it from the '80s will appreciate seeing it on the shelf; younger guests often haven't encountered it and are curious. Worth describing as "fresh, ripe melon, not synthetic" — because Midori genuinely isn't.</div>
+<div class="ing-found"><strong>Cocktails</strong> Midori Sour · Japanese Slipper</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sloe Gin &amp; Ya Dong Sloe Gin <em>(berry-herbal float)</em></div></div>
+<div class="ing-desc">Sloe gin is a red liqueur made by infusing gin with sloe berries, giving it tart berry fruit, gentle sweetness, and a deep ruby color. Our Ya Dong Sloe Gin takes that base and infuses it with Thai herbal/spice aromatics, creating an earthy, warming, mysterious float. It is a visual crown and a flavor shift — berry first, then spice and herbs.</div>
+<div class="ing-found"><strong>Used in</strong> Life of Luxury · Guest language: berry, herbal, Thai spice, aromatic float</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Lychee, Passionfruit, Strawberry &amp; Mango Boba Syrups <em>(fruit bases)</em></div></div>
+<div class="ing-desc">Boba syrups are concentrated fruit syrups used in batching and house cordials. They bring strong, clear fruit identity and sweetness, but they usually need acid, spirit, water, or another syrup to become balanced. Lychee reads floral and grape-like; passionfruit is tart and tropical; strawberry is soft and red-fruited; mango is lush and round. These are prep ingredients, not generic juice substitutes.</div>
+<div class="ing-found"><strong>Used in</strong> Separation Anxiety · Life of Luxury · Secret Serendipity · Kingston Fix</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Guava Nectar &amp; Agave Guava Purée <em>(tropical fruit base)</em></div></div>
+<div class="ing-desc">Guava brings tropical fruit, soft acidity, and a pink, floral sweetness that sits between pear, strawberry, and passionfruit. We use both guava nectar and agave-guava purée depending on the build. Nectar is thinner and juice-like; purée is thicker and more textural. Agave guava purée also brings agave sweetness, making it a natural fit with tequila and rosé.</div>
+<div class="ing-found"><strong>Used in</strong> Pink Coffin · Secret Serendipity · Strawberry Guava Cordial</div>
+</div></div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 5</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 6: HERBAL, NUT & SPECIALTY LIQUEURS ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Herbal, Nut &amp; Specialty Liqueurs</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Herbal &amp; Spiced Liqueurs" id="section-herbal-spiced">
+<div class="category-header">
+<div class="category-icon icon-liqueur">🌱</div>
+<div>
+<div class="category-label">Category 09</div>
+<div class="category-name">Herbal &amp; Spiced Liqueurs</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">L'Excuse Herbal Liqueur <em>(our Chartreuse)</em></div></div>
+<div class="ing-desc">A Michigan-made herbal liqueur produced in two styles — one clear-green (subbing for green Chartreuse) and one amber (subbing for yellow Chartreuse). Made with botanicals including local herbs, roots, and citrus. The original Chartreuse is made by Carthusian monks in France from 130 plants and is one of the most complex liqueurs ever made. L'Excuse captures that spirit beautifully — herbal, bright, with a characteristic warmth. Essential in Last Word (green style) and Naked and Famous (amber style). When you use it, tell guests: "We use L'Excuse — a local herbal liqueur that stands in for Chartreuse." Own it proudly.</div>
+<div class="ing-found"><strong>Cocktails</strong> Last Word (green) · Naked and Famous (amber) · Bijou riffs · Any Chartreuse call</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Bénédictine D.O.M.</div></div>
+<div class="ing-desc">One of the oldest liqueurs in the world — made since 1510 by Bénédictine monks in Normandy, France. Built from 27 plants and spices including hyssop, angelica, lemon balm, saffron, and thyme. D.O.M. stands for "Deo Optimo Maximo" (To God, Most Good, Most Great). Warm, honeyed, herbal, and complex — used in the Singapore Sling and Vieux Carré. Very small amounts add enormous depth to stirred cocktails. A genuinely ancient and fascinating product with an incredible backstory worth sharing.</div>
+<div class="ing-found"><strong>Cocktails</strong> Vieux Carré · Singapore Sling · B&amp;B (Bénédictine &amp; Brandy)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Velvet Falernum <em>(John D. Taylor's)</em></div></div>
+<div class="ing-desc">A Barbadian liqueur made from rum, lime, clove, almond, and ginger — sweet, spiced, and tropical. A classic component in tiki and Caribbean cocktails. The flavor is warm and aromatic — like spiced lime syrup with rum backbone. Named after a legendary Bajan recipe, and John D. Taylor's remains the benchmark. The almond content means it contains tree nuts — always flag for guests with nut allergies.</div>
+<div class="ing-found"><strong>⚠ Contains almonds (tree nut allergen)</strong></div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">St. Elizabeth Allspice Dram</div><div class="allergen-tags"><span class="allergen-tag tag-alcohol">High Proof</span></div></div>
+<div class="ing-desc">A Jamaican rum-based liqueur intensely flavored with allspice berries (also called pimento). Allspice tastes like a combination of clove, cinnamon, and nutmeg — all at once, from a single berry. Used in small amounts in tropical and tiki cocktails for a spiced warmth that's distinctive and hard to replicate. A few drops can transform a cocktail; too much overwhelms everything else. Not widely known by guests — a good talking point when a cocktail includes it.</div>
+<div class="ing-found"><strong>Good for</strong> Tropical builds, spiced cocktail modifiers</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Ancho Reyes <em>(chile ancho liqueur)</em></div></div>
+<div class="ing-desc">A Mexican liqueur made from dried ancho chiles (poblano peppers that have been dried) macerated in cane spirit. Smoky, slightly sweet, with a warm, building heat rather than sharp spice. The base of our Spicy Margarita and Bee Sting. Not as aggressively hot as you might expect — the heat is more about warmth and complexity than burn. Guests who want something spicy will appreciate knowing what "ancho" actually means. They're mild-to-medium chiles — the same ones used in mole.</div>
+<div class="ing-found"><strong>Cocktails</strong> Spicy Margarita · Bee Sting</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">NDD Ginger Liqueur <em>(New Deal Distillery)</em></div></div>
+<div class="ing-desc">Made right here in Portland by New Deal Distillery (also our coffee liqueur producer) — built from fresh ginger, cane sugar, and neutral spirit. Clean, bright ginger heat without the sweetness of a ginger syrup. Used in the Penicillin (as part of the honey-ginger component) and any cocktail where you want real ginger character without sourness or syrup weight. The New Deal connection is a nice local story for guests who ask about Oregon spirits.</div>
+<div class="ing-found"><strong>Cocktails</strong> Penicillin · Ginger Bee's Knees</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Licor 43 <em>(Cuarenta y Tres)</em></div></div>
+<div class="ing-desc">A Spanish liqueur made from 43 ingredients — citrus, vanilla, and various aromatic herbs. The result is sweet, warm, and unmistakably vanilla-forward. Made in Cartagena, Spain, by the same family since 1946. Used as our stand-in for Galliano (Harvey Wallbanger), where its vanilla-herbal profile does the same job beautifully. Also excellent over vanilla ice cream (a classic Spanish serve called "Carajillo"). When guests ask what it is: "Spanish vanilla-citrus liqueur" is the short answer.</div>
+<div class="ing-found"><strong>Cocktails</strong> Harvey Wallbanger (sub for Galliano) · Carajillo (with coffee)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Nixta <em>(corn liqueur, Jilotepec)</em></div></div>
+<div class="ing-desc">A Mexican liqueur made from nixtamalized corn — the same corn-preparation process used to make tortillas. The name "nixta" is short for nixtamalization (cooking corn in an alkaline solution, which transforms it chemically and nutritionally). The flavor is distinctly corn-forward but in a sophisticated way: earthy, slightly sweet, with a tortilla warmth. A genuinely unique product with no real equivalent. Great in a Corn Old Fashioned, or as a modifier in tequila and mezcal cocktails. A thoughtful rec for guests who love agave spirits and want to try something adjacent.</div>
+<div class="ing-found"><strong>Good for</strong> Spirit-curious guests, tequila/mezcal adjacent builds</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Pernod Absinthe &amp; Herbsaint</div></div>
+<div class="ing-desc">Two anise-flavored spirits used in small amounts — primarily as a glass rinse in the Sazerac and as a component in the Corpse Reviver #2. <strong>Absinthe</strong> is a high-proof spirit (68% ABV for Pernod) made from wormwood, anise, and fennel. Despite the mythology, it doesn't cause hallucinations — the active compound (thujone) is present in negligible amounts. <strong>Herbsaint</strong> is a New Orleans absinthe substitute — lighter and lower proof, more anise-forward. Both are rinse quantities only — a little goes a very long way.</div>
+<div class="ing-found"><strong>Cocktails</strong> Sazerac (rinse) · Corpse Reviver #2 (rinse) · Death in the Afternoon</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Nonino Green Walnut Liqueur <em>(walnut allergen)</em></div><div class="allergen-tags"><span class="allergen-tag tag-nut">Tree Nut</span></div></div>
+<div class="ing-desc">A walnut-based liqueur from Nonino with dark, earthy, nutty, bittersweet depth. This is a real tree nut allergen item — not just “nutty flavor.” If a guest mentions a tree nut or nut allergy, do not serve drinks containing this without manager confirmation and explicit guest acknowledgment. It is especially important because guests may not recognize “green walnut liqueur” as an allergy flag.</div>
+<div class="ing-found"><strong>⚠ Used in</strong> Kingston Fix · Contains walnut · Tree nut allergen — disclose proactively</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Ya Dong Spice Packet <em>(Thai herbal infusion)</em></div></div>
+<div class="ing-desc">Ya Dong is a Thai herbal-spirit tradition built around botanicals steeped into alcohol. Our prep uses a Ya Dong spice packet infused into sloe gin, giving the float earthy, warming, aromatic complexity. It is a strong staff storytelling point: Thai herbal tradition, berry liqueur, and spice all landing in one visible float.</div>
+<div class="ing-found"><strong>Used in</strong> Life of Luxury · Ya Dong Sloe Gin float</div>
+</div></div>
+</div>
+<div class="category" data-section-name="Nut, Coffee &amp; Specialty Liqueurs" id="section-nut-coffee">
+<div class="category-header">
+<div class="category-icon icon-liqueur">☕</div>
+<div>
+<div class="category-label">Category 10</div>
+<div class="category-name">Nut, Coffee &amp; Specialty Liqueurs</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Luxardo Amaretto <em>· Frangelico</em></div><div class="allergen-tags"><span class="allergen-tag tag-nut">Tree Nut</span></div></div>
+<div class="ing-desc"><strong>Luxardo Amaretto</strong> — an Italian almond liqueur made from Marasca cherry pits (not almonds — the almond flavor comes from amygdalin in the cherry pit). Sweet, nutty, and aromatic. Base of a Godfather (with Scotch), Godmother (with vodka), and Amaretto Sour. <strong>Frangelico</strong> — a hazelnut liqueur from Piedmont, made from Tonda Gentile hazelnuts. Toasty, nutty, and warm. Both are tree nut allergen products — always flag for nut-allergic guests before using either in a cocktail. Never serve in a drink ordered by a guest who mentioned nut allergies.</div>
+<div class="ing-found"><strong>⚠ Tree nut allergen — disclose proactively</strong><br/><strong>Cocktails</strong> Godfather · Godmother · Amaretto Sour · Frangelico cocktails</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">NDD Coffee Liqueur &amp; Mr. Black</div></div>
+<div class="ing-desc"><strong>NDD Coffee Liqueur</strong> — made by New Deal Distillery in Portland from coffee roasted by Coava Coffee. Local, craft, and made with genuinely good coffee. <strong>Mr. Black</strong> — an Australian cold-brew coffee liqueur with a higher coffee-to-sugar ratio than Kahlúa, making it less sweet and more coffee-forward. Together they're the go-to for Espresso Martinis and Black Russians. The difference from Kahlúa: both are higher quality and less cloying. Guests who want a real coffee flavor (not a sweet coffee candy flavor) should get Mr. Black or NDD.</div>
+<div class="ing-found"><strong>Cocktails</strong> Espresso Martini · Black/White Russian · Café Correcto</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Luxardo Bitter Bianco</div></div>
+<div class="ing-desc">A white (clear) bitter aperitivo from Luxardo — the same bittersweet profile as Campari or Aperol but transparent, making it visually distinct in cocktails. Less sweet than Aperol, slightly less bitter than Campari. Used in N/A and white-spirit Negroni builds where maintaining a clear cocktail matters. A great conversation piece — guests who know Campari will be curious about the clear version. A Bianco Negroni with clear gin, dry vermouth, and this is visually stunning.</div>
+<div class="ing-found"><strong>Cocktails</strong> White Negroni · N/A builds · Clear aperitivo cocktails</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Lyre's Agave Blanco <em>(non-alcoholic)</em></div><div class="allergen-tags"><span class="allergen-tag tag-na">N/A</span></div></div>
+<div class="ing-desc">A non-alcoholic spirit that mimics the flavor profile of blanco tequila using natural flavors — agave, citrus, and a light botanical character. Part of the Lyre's non-alcoholic spirits range, one of the most credible N/A spirits producers in the world. Used for guests who request a non-alcoholic Margarita or who are avoiding alcohol but don't want a mocktail. It's not identical to tequila, but it's a thoughtful, considered option that takes the guest seriously. Always tell the guest it's non-alcoholic so they can set expectations.</div>
+<div class="ing-found"><strong>Good for</strong> Non-alcoholic Margarita · Spirit-forward N/A builds</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 6</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 7: VERMOUTHS, MIXERS & GARNISHES ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Vermouths, Bitters, Mixers &amp; Garnishes</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Vermouth &amp; Bitters" id="section-vermouth">
+<div class="category-header">
+<div class="category-icon icon-vermouth">🍷</div>
+<div>
+<div class="category-label">Category 11</div>
+<div class="category-name">Vermouth &amp; Bitters</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Dry Vermouth <em>(French style)</em></div><div class="allergen-tags"><span class="allergen-tag tag-sulfite">Sulfites</span></div></div>
+<div class="ing-desc">An aromatized, fortified white wine — flavored with herbs, roots, and botanicals, then fortified with neutral spirit. "Dry" means lower sugar, more herbal and crisp. The key ingredient in a Dry Martini. Vermouth is wine — it goes stale after opening. Keep refrigerated and use within 3–4 weeks of opening. Stale vermouth is one of the most common reasons a Martini tastes off. The sulfite tag: all wine-based products contain sulfites as a natural byproduct of fermentation.</div>
+<div class="ing-found"><strong>Cocktails</strong> Martini · Bamboo · Corpse Reviver #2</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sweet Vermouth <em>(Italian style)</em></div><div class="allergen-tags"><span class="allergen-tag tag-sulfite">Sulfites</span></div></div>
+<div class="ing-desc">Darker, richer, and sweeter than dry vermouth — made from red or white wine with a more pronounced herbal character and a higher sugar content. Essential in a Manhattan, Negroni, Boulevardier, and Americano. Like dry vermouth, it degrades quickly once opened and must be refrigerated. When a guest asks why their Manhattan at home never tastes as good as a bar's: it's almost always old vermouth sitting on a warm shelf.</div>
+<div class="ing-found"><strong>Cocktails</strong> Manhattan · Negroni · Boulevardier · Americano · Sbagliato</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Angostura Bitters</div></div>
+<div class="ing-desc">The most famous bitters in the world — made in Trinidad since 1824 from a secret recipe of herbs and spices with a pronounced gentian root bitterness. Used in dashes, not sips. A few drops add aromatic complexity to an Old Fashioned, Manhattan, or Pisco Sour without making the drink taste bitter. The distinctive oversized paper label is intentional — a legend says when the factory ran out of the right size label, they used the only paper they had, and it became their signature. Contains about 44% alcohol but is used in such small quantities it's considered non-alcoholic by most standards.</div>
+<div class="ing-found"><strong>Cocktails</strong> Old Fashioned · Manhattan · Sazerac · Pisco Sour · Many others</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Peychaud's Bitters</div></div>
+<div class="ing-desc">A New Orleans-born bitters created by Antoine Peychaud in the 1830s — lighter, more floral, and more anise-forward than Angostura. The essential ingredient in a Sazerac alongside the rye. Also used in a Vieux Carré. The flavor is distinctly different from Angostura — more delicate, with a cherry and anise note. A beautiful piece of American cocktail history: Peychaud's apothecary is widely credited as one of the origins of the term "cocktail."</div>
+<div class="ing-found"><strong>Cocktails</strong> Sazerac · Vieux Carré</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Orange Bitters</div></div>
+<div class="ing-desc">A gentler, citrus-forward bitters made from bitter orange peel — more aromatic than Angostura, with less spice intensity. Used in Martinis, Old Fashioneds (alongside Angostura), and the Bamboo. A good modifier for any cocktail where you want citrus presence without adding juice. Often more interesting than most guests expect from a "dash" ingredient — the right bitters can be the difference between a flat cocktail and a perfectly balanced one.</div>
+<div class="ing-found"><strong>Cocktails</strong> Martini · Old Fashioned (paired with Angostura) · Bamboo</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Wakame Vermouth <em>(house-infused sweet vermouth)</em></div></div>
+<div class="ing-desc">Sweet vermouth infused with dry wakame, a Japanese sea vegetable. The goal is not an obvious seaweed flavor — it adds briny, savory, umami depth and a subtle saline edge that sits beautifully under rye whiskey. Treat it like a house modifier: keep it labeled, dated, refrigerated, and timed exactly during prep so it stays savory instead of vegetal.</div>
+<div class="ing-found"><strong>Used in</strong> 3 Pac · Staff language: briny, savory, umami, saline, not seafood-forward</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sherry &amp; Pedro Ximénez <em>(PX)</em></div></div>
+<div class="ing-desc">Sherry is a fortified wine from southern Spain. Pedro Ximénez, or PX, is the dark, sweet, raisiny style made from grapes that are often dried before pressing, giving it deep dried-fruit, molasses, fig, and syrupy notes. In cocktails, PX is usually a seasoning amount — often a bar spoon — used to round out spirit-forward builds without making them read like dessert.</div>
+<div class="ing-found"><strong>Used in</strong> 3 Pac · Good language: raisin, dried fruit, rich, fortified wine, rounding note</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Dolin Blanc &amp; Blanc Vermouth <em>(floral dry/blanc style)</em></div></div>
+<div class="ing-desc">Blanc vermouth sits between dry and sweet vermouth: pale, gently sweet, floral, lightly herbal, and softer than classic dry vermouth. Dolin Blanc brings a delicate wine-based lift that works beautifully in martini-adjacent cocktails where the build should stay clean, cold, and aromatic rather than heavy.</div>
+<div class="ing-found"><strong>Used in</strong> Have Fun Help Each Other · Martini and white-vermouth riffs</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Specialty Bitters &amp; Floral Waters <em>(rose, honey, black lemon, orange blossom)</em></div></div>
+<div class="ing-desc">Beyond Angostura, Peychaud’s, and orange bitters, we use small-dose aromatic modifiers including rose water bitters, honey bitters, black lemon bitters, and orange blossom water. These are seasoning tools: they add aroma, floral lift, citrus peel, honeyed depth, or dried-citrus complexity without becoming the main ingredient. Use them carefully and keep names searchable for staff because they often appear in batch specs rather than guest-facing drink descriptions.</div>
+<div class="ing-found"><strong>Used in</strong> Pink Coffin · Secret Serendipity · Taeng Thai Cooler · N/A and floral builds</div>
+</div></div>
+</div>
+<div class="category" data-section-name="Mixers, Juices &amp; Garnishes" id="section-mixers">
+<div class="category-header">
+<div class="category-icon icon-mixer">🫧</div>
+<div>
+<div class="category-label">Category 12</div>
+<div class="category-name">Mixers, Juices &amp; Garnishes</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Ginger Beer</div></div>
+<div class="ing-desc">Brewed (not just flavored) carbonated ginger drink — significantly more ginger heat and complexity than ginger ale, which is just soda with ginger flavoring. Essential in a Moscow Mule, Kentucky Mule, Dark &amp; Stormy, and Penicillin builds. The difference matters: ginger ale won't make a proper mule. For guests who ask "what's the difference?" — ginger beer has a real ginger bite. Not the same as ginger ale and not interchangeable in cocktail applications.</div>
+<div class="ing-found"><strong>Cocktails</strong> Moscow/Kentucky/Mexican Mule · Dark &amp; Stormy</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Juices &amp; Nectars</div></div>
+<div class="ing-desc">We carry: <strong>pineapple juice</strong> (tropical cocktails, Jungle Bird), <strong>orange juice</strong> (Mimosa, Tequila Sunrise, Screwdriver), <strong>cranberry juice</strong> (Cosmopolitan, Madras), <strong>white grapefruit juice</strong> (Paloma, Greyhound, Hemingway Daiquiri), <strong>guava nectar</strong> and <strong>mango nectar</strong> (Bellini variations, tropical builds). The grapefruit is white grapefruit — less sweet, more tart than ruby red. When a recipe calls for grapefruit juice, this is what we use.</div>
+<div class="ing-found"><strong>Good for</strong> All juice-forward cocktails — see individual drink recipes for specifics</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Coca-Cola &amp; Diet Coke <em>(cola mixers)</em></div></div>
+<div class="ing-desc">We carry both <strong>Coca-Cola</strong> and <strong>Diet Coke</strong>. Cola is a classic highball mixer — sweet, carbonated, familiar, and especially useful with rum, whiskey, Fernet, and amaro. Diet Coke is the sugar-free cola option for guests who ask for it. The most important staff note: cola is not interchangeable with soda water or tonic; it brings sweetness, caramel, phosphoric bite, and a strong flavor of its own.</div>
+<div class="ing-found"><strong>Good for</strong> Rum &amp; Coke · Fernet + Coke · Whiskey Coke · Amaro highballs · Guest-call mixed drinks</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Coconut Water <em>(light tropical mixer)</em></div></div>
+<div class="ing-desc">We carry <strong>coconut water</strong> as a mixer. It is lighter, cleaner, and less sweet than coconut cream or coconut milk, with a soft tropical character that can lengthen a drink without making it heavy. It works especially well with rum, tequila, mezcal, gin, pineapple, lime, and spicy or herbal builds. When guests ask for something refreshing but not soda-forward, coconut water is a great option to keep in mind.</div>
+<div class="ing-found"><strong>Good for</strong> Tropical highballs · Rum, agave, and gin builds · Pineapple/lime/spicy cocktails · Low-sugar guest requests</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Jarritos <em>(pineapple, grapefruit &amp; mandarin)</em></div></div>
+<div class="ing-desc">We offer <strong>Jarritos</strong> as a Mexican soda mixer in three flavors: <strong>pineapple</strong>, <strong>grapefruit</strong>, and <strong>mandarin</strong>. Jarritos are bright, sweet, carbonated, and fruit-forward — great for casual highballs or guest-call builds where the flavor should be fun and obvious. Pineapple leans tropical, grapefruit works naturally with tequila and mezcal in Paloma-adjacent builds, and mandarin brings an orange-citrus soda profile that pairs well with agave, vodka, rum, and whiskey.</div>
+<div class="ing-found"><strong>Flavors</strong> Pineapple · Grapefruit · Mandarin<br/><strong>Good for</strong> Tequila highballs · Mezcal highballs · Paloma riffs · Tropical soda builds · Guest-call mixed drinks</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fresh Lemon Juice &amp; Fresh Lime Juice <em>(daily citrus)</em></div></div>
+<div class="ing-desc">Fresh citrus is one of the core building blocks of the bar. <strong>Lemon juice</strong> brings bright, clean acidity and reads slightly softer and rounder — essential in Whiskey Sours, Bee's Knees, French 75s, Sidecars, and Tom Collins builds. <strong>Lime juice</strong> is sharper, greener, and more tropical — essential in Margaritas, Daiquiris, Gimlets, Mules, and most agave or rum cocktails. Bottled citrus does not behave the same way. Fresh juice is what keeps a drink tasting alive instead of flat.</div>
+<div class="ing-found"><strong>Cocktails</strong> Lemon: Whiskey Sour · Bee's Knees · French 75 · Sidecar · Tom Collins · Lime: Margarita · Daiquiri · Gimlet · Mule · Last Word</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Simple Syrup, Agave Syrup &amp; Honey <em>(core sweeteners)</em></div></div>
+<div class="ing-desc"><strong>Simple syrup</strong> is neutral sweetness — sugar and water — used when we want balance without adding another flavor. <strong>Agave syrup</strong> is rounder and earthier, a natural partner for tequila and mezcal because it echoes the base spirit. <strong>Honey</strong> adds body, floral depth, and a soft texture, especially with lemon, ginger, whiskey, gin, and Scotch. Sweeteners do not just make cocktails sweet; they control texture, soften acidity, and help flavors connect.</div>
+<div class="ing-found"><strong>Good for</strong> Simple: Daiquiri/Gimlet/Sour builds · Agave: Margarita and mezcal riffs · Honey: Bee's Knees, Penicillin, Gold Rush-style builds</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Ginger Syrup <em>(house ginger heat)</em></div></div>
+<div class="ing-desc">Ginger syrup gives cocktails concentrated ginger flavor without the carbonation of ginger beer. It brings heat, sweetness, and a fresh snap that can sit underneath citrus or spirit without turning the drink into a mule. Use this distinction when guests ask: <strong>ginger beer</strong> is bubbly and spicy; <strong>ginger syrup</strong> is still, sweet, and concentrated. Ginger syrup is especially useful in Penicillin-style builds, whiskey sours, tropical drinks, and any cocktail where we want ginger flavor but not extra bubbles.</div>
+<div class="ing-found"><strong>Good for</strong> Penicillin · Ginger Bee's Knees · Whiskey sour riffs · Tropical ginger builds</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Tonka Bean Syrup <em>(vanilla, almond, spice)</em></div></div>
+<div class="ing-desc">Tonka bean syrup is a highly aromatic sweetener with notes of vanilla, almond, cinnamon, clove, and warm baking spice. It reads luxurious and dessert-adjacent without being plain vanilla. A small amount goes a long way — too much can dominate a drink. Because tonka has an almond-like aroma, always be careful with guests who mention nut allergies: it is not the same as almond syrup or orgeat, but the flavor association can be confusing, so disclose clearly and check before using it in an allergy-sensitive drink.</div>
+<div class="ing-found"><strong>Good for</strong> Stirred spirit-forward riffs · Espresso/coffee builds · Tropical spice accents · Dessert-adjacent cocktails</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Tonic Water &amp; Soda Water</div></div>
+<div class="ing-desc"><strong>Tonic water</strong> — carbonated water with quinine (from cinchona bark) and sugar. The quinine gives tonic its distinctive bitterness. Essential in a Gin &amp; Tonic. Not the same as soda water — the bitterness and sweetness are fundamental to the drink. <strong>Soda water</strong> — plain carbonated water with no flavor. Used for highballs, spritz builds, and anywhere you want to add volume and bubbles without flavor. Always pour carbonated mixers over the spirit (not the other way around) to preserve the carbonation.</div>
+<div class="ing-found"><strong>Good for</strong> G&amp;T (tonic), highballs and Spritzes (soda)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Castelvetrano Olives <em>(our only olive)</em></div></div>
+<div class="ing-desc">A Sicilian olive — mild, buttery, bright green, and meaty. Much less pungent and salty than Kalamata or standard cocktail olives. We use only Castelvetrano because they're genuinely delicious and don't overpower a Martini. When a guest asks for "extra dirty" (meaning more olive brine), use the brine from these jars. Guests who say they hate Martini olives might be surprised by Castelvetrano — worth suggesting if they're curious.</div>
+<div class="ing-found"><strong>Cocktails</strong> Dirty Martini · Martini garnish</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Amarena Cherries <em>(our only cherry)</em></div></div>
+<div class="ing-desc">Italian wild cherries from Bologna, preserved in their own syrup. Dark, slightly tart, deeply flavored — completely different from the bright red, artificially dyed Maraschino cherries most guests grew up with. We use Amarena cherries exclusively. They're richer, more complex, and genuinely delicious. If a guest asks why the cherry looks different from what they expect: "These are Amarena cherries from Italy — the real thing." Worth the extra two sentences.</div>
+<div class="ing-found"><strong>Cocktails</strong> Old Fashioned · Manhattan · Whiskey Sour · Singapore Sling · Any cherry garnish</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fresh Mint</div></div>
+<div class="ing-desc">We keep fresh mint on the bar. It's not just a garnish — the aroma of slapped or gently pressed mint is part of the cocktail experience. For a Hugo Spritz, mint goes in the drink and on top. For any mojito-adjacent build, mint is lightly pressed (not muddled until black) to release essential oils without bitterness. The right technique: hold mint in one hand, give it a firm single clap between palms, add to the drink. Never muddle mint aggressively or it turns bitter and grassy.</div>
+<div class="ing-found"><strong>Cocktails</strong> Hugo Spritz · Mojito · Any mint-forward cocktail</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fresh Thai Basil <em>(aromatic garnish)</em></div></div>
+<div class="ing-desc">Fresh Thai basil is a key aromatic garnish and modifier for EEM. It is more assertive than sweet basil, with an anise-like, peppery, slightly spicy aroma that naturally fits Thai flavors, citrus, agave, rum, and tropical builds. Use it thoughtfully: the aroma is the point, so slap or gently press the leaves to wake them up without bruising them into bitterness. When guests ask what makes it different from regular basil, the short answer is: Thai basil is more aromatic, more savory, and has a subtle licorice/anise note.</div>
+<div class="ing-found"><strong>Good for</strong> Thai-inspired cocktails · Citrus builds · Agave and rum drinks · Aromatic garnish</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Red Thai Chilis <em>(spicy garnish)</em></div></div>
+<div class="ing-desc">We use <strong>red Thai chilis</strong> as a garnish. They bring immediate visual heat and a clear signal that a drink has spice or Thai flavor influence. They are small but potent, so treat them with respect: avoid rubbing eyes after handling, keep them away from guests who have requested no spice, and use them intentionally rather than decoratively. As a garnish, they tell the guest what kind of experience is coming before the first sip.</div>
+<div class="ing-found"><strong>Good for</strong> Spicy cocktails · Thai-inspired builds · Agave drinks · Tropical heat accents · Visual spice cue</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Coconut Cream, Coco Lopez &amp; Coconut Pineapple Gomme <em>(rich coconut modifiers)</em></div></div>
+<div class="ing-desc">Coconut cream and Coco Lopez are rich, sweet coconut products that add body, opacity, and piña-colada-style texture. Coconut pineapple gomme blends pineapple sweetness with coconut richness for a tropical, silky modifier. These are very different from coconut water: coconut water is light and refreshing, while coconut cream and Coco Lopez are creamy, sweet, and textural. Shake or blend thoroughly so coconut does not separate.</div>
+<div class="ing-found"><strong>Used in</strong> Yes, No, Maybe So · Drugs · That’s It, That’s All · Coconut pineapple gomme builds</div>
+</div><div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Orgeat, Lychee Orgeat &amp; Cantaloupe Orgeat <em>(almond syrups)</em></div><div class="allergen-tags"><span class="allergen-tag tag-nut">Tree Nut</span></div></div>
+<div class="ing-desc">Orgeat is an almond-based syrup that adds nutty sweetness, body, and a soft marzipan-like roundness. Our builds may use house orgeat, lychee orgeat, or cantaloupe orgeat depending on the cocktail. The fruit versions keep the almond texture but add floral lychee or melon character. This is always a tree nut concern: disclose before building any drink for a guest who mentions nut allergies.</div>
+<div class="ing-found"><strong>⚠ Tree Nut</strong> Almond-based · Used in Separation Anxiety · Acid Test · Taeng Thai Cooler</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Brown Sugar, Cinnamon &amp; Hibiscus Syrups <em>(house sweeteners)</em></div></div>
+<div class="ing-desc">These house syrups give sweetness plus a clear flavor direction. Brown sugar syrup is deep, molasses-like, and rounded — ideal with coffee, vodka, rum, and dessert-leaning builds. Cinnamon syrup brings warm spice and structure, especially with grapefruit in Don’s Mix. Hibiscus syrup adds floral tartness, color, and a cranberry-like brightness that keeps whiskey or citrus drinks refreshing.</div>
+<div class="ing-found"><strong>Used in</strong> Black Silk Stocking · Acid Test · That’s It, That’s All · Don’s Mix</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Passionfruit Cordial &amp; Don’s Mix <em>(batch modifiers)</em></div></div>
+<div class="ing-desc">Passionfruit cordial is a house fruit cordial built from passionfruit boba syrup and equal parts simple syrup; it brings tart tropical fruit and sweetness for whiskey and highball-style builds. Don’s Mix is a classic tropical modifier: grapefruit juice plus cinnamon syrup, giving bright citrus and warm spice in one prep item. Both are batch ingredients staff should recognize when reading prep specs.</div>
+<div class="ing-found"><strong>Used in</strong> Life of Luxury · That’s It, That’s All</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cucumber Shrub, Yuzu Juice &amp; Rice Vinegar <em>(acidic house modifiers)</em></div></div>
+<div class="ing-desc">A shrub is a drinking vinegar — fruit or vegetable, sugar, and acid — used to create brightness without relying only on citrus. Our cucumber shrub is built from fresh cucumber juice, yuzu juice, unseasoned rice vinegar, agave, sugar, and Thai basil. Yuzu brings aromatic Japanese citrus; rice vinegar brings clean tang. Together they create the backbone for crisp, savory, non-alcoholic and martini-adjacent builds.</div>
+<div class="ing-found"><strong>Used in</strong> Have Fun Help Each Other · Approved by Chef · Cucumber Shrub prep</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cold Brew, Ground Coffee &amp; Toasted Coconut <em>(coffee prep)</em></div></div>
+<div class="ing-desc">Coffee shows up in two forms: coffee liqueur and house cold-brew-style prep. Our coconut cold brew uses ground coffee, toasted coconut flakes, and coconut water for a coffee base that reads rich, roasty, and tropical at the same time. Toasted coconut gives aroma and texture cues; coffee gives bitterness and depth. Keep cold brew labeled, dated, refrigerated, and within shelf-life.</div>
+<div class="ing-found"><strong>Used in</strong> Black Silk Stocking · Coconut cold brew · Espresso Martini-style builds</div>
+</div><div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Plain Yogurt <em>(dairy)</em></div><div class="allergen-tags"><span class="allergen-tag tag-dairy">Dairy</span></div></div>
+<div class="ing-desc">Plain yogurt gives body, tang, and creamy texture to the frozen Jesus &amp; Tequila batch. This is the major dairy flag on the cocktail menu. It must be fully blended into the batch so there are no streaks or lumps, and the machine should be labeled clearly for dairy. Always flag this drink for guests with dairy allergies or intolerance.</div>
+<div class="ing-found"><strong>⚠ Dairy</strong> Used in Jesus &amp; Tequila · Label the machine</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Maldon Salt &amp; Cinnamon Sticks <em>(finishing garnishes)</em></div></div>
+<div class="ing-desc">Maldon salt is a flaky finishing salt used as a pinch on top — do not stir it in. It gives a clean pop of salinity and helps citrus and agave flavors feel brighter. Cinnamon sticks are both garnish and aroma: grate fresh cinnamon over frozen or tropical builds, then use the stick as a visible spice cue. These are finishing touches that change the first sip and the nose of the drink.</div>
+<div class="ing-found"><strong>Used in</strong> Jesus &amp; Tequila · Drugs · That’s It, That’s All · Acid Test</div>
+</div><div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Banana Leaf, Orchid &amp; Citrus Wheels <em>(visual garnishes)</em></div></div>
+<div class="ing-desc">Banana leaves, orchids, lime wheels, lemon wheels, lime wedges, orange slices, orange swaths, and orange twists are part of the drink’s first impression. Banana leaf reads tropical and EEM-specific; orchids signal the frozen Jesus &amp; Tequila build; citrus wheels and wedges tell guests where the acidity is coming from. Garnish is not decoration only — it is aroma, identity, and visual communication.</div>
+<div class="ing-found"><strong>Used in</strong> Pink Coffin · Drugs · Jesus &amp; Tequila · Taeng Thai Cooler · Thai Tea · Approved by Chef · That’s It, That’s All</div>
+</div></div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 7</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 8: ALLERGEN QUICK REFERENCE ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Allergen Quick Reference</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Allergen Map — Bar Ingredients" id="section-garnish-allergy">
+<div class="category-header">
+<div class="category-icon icon-alert">⚠️</div>
+<div>
+<div class="category-label">Quick Reference</div>
+<div class="category-name">Allergen Map — Bar Ingredients</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<p style="font-size:12.5px; color:#4a3e32; line-height:1.7; margin-bottom:20px;">Most spirits are allergen-free in their base form. The flags below are for our cordials, liqueurs, and modifiers where real allergen risk exists. When a guest discloses an allergy, scan this reference before building their drink — and when in doubt, ask.</p>
+<div class="ingredient-grid" style="margin-bottom: 24px;">
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Tree Nut Allergens</div><div class="allergen-tags"><span class="allergen-tag tag-nut">Tree Nut</span></div></div>
+<div class="ing-desc">The following bottles contain or may contain tree nuts — never use these in a cocktail for a guest with nut allergies without explicit acknowledgment and manager confirmation:
+              <br/><br>
+<strong>Frangelico</strong> — made from Piedmont hazelnuts (hazelnut)<br/>
+<strong>Luxardo Amaretto</strong> — made from cherry pits (amygdalin, almond-like; cross-reactive for tree nut allergies)<br/>
+<strong>Velvet Falernum</strong> — contains almond<br/>
+<strong>Amaro Nonino</strong> — processed on equipment that also handles walnut products<br/>
+<strong>Orgeat / Lychee Orgeat / Cantaloupe Orgeat</strong> — almond-based<br/>
+<strong>Nonino Green Walnut Liqueur</strong> — walnut liqueur
+            </br></div>
+<div class="ing-found"><strong>Protocol</strong> Disclose before the drink is made — never after</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Gluten &amp; Grain Concerns</div><div class="allergen-tags"><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">Distillation removes gluten proteins from grain-based spirits — making vodka, gin, whiskey, and bourbon technically gluten-free even when made from wheat or rye. This is the scientific consensus, though highly sensitive celiacs may react. For guaranteed gluten-free spirits, recommend:
+              <br/><br/>
+<strong>Tequila &amp; Mezcal</strong> — agave, no grain<br/>
+<strong>Rum</strong> — sugarcane, no grain<br/>
+<strong>Cognac &amp; Brandy</strong> — grape, no grain<br/>
+<strong>Potato vodka (Luksusowa)</strong> — no grain involved<br/>
+<br/>
+              Beer-based mixers and some liqueurs (Bénédictine, some amaretti) may contain trace gluten.
+            </div>
+<div class="ing-found"><strong>Protocol</strong> Recommend agave/rum/grape spirits for celiac guests</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fee Foam &amp; Oat Milk</div><div class="allergen-tags"><span class="allergen-tag tag-na">Vegan</span></div></div>
+<div class="ing-desc">We do not use egg white. We use <strong>Fee Brothers Fee Foam</strong> — a plant-based foaming agent that creates the same silky, frothy texture without egg allergen risk. Used wherever a classic spec calls for egg white:
+              <br/><br/>
+<strong>Pisco Sour</strong> — Fee Foam in place of egg white<br/>
+<strong>Whiskey Sour (if spec'd with foam)</strong> — Fee Foam<br/>
+<strong>Clover Club</strong> — Fee Foam<br/>
+<br/>
+              Dry-shake first (without ice) to build the foam, then shake again with ice. Fee Foam is egg-free and safe for egg-allergic guests — always confirm the rest of the drink's ingredients too. <strong>We carry oat milk only</strong> — no dairy milk. Oat milk is the answer for any cream-adjacent build.
+            </div>
+<div class="ing-found"><strong>Protocol</strong> Fee Foam is egg-free — safe to disclose to egg-allergic guests · Oat milk only, no dairy</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Dairy &amp; Yogurt</div><div class="allergen-tags"><span class="allergen-tag tag-dairy">Dairy</span></div></div>
+<div class="ing-desc">Most bar builds are dairy-free, but <strong>Jesus &amp; Tequila</strong> contains <strong>plain yogurt</strong> in the slushy batch. This is a real dairy allergen/intolerance flag and the slushy machine should be labeled when loaded. Do not recommend this drink to dairy-allergic guests. Oat milk is used for Thai Tea and cream-adjacent bar builds, but oat milk may not be celiac-safe due to oats or gluten cross-contact.</div>
+<div class="ing-found"><strong>Protocol</strong> Flag Jesus &amp; Tequila for dairy · Flag oat milk for celiac guests</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sulfites &amp; Wine-Based Products</div><div class="allergen-tags"><span class="allergen-tag tag-sulfite">Sulfites</span></div></div>
+<div class="ing-desc">Sulfites occur naturally in all fermented products and are added as a preservative in wine-based beverages. The following bar products contain sulfites:
+              <br/><br/>
+<strong>Dry Vermouth &amp; Sweet Vermouth</strong><br/>
+<strong>Lillet Blanc</strong><br/>
+<strong>Red wine, Rosé, White wine, Prosecco</strong><br/>
+<strong>All amari with wine base</strong><br/>
+<br/>
+              True sulfite allergies are rare (often confused with histamine sensitivity). Guests with confirmed sulfite allergies should avoid all wine-based products on the bar.
+            </div>
+<div class="ing-found"><strong>Protocol</strong> Recommend spirit-forward cocktails with no wine or vermouth</div>
+</div>
+</div>
+<!-- STAFF NOTES BOX -->
+<div style="background:#1a1209; padding:20px 22px;">
+<div style="font-size:9.5px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#e8a020; margin-bottom:12px;">Staff Notes — Bar Allergy Protocol</div>
+<div style="font-size:12px; color:#d4c4ae; line-height:1.8;">
+<strong style="color:#fdf8f0;">Nut allergies at the bar are serious.</strong> Frangelico, Luxardo Amaretto, Velvet Falernum, and Amaro Nonino all present tree nut risk. Never use these in a drink for a guest who has mentioned nut allergies. When in doubt, make the drink without the modifier and consult the bar manager.<br/><br/>
+<strong style="color:#fdf8f0;">We use Fee Foam, not egg white.</strong> Fee Brothers Fee Foam is our plant-based alternative — it creates the same silky foam without any egg allergen risk. Dry-shake first (no ice) to build the foam. Because it's egg-free, it's safe to confirm to guests with egg allergies. For any cream-adjacent bar build, oat milk is what we carry — no dairy milk on the bar. <strong>Celiac note:</strong> oat milk may not be celiac-safe due to oats or gluten cross-contact; flag this for guests with celiac disease.<br/><br/>
+<strong style="color:#fdf8f0;">Vermouth is wine. Treat it accordingly.</strong> Guests who are sulfite-sensitive, histamine-sensitive, or avoiding alcohol for medical reasons should know that vermouth is a wine product. A Negroni with sweet vermouth is a wine-based cocktail.<br/><br/>
+<strong style="color:#fdf8f0;">Spirits are generally safe for gluten-sensitive guests</strong> — but celiac disease is different from gluten sensitivity. For guests with confirmed celiac disease, recommend tequila, rum, or Luksusowa (potato vodka) as the base spirit and avoid any garnishes or modifiers that haven't been verified.<br/><br/>
+<strong style="color:#fdf8f0;">The L'Excuse substitution is intentional and transparent.</strong> When using L'Excuse in place of Chartreuse, always tell the guest. "We use a local herbal liqueur from Michigan that we love as our Chartreuse" is the right answer — not silence. Guests appreciate knowing.<br/><br/>
+<strong style="color:#fdf8f0;">Non-alcoholic guests deserve the same care.</strong> When a guest requests no alcohol, confirm they know the Lyre's Agave Blanco is N/A. Don't assume a N/A spirit request means they're comfortable with trace alcohol from other sources — ask.
+          </div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 8</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 9: BEER, CIDER & WINE ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Bar Glossary · Beer, Cider &amp; Wine</div>
+</div>
+<div class="page-content">
+<!-- BEER -->
+<div class="category" data-section-name="Beer &amp; Cider" id="section-beer">
+<div class="category-header">
+<div class="category-icon icon-mixer">🍺</div>
+<div>
+<div class="category-label">Category 13</div>
+<div class="category-name">Beer &amp; Cider</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Singha Thai Lager <em>(draft)</em></div></div>
+<div class="ing-desc">Thailand's flagship lager — 5.0% ABV, clean and crisp with a balanced malt character. The beer the EEM menu was built around. A natural pairing for everything on the table: it cuts through heat, complements smoke, and never competes. On draft. The single easiest beer recommendation you'll make all night.</div>
+<div class="ing-found"><strong>Good for</strong> Everything · The default beer rec · Pairs with all food</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Rotating Hazy IPA <em>(draft)</em></div></div>
+<div class="ing-desc">Always a hazy IPA (New England-style / NEIPA) — check the board for what's pouring. Hazy IPAs are intentionally unfiltered: fruit-forward, juicy, and pillowy rather than sharply bitter. They're IPA-skeptic converters. Bitterness is present but it's backdrop, not the main event. ABV varies by rotation. If a guest says "I don't like IPAs because they're too bitter" — this is the rec. Unlike a West Coast IPA, hazies lead with tropical fruit and soft mouthfeel.</div>
+<div class="ing-found"><strong>Good for</strong> Hop-curious guests · IPA skeptics · Pairs with spicy food</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Gentle Persuasion Golden <em>(N/A · HECK Brewing · Can)</em></div><div class="allergen-tags"><span class="allergen-tag tag-na">N/A</span></div></div>
+<div class="ing-desc">A non-alcoholic golden ale from HECK Brewing, brewed right here in Portland. Less than 0.5% ABV. Easy-drinking and approachable — the softer of our two N/A beer options. Served cold in the can with a glass. The right rec for guests who want to feel included in the round without drinking alcohol. HECK is a local story worth mentioning: a dedicated N/A brewery from our own city doing it seriously.</div>
+<div class="ing-found"><strong>Good for</strong> Non-drinking guests · Designated drivers · Anyone pacing themselves</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Silver Linings IPA <em>(N/A · HECK Brewing · Can)</em></div><div class="allergen-tags"><span class="allergen-tag tag-na">N/A</span></div></div>
+<div class="ing-desc">HECK's N/A IPA — under 0.5% ABV, with genuine hop character and more assertive flavor than the Golden. The right rec for non-drinking guests who still want something with an edge. Served cold in the can with a glass. Both HECK options are from Portland, and that's a point of pride worth mentioning. HECK specializes exclusively in N/A beer — this isn't a stripped-down afterthought, it's a considered product.</div>
+<div class="ing-found"><strong>Good for</strong> Beer-minded guests avoiding alcohol · Anyone who wants more than soda</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Coulee Cider <em>(draft · Yonder Cider · Portland)</em></div></div>
+<div class="ing-desc">A tropical, bright cider from Yonder Cider — local Portland cidery. 6.9% ABV. Built around pineapple, lime, and cardamom with hints of coconut and a light tannin finish. Inspired by the mezcal cocktails of Oaxaca. Naturally gluten-free. The draft cider option and the more adventurous of the two — a conversation piece for cider-curious guests. If someone wants something fruity and fun that isn't a cocktail, this is the rec.</div>
+<div class="ing-found"><strong>Good for</strong> Gluten-free guests · Fruity cocktail fans · Local Portland story</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Prickly Pear Cider <em>(can · Incline Cider Co. · 16 oz)</em></div></div>
+<div class="ing-desc">A 16-oz can of bright, fruit-forward cider from Incline Cider Co. — 6.9% ABV, made with natural prickly pear. Gluten-free. The can comes to the table and the guest pours their own. Prickly pear cactus fruit gives it a distinctive rosy color and a sweet-tart flavor that's immediately approachable. A great option for guests who want something fruity and sessionable without a cocktail's complexity. Easy to describe: "It's a prickly pear cactus cider — bright, a little sweet, a little tart."</div>
+<div class="ing-found"><strong>Good for</strong> Gluten-free guests · Fruit-forward palates · Table-service appeal</div>
+</div>
+</div>
+</div>
+<!-- WINE -->
+<div class="category" data-section-name="Wine by the Glass" id="section-wine">
+<div class="category-header">
+<div class="category-icon icon-vermouth">🍷</div>
+<div>
+<div class="category-label">Category 14</div>
+<div class="category-name">Wine by the Glass</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<p style="font-size:11.5px; color:#4a3e32; line-height:1.7; margin-bottom:14px;">All four of our wines are organic. They're sourced with intention — small producers, native grapes, minimal intervention. The talking point isn't just "it's organic" — it's that these are genuinely interesting wines with real stories. Know at least one detail about each.</p>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Altre Vie — Dolcetto d'Alba 'Anfora' 2024 <em>(red)</em></div></div>
+<div class="ing-desc">Piedmont, Italy. The everyday red of the region — the grape Italians reach for on casual weeknights. Made by Gianluca Colombo as a side project from his celebrated Segni di Langa estate. Fermented and aged entirely in clay amphora — no oak. Biodynamic farming on sandy soils. Flavor: blueberry, black cherry, dried herbs, earthy finish, juicy tannins. The analog: if a guest drinks Pinot Noir or Beaujolais, this is their Italian cousin.</div>
+<div class="ing-found"><strong>For guests who drink</strong> Pinot Noir · Beaujolais · Light to medium reds</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Gebbia — Catarratto 2024 <em>(white)</em></div></div>
+<div class="ing-desc">Terre Siciliane, Italy. Vito Lauria's mission to rescue Sicily's native grapes. Catarratto is Sicily's most-planted white — rare Bianco Lucido biotype, grown on limestone at 650 meters on Monte Bonifato. Certified organic, unfined, unfiltered. Flavor: lemon zest, white peach, saline minerality, crisp acidity, floral. The analog: if a guest drinks Pinot Grigio or Albariño, this is crisper and more interesting. High-altitude and mineral — a wine with a sense of place.</div>
+<div class="ing-found"><strong>For guests who drink</strong> Pinot Grigio · Albariño · Crisp whites</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Gebbia — Rosè di Frappato 2024 <em>(rosé)</em></div></div>
+<div class="ing-desc">Terre Siciliane, Italy. Frappato is Sicily's lightest, most playful red grape. Made here as a rosé: bright, vibrant, and electric. No added sulfur, native yeasts, certified organic. Flavor: strawberry, watermelon, pink citrus, wild herbs, dry finish. The analog: if a guest drinks Whispering Angel or dry Provençal rosé, this is lighter and livelier. The mermaid label says it all — this wine has a personality.</div>
+<div class="ing-found"><strong>For guests who drink</strong> Whispering Angel · Provençal rosé · Dry pink wine</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Avinyó — Petillant Blanc <em>(bubbles · can)</em></div></div>
+<div class="ing-desc">Penedès, Catalonia, Spain. The Esteve family has farmed this land since 1597 — the year on the label is a deed date, not a design choice. A vi d'agulla (Catalan "prickly wine") — lightly sparkling, not a Cava. Made from estate Muscat de Frontignan, Xarel-lo, and Macabeo. Flavor: stone fruit, floral muscat, fine bubbles, citrus zest, refreshing. Served by the can. The analog: if a guest drinks Prosecco or Cava, this is softer, more floral, less sweet.</div>
+<div class="ing-found"><strong>For guests who drink</strong> Prosecco · Cava · Light sparkling wine</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Bar Bible</span>
+<span>Bar Ingredient Glossary · Page 9</span>
+</div>
+</div>
+</div>
+<script>
+(function() {
+  var input = document.getElementById('glossary-search');
+  var clearBtn = document.getElementById('clear-search');
+  var count = document.getElementById('search-count');
+  var noResults = document.getElementById('no-results');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ingredient-card'));
+  var categories = Array.prototype.slice.call(document.querySelectorAll('.category'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.glossary-page'));
+
+  function normalize(text) {
+    return (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function search() {
+    var raw = input.value || '';
+    var terms = normalize(raw).split(' ').filter(Boolean);
+
+    cards.forEach(function(card) {
+      card.classList.remove('search-hidden', 'search-match');
+    });
+    categories.forEach(function(category) { category.classList.remove('search-hidden'); });
+    pages.forEach(function(page) { page.classList.remove('search-hidden'); });
+    noResults.classList.remove('show');
+
+    if (!terms.length) {
+      count.textContent = 'Type to search the glossary';
+      return;
+    }
+
+    var visibleCards = 0;
+
+    categories.forEach(function(category) {
+      var sectionText = normalize(category.getAttribute('data-section-name') || category.textContent);
+      var sectionMatch = terms.every(function(term) { return sectionText.indexOf(term) !== -1; });
+      var categoryCards = Array.prototype.slice.call(category.querySelectorAll('.ingredient-card'));
+      var categoryHasMatch = false;
+
+      categoryCards.forEach(function(card) {
+        var cardText = normalize(card.textContent + ' ' + sectionText);
+        var cardMatch = sectionMatch || terms.every(function(term) { return cardText.indexOf(term) !== -1; });
+        if (cardMatch) {
+          card.classList.add('search-match');
+          categoryHasMatch = true;
+          visibleCards += 1;
+        } else {
+          card.classList.add('search-hidden');
+        }
+      });
+
+      if (!categoryHasMatch) category.classList.add('search-hidden');
+    });
+
+    pages.forEach(function(page) {
+      if (!page.querySelector('.category:not(.search-hidden)')) page.classList.add('search-hidden');
+    });
+
+    if (visibleCards === 0) {
+      noResults.classList.add('show');
+      count.textContent = '0 matches';
+    } else {
+      count.textContent = visibleCards + (visibleCards === 1 ? ' match' : ' matches');
+    }
+  }
+
+  function clearSearch() {
+    input.value = '';
+    search();
+  }
+
+  input.addEventListener('input', search);
+  clearBtn.addEventListener('click', function() {
+    clearSearch();
+    input.focus();
+  });
+
+  document.querySelectorAll('[data-clear-search="true"]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      clearSearch();
+    });
+  });
+})();
+</script></body>
+</html>

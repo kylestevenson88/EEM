@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scotch — EEM Thai BBQ Spirit Guide</title>
+<meta name="description" content="Scotch Whisky Spirit Guide — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 220px !important; }
+    .types-section { grid-template-columns: 1fr 1fr !important; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .types-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 235px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #e2ddd0 0%, #b8b0a0 35%, #6e7268 70%, #3a3e36 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 235px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(58,62,54,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Regions of Scotland callout */
+  .types-section {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 10px 18px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px 16px;
+  }
+
+  .types-section .sec-eyebrow { grid-column: span 3; }
+
+  .type-col .type-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 2px;
+  }
+
+  .type-col p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #5a4020;
+  }
+
+  /* Single Malt vs Blended */
+  .vs-section {
+    margin: 10px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .vs-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 9px 16px 10px;
+  }
+
+  .vs-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 2px;
+  }
+
+  .vs-card p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #5a4020;
+  }
+
+  /* Lineup table */
+  .build-section {
+    margin: 10px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 12px 24px 14px;
+  }
+
+  .build-col-head {
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .lineup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .lineup-table th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b09070;
+    font-weight: 500;
+    padding: 0 0 5px;
+    border-bottom: 1px solid #f0e8d8;
+  }
+
+  .lineup-table th.num, .lineup-table td.num { text-align: right; }
+
+  .lineup-table tr.row { border-bottom: 1px solid #f0e8d8; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 8px 6px 8px 0; vertical-align: middle; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .lineup-table .vtag.alt {
+    color: #1a5c35;
+    background: #ddf0e4;
+  }
+
+  .lineup-table .vbase {
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+  }
+
+  .lineup-table .vflavor {
+    color: #3a2a1a;
+    font-weight: 500;
+  }
+
+  .lineup-table .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0374a;
+  }
+
+  .lineup-table .price.missing {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  /* Talking points */
+  .prep-section {
+    margin: 10px 38px 0;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+
+  .prep-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    html, body { width: 8.5in; height: 11in; margin: 0 !important; padding: 0 !important; background: #fdf8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { display: block !important; min-height: 11in !important; }
+    .card { width: 8.5in !important; max-width: none !important; min-height: 11in !important; height: 11in !important; box-shadow: none !important; border-radius: 0 !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Scotch <em>101</em></div>
+    <div class="glass-badge">Spirit Guide</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Malt &amp; Peat</div>
+      <div class="photo-hint">Cartoon</div>
+      <!-- Cartoon Scotch: bottle, peat/heather hills, dram glass -->
+      <svg width="170" height="195" viewBox="0 0 220 220">
+        <!-- Rolling hills -->
+        <path d="M0 200 Q50 175 100 195 Q150 215 220 190 L220 220 L0 220 Z" fill="#7a8268" opacity="0.6"/>
+        <path d="M0 210 Q60 195 120 208 Q170 218 220 205 L220 220 L0 220 Z" fill="#5c6450" opacity="0.5"/>
+        <!-- Heather dots -->
+        <g fill="#b896c8" opacity="0.7">
+          <circle cx="30" cy="195" r="3"/>
+          <circle cx="40" cy="200" r="2.5"/>
+          <circle cx="190" cy="198" r="3"/>
+          <circle cx="200" cy="204" r="2.5"/>
+        </g>
+        <!-- Bottle -->
+        <rect x="80" y="22" width="20" height="16" rx="3" fill="#ece8e0"/>
+        <rect x="70" y="38" width="40" height="120" rx="10" fill="#f5f0e8" stroke="#d8d0c0" stroke-width="2"/>
+        <!-- Label -->
+        <rect x="76" y="80" width="28" height="40" rx="4" fill="#3a3e36"/>
+        <text x="90" y="97" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#fdf8f0" text-anchor="middle">EEM</text>
+        <text x="90" y="110" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1.5" fill="#fdf8f0" text-anchor="middle">SCOTCH</text>
+        <!-- Bottle cap -->
+        <rect x="82" y="14" width="16" height="10" rx="2" fill="#c0374a"/>
+        <!-- Cartoon smiling face -->
+        <circle cx="82" cy="60" r="3" fill="#2a1a0e"/>
+        <circle cx="98" cy="60" r="3" fill="#2a1a0e"/>
+        <path d="M82 68 Q90 76 98 68" stroke="#2a1a0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Dram glass -->
+        <path d="M130,140 L172,140 L166,178 L136,178 Z" fill="#f5f0e8" stroke="#d8d0c0" stroke-width="2"/>
+        <path d="M134,148 L168,148 L164,172 L138,172 Z" fill="#d9a85c" opacity="0.6"/>
+        <!-- Sparkles -->
+        <path d="M55 45 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.6"/>
+        <path d="M185 65 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Team</div>
+        <p class="desc">Scotch is whisky made in Scotland, by law from malted barley (or other grains for blends), aged a minimum of 3 years in oak. What makes Scotch so varied is geography — different regions have their own traditions, water sources, and (most famously) levels of peat smoke, which can range from completely absent to intensely smoky.</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-green">Malty</span>
+          <span class="pill p-amber">Honey</span>
+          <span class="pill p-red">Peat / Smoke</span>
+          <span class="pill p-amber">Dried Fruit</span>
+          <span class="pill p-green">Sea Salt</span>
+        </div>
+        <p class="sub-note">Great for: neat sippers · smoke &amp; peat fans · guests exploring beyond bourbon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regions -->
+  <div class="types-section">
+    <div class="sec-eyebrow">Good to Know — Regions of Scotland</div>
+    <div class="type-col">
+      <div class="type-name">Speyside</div>
+      <p>The most whiskies come from here. Elegant, fruity, often sweeter — think apple, honey, vanilla.</p>
+    </div>
+    <div class="type-col">
+      <div class="type-name">Highland</div>
+      <p>A huge, varied region — can be light and floral or rich and full-bodied, sometimes lightly smoky.</p>
+    </div>
+    <div class="type-col">
+      <div class="type-name">Islay</div>
+      <p>Small island, big smoke. Known for bold, peaty, medicinal, almost campfire-like whiskies.</p>
+    </div>
+    <div class="type-col">
+      <div class="type-name">Lowland</div>
+      <p>Light, soft, and grassy — often the gentlest style, sometimes triple-distilled.</p>
+    </div>
+    <div class="type-col">
+      <div class="type-name">Islands</div>
+      <p>Outside Islay (Skye, Orkney, etc.) — often a middle ground: some smoke, some salt, some sweetness.</p>
+    </div>
+    <div class="type-col">
+      <div class="type-name">Campbeltown</div>
+      <p>Tiny region, big character — briny, slightly smoky, often described as having a "funk."</p>
+    </div>
+  </div>
+
+  <!-- Single Malt vs Blended -->
+  <div class="vs-section">
+    <div class="vs-card">
+      <div class="vs-name">Single Malt</div>
+      <p>Made at one distillery, from malted barley only. Showcases that distillery's specific character and house style.</p>
+    </div>
+    <div class="vs-card">
+      <div class="vs-name">Blended Scotch</div>
+      <p>A mix of malt and grain whiskies from multiple distilleries, blended for a consistent, often smoother, more approachable profile.</p>
+    </div>
+  </div>
+
+  <!-- Lineup -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Our Lineup</div>
+      <div class="sec-head" style="margin:0;">Scotch, by the Glass</div>
+    </div>
+
+    <table class="lineup-table">
+      <tr>
+        <th style="width:46%;">Scotch</th>
+        <th>Flavor Notes</th>
+        <th class="num">Price</th>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Johnnie Walker Black Label</span><span class="vtag alt">Blended</span><br><span class="vbase">12 Year</span></td>
+        <td class="vflavor">Smooth, smoky, balanced</td>
+        <td class="num price missing">price TBD</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Buchanan's Pineapple</span><span class="vtag alt">Blended</span><br><span class="vbase">Flavored Whisky</span></td>
+        <td class="vflavor">Sweet, tropical, smooth</td>
+        <td class="num price missing">price TBD</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Highland Park</span><span class="vtag">Single Malt</span><br><span class="vbase">12 Year · Islands (Orkney)</span></td>
+        <td class="vflavor">Honey, heather, light smoke</td>
+        <td class="num price">$12</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Laphroaig</span><span class="vtag">Single Malt</span><br><span class="vbase">10 Year · Islay</span></td>
+        <td class="vflavor">Peaty, smoky, medicinal</td>
+        <td class="num price">$15</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Bruichladdich Islay Barley</span><span class="vtag">Single Malt</span><br><span class="vbase">2012 · Islay</span></td>
+        <td class="vflavor">Bright, grassy, unpeated</td>
+        <td class="num price">$24</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Talking Points -->
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Talking Points</div>
+      <ul class="prep-list">
+        <li>Laphroaig is our smokiest pour — start here for peat lovers</li>
+        <li>Bruichladdich Islay Barley is unpeated despite being from Islay — surprises people</li>
+        <li>Highland Park is a great "in-between" — some smoke, lots of honey</li>
+        <li>Buchanan's Pineapple &amp; Johnnie Walker Black are easy, familiar blended options</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

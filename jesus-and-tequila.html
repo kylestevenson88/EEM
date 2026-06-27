@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jesus & Tequila — EEM Thai BBQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1a2a1a;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #f5faf0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #d8eacf; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+  .top-bar { height: 5px; background: #2e7d32; }
+  .accent-bar { height: 3px; background: #c8a020; }
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2e7d32;
+    line-height: 1.1;
+  }
+  .drink-name em { color: #c8a020; font-style: italic; }
+  .glass-badge {
+    background: #2e7d32;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #c8dfc0;
+    min-height: 300px;
+  }
+  .photo-pane {
+    background: linear-gradient(160deg, #a8d080 0%, #2e7d32 45%, #1a4d1a 75%, #0a2a0a 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 300px;
+  }
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(46,125,50,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #c8dfc0;
+  }
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #c8a020;
+    margin-bottom: 3px;
+  }
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 4px;
+  }
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #1a2a1a;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+  .p-green  { background: #d4edda; color: #1a5c28; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-smoke  { background: #e0e0d8; color: #3a3a28; }
+  .p-citrus { background: #fff3cd; color: #7a5800; }
+  .p-cream  { background: #f5f0e8; color: #5a4020; }
+  .allergy-banner {
+    background: #fff3cd;
+    border: 1px solid #f0c040;
+    border-radius: 8px;
+    padding: 7px 11px;
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+  }
+  .allergy-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .allergy-text { font-size: 9.5px; line-height: 1.6; color: #6a4800; }
+  .allergy-text strong { display: block; font-size: 10px; font-weight: 600; color: #5a3800; margin-bottom: 1px; }
+  .divider-h { border: none; border-top: 1px solid #d8eacf; }
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #c8dfc0;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #d8eacf;
+  }
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .build-table tr { border-bottom: 1px solid #e8f0e0; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 5px 0; vertical-align: top; }
+  .build-table .meas {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9.5px;
+    color: #8a9870;
+    font-weight: 400;
+    width: 62px;
+  }
+  .build-table .ing { color: #1a2a0a; }
+  .build-table .note-row td {
+    color: #8a9870;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+  .prep-section {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .prep-card {
+    background: #fff;
+    border: 1px solid #c8dfc0;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #d8eacf;
+  }
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #1a2a1a;
+  }
+  .prep-list li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    border-bottom: 1px solid #eef5e8;
+  }
+  .prep-list li:last-child { border-bottom: none; }
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #c8a020;
+    font-weight: 500;
+    font-size: 9.5px;
+    top: 5px;
+  }
+  .meas-red {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+  }
+  .batch-yields {
+    background: #eaf5e0;
+    border: 1px solid #b8d8a8;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 9.5px;
+    color: #1a5c1a;
+    margin-top: 8px;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .qr-section {
+    margin: 12px 38px 20px;
+    background: #f0f8ea;
+    border: 1px solid #c0d8b0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .qr-sq {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr-copy { font-size: 10.5px; color: #2a4a1a; line-height: 1.6; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #2e7d32; margin-bottom: 2px; }
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #c8a020; }
+  .bottom-bar { height: 5px; background: #2e7d32; }
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2e7d32;
+    background: #f5faf0;
+    border-top: 1px solid #d8eacf;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Jesus &amp; <em>Tequila</em></div>
+    <div class="glass-badge">Slushy Machine</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Frozen &amp; Blended</div>
+      <div class="photo-hint">Insert photo</div>
+      <svg width="135" height="272" viewBox="0 0 155 310">
+        <rect x="35" y="30" width="85" height="255" rx="6" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        <rect x="37" y="32" width="81" height="250" rx="5" fill="#c8f0b0" opacity="0.55"/>
+        <rect x="37" y="32" width="81" height="90" rx="5" fill="#8fd060" opacity="0.75"/>
+        <rect x="37" y="32" width="81" height="10" rx="5" fill="#aee880" opacity="0.4"/>
+        <ellipse cx="77" cy="28" rx="42" ry="7" fill="#1a4d1a" opacity="0.5"/>
+        <rect x="44" y="55" width="22" height="14" rx="3" fill="rgba(255,255,255,0.2)"/>
+        <rect x="90" y="70" width="14" height="12" rx="3" fill="rgba(255,255,255,0.15)"/>
+        <line x1="77" y1="10" x2="77" y2="30" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="55" cy="18" rx="18" ry="9" fill="#2e7d32" opacity="0.9" transform="rotate(-15,55,18)"/>
+        <ellipse cx="73" cy="8" rx="14" ry="7" fill="#1a5c20" opacity="0.85" transform="rotate(12,73,8)"/>
+        <ellipse cx="95" cy="20" rx="12" ry="6" fill="#4caf50" opacity="0.8" transform="rotate(-8,95,20)"/>
+        <ellipse cx="40" cy="18" rx="9" ry="5" fill="#388e3c" opacity="0.7" transform="rotate(25,40,18)"/>
+        <ellipse cx="112" cy="15" rx="10" ry="5" fill="#c8f060" opacity="0.75" transform="rotate(-10,112,15)"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Our legendary frozen — silky mezcal and blanco tequila swirl together with bright citrus, a kiss of orange liqueur, and a creamy yogurt body that makes it dangerously smooth. Finished with Maldon salt, an orchid, and a lime on a pick."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-smoke">Mezcal Smoke</span>
+          <span class="pill p-citrus">Citrus</span>
+          <span class="pill p-amber">Orange</span>
+          <span class="pill p-green">Agave</span>
+          <span class="pill p-cream">Creamy</span>
+          <span class="pill p-citrus">Tart</span>
+          <span class="pill p-green">Refreshing</span>
+        </div>
+        <p style="font-size:9.5px; color:#9a7a50; line-height:1.6; margin-top:4px;">Great for: frozen drink lovers · margarita fans · smoky-curious · something different</p>
+      </div>
+
+      <div class="allergy-banner">
+        <div class="allergy-icon">⚠</div>
+        <div class="allergy-text">
+          <strong>Contains Dairy — Yogurt</strong>
+          This is the only cocktail on the menu made with dairy. Please flag for any guests with a dairy allergy or intolerance before ordering.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Service</div>
+      <div class="sec-head" style="margin:0;">Method: Pour from Slushy Machine · Garnish to Order</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas">pour</td>
+        <td class="ing">Direct from slushy machine</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— fill glass, leaving room to garnish —</td>
+      </tr>
+      <tr>
+        <td class="meas">pinch</td>
+        <td class="ing">Maldon salt</td>
+      </tr>
+      <tr>
+        <td class="meas">garnish</td>
+        <td class="ing">Orchid</td>
+      </tr>
+      <tr>
+        <td class="meas">garnish</td>
+        <td class="ing">Lime wedge on a pick</td>
+      </tr>
+      <tr>
+        <td class="meas">add</td>
+        <td class="ing">Straw</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:11px; color:#1a2a0a; line-height:1.7;">
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #e8f0e0;"><span style="position:absolute;left:0;color:#c8a020;">·</span>Maldon salt is in dry storage — pinch on top, do not stir in.</li>
+        <li style="padding:4px 0 4px 14px; position:relative;"><span style="position:absolute;left:0;color:#c8a020;">·</span>Orchids are in the commissary reach-in — place upright near the rim.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prep-section">
+    <div class="prep-card" style="grid-column: span 2;">
+      <div class="prep-title">Slushy Batch</div>
+      <ol class="prep-list" style="display:grid; grid-template-columns:1fr 1fr; gap:0 24px;">
+        <li data-n="1."><span class="meas-red">750 ml</span> Pueblo Viejo Blanco Tequila</li>
+        <li data-n="2."><span class="meas-red">750 ml</span> Banhez Mezcal</li>
+        <li data-n="3."><span class="meas-red">500 ml</span> Bols Orange Curaçao</li>
+        <li data-n="4."><span class="meas-red">2,250 ml</span> simple syrup</li>
+        <li data-n="5."><span class="meas-red">750 ml</span> fresh lime juice</li>
+        <li data-n="6."><span class="meas-red">450 ml</span> fresh lemon juice</li>
+        <li data-n="7."><span class="meas-red">900 ml</span> plain yogurt</li>
+        <li data-n="8."><span class="meas-red">2,500 ml</span> water</li>
+      </ol>
+      <div style="margin-top:10px; padding-top:8px; border-top:1px solid #d8eacf; font-size:10px; color:#2a5a1a; line-height:1.6;">
+        <strong style="display:block; margin-bottom:2px; font-size:10.5px;">Method</strong>
+        Combine all ingredients in a large vessel. Blend thoroughly with an immersion blender, paying special attention to fully incorporating the yogurt — no streaks or lumps. Load into the slushy machine per standard procedure. <span style="color:#c8a020; font-style:italic;">Dairy — label the machine.</span>
+      </div>
+      <div class="batch-yields">Total Batch: ~8,900 ml</div>
+    </div>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="42" height="42" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Batch Video — Watch Before Your First Build</strong>
+      Scan to see a full batch being made: ingredient order, immersion blender technique for incorporating yogurt, and machine loading. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

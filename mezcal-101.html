@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mezcal — EEM Thai BBQ Spirit Guide</title>
+<meta name="description" content="Mezcal Spirit Guide — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 220px !important; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 240px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #f0d8c8 0%, #d8a888 35%, #a85e3a 70%, #6e3a20 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(110,58,32,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Mezcal vs Tequila callout */
+  .vs-section {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+
+  .vs-section .sec-eyebrow { grid-column: span 2; }
+
+  .vs-col { padding: 2px 0 4px; }
+  .vs-col:first-child { border-right: 1px solid #f0d8b0; padding-right: 24px; }
+
+  .vs-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 2px;
+  }
+
+  .vs-col p {
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #5a4020;
+  }
+
+  /* Lineup table */
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+  }
+
+  .build-col-head {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .lineup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .lineup-table th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b09070;
+    font-weight: 500;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #f0e8d8;
+  }
+
+  .lineup-table th.num, .lineup-table td.num { text-align: right; }
+
+  .lineup-table tr.row { border-bottom: 1px solid #f0e8d8; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 8px 6px 8px 0; vertical-align: middle; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .lineup-table .vbase {
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+  }
+
+  .lineup-table .vflavor {
+    color: #3a2a1a;
+    font-weight: 500;
+  }
+
+  .lineup-table .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0374a;
+  }
+
+  /* Talking points */
+  .prep-section {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+
+  .prep-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Mezcal <em>101</em></div>
+    <div class="glass-badge">Spirit Guide</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Smoky &amp; Wild</div>
+      <div class="photo-hint">Cartoon</div>
+      <!-- Cartoon mezcal: clay cup, agave, fire/smoke -->
+      <svg width="190" height="210" viewBox="0 0 220 220">
+        <!-- Smoke wisps -->
+        <g stroke="#fff" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round">
+          <path d="M150 70 q-8 -14 0 -28 q8 -14 0 -28"/>
+          <path d="M170 80 q-8 -14 0 -28 q8 -14 0 -28"/>
+        </g>
+        <!-- Agave plant -->
+        <g fill="#3abf68">
+          <ellipse cx="50" cy="170" rx="32" ry="11" transform="rotate(-25,50,170)"/>
+          <ellipse cx="55" cy="190" rx="28" ry="10" transform="rotate(10,55,190)"/>
+          <ellipse cx="30" cy="155" rx="26" ry="9" transform="rotate(-45,30,155)"/>
+        </g>
+        <!-- Bottle -->
+        <rect x="80" y="28" width="20" height="16" rx="3" fill="#f5e6d8"/>
+        <rect x="70" y="44" width="40" height="122" rx="10" fill="#fbf0e6" stroke="#e0c8b0" stroke-width="2"/>
+        <!-- Label -->
+        <rect x="76" y="86" width="28" height="40" rx="4" fill="#a85e3a"/>
+        <text x="90" y="103" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#fdf8f0" text-anchor="middle">EEM</text>
+        <text x="90" y="116" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1.5" fill="#fdf8f0" text-anchor="middle">MEZCAL</text>
+        <!-- Bottle cap -->
+        <rect x="82" y="20" width="16" height="10" rx="2" fill="#e8a020"/>
+        <!-- Cartoon face on bottle -->
+        <circle cx="82" cy="66" r="3" fill="#2a1a0e"/>
+        <circle cx="98" cy="66" r="3" fill="#2a1a0e"/>
+        <path d="M82 70 Q90 78 98 70" stroke="#2a1a0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Clay copita cup -->
+        <path d="M132,150 Q130,180 152,182 Q174,180 172,150 Z" fill="#d8a888" stroke="#a85e3a" stroke-width="2"/>
+        <ellipse cx="152" cy="150" rx="20" ry="6" fill="#a85e3a" opacity="0.5"/>
+        <!-- Orange slice with worm salt -->
+        <circle cx="190" cy="158" r="10" fill="#e8a020" opacity="0.9"/>
+        <circle cx="190" cy="158" r="6" fill="#fde9c8"/>
+        <!-- Salt dots -->
+        <circle cx="160" cy="143" r="1.2" fill="#a85e3a"/>
+        <circle cx="166" cy="142" r="1.2" fill="#a85e3a"/>
+        <circle cx="172" cy="144" r="1.2" fill="#a85e3a"/>
+        <!-- Sparkles -->
+        <path d="M50 50 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.6"/>
+        <path d="M120 45 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Team</div>
+        <p class="desc">Mezcal is also made from agave, but it's a broader category — over thirty agave varieties can be used, not just blue agave, and production is spread across several Mexican states, most famously Oaxaca. The defining step is how the agave hearts are cooked: in underground pits lined with hot rocks and wood, which is where mezcal gets its signature smokiness.</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-red">Smoky</span>
+          <span class="pill p-green">Earthy</span>
+          <span class="pill p-green">Vegetal</span>
+          <span class="pill p-amber">Mineral</span>
+          <span class="pill p-amber">Fruity</span>
+        </div>
+        <p class="sub-note">Great for: adventurous palates · whiskey &amp; scotch drinkers · smoke lovers</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mezcal vs Tequila -->
+  <div class="vs-section">
+    <div class="sec-eyebrow">Good to Know</div>
+    <div class="vs-col">
+      <div class="vs-name">Tequila</div>
+      <p>Must be made from blue agave only, primarily in Jalisco. Cooked in above-ground ovens — clean, peppery, vegetal, no smoke.</p>
+    </div>
+    <div class="vs-col">
+      <div class="vs-name">Mezcal</div>
+      <p>Can use many agave varieties, made across several regions (often Oaxaca). Pit-roasted underground, which gives it that signature smoky, earthy character.</p>
+    </div>
+  </div>
+
+  <!-- Lineup -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Our Lineup</div>
+      <div class="sec-head" style="margin:0;">Mezcal, by the Glass</div>
+    </div>
+
+    <table class="lineup-table">
+      <tr>
+        <th style="width:46%;">Mezcal</th>
+        <th>Flavor Notes</th>
+        <th class="num">Price</th>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Union</span><span class="vtag">Joven</span><br><span class="vbase">Blend · Oaxaca &amp; Guerrero</span></td>
+        <td class="vflavor">Smoky, citrus, balanced</td>
+        <td class="num price">$9</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Banhez</span><span class="vtag">Joven</span><br><span class="vbase">Espadín blend · Oaxaca</span></td>
+        <td class="vflavor">Light smoke, fruity, soft</td>
+        <td class="num price">$9</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Los Vecinos del Campo</span><span class="vtag">Joven</span><br><span class="vbase">Espadín · Oaxaca</span></td>
+        <td class="vflavor">Bright, smoky, herbal</td>
+        <td class="num price">$11</td>
+      </tr>
+      <tr class="row">
+        <td><span class="vname">Ilegal</span><span class="vtag">Reposado</span><br><span class="vbase">Espadín · Oaxaca</span></td>
+        <td class="vflavor">Smoke, caramel, oak</td>
+        <td class="num price">$11</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Talking Points -->
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Everyday Pours</div>
+      <ul class="prep-list">
+        <li>Union — approachable, balanced smoke for first-timers</li>
+        <li>Banhez — softer and fruitier, good entry point</li>
+        <li>Los Vecinos del Campo — for guests who want more smoke upfront</li>
+      </ul>
+    </div>
+    <div class="prep-card">
+      <div class="prep-title">Talking Points</div>
+      <ul class="prep-list">
+        <li>Mezcal is sipped, not shot — encourage guests to slow down with it</li>
+        <li>Ilegal Reposado is our aged option — smoke plus oak roundness</li>
+        <li>If a guest likes smoky scotch, mezcal is a natural recommendation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

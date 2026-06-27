@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Coffin — EEM Thai BBQ</title>
+<meta name="description" content="Pink Coffin cocktail — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1a0a1e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #eee3d4; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+  .header {
+    padding: 14px 38px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+  .drink-name em { color: #e8a020; font-style: italic; }
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 275px;
+  }
+  .photo-pane {
+    background: linear-gradient(160deg, #ffc0d8 0%, #e8548a 40%, #a0204e 75%, #3d0a1e 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 275px;
+  }
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(192,55,74,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .info-pane {
+    background: #fff;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border-left: 1px solid #e8dece;
+  }
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: #3a2a1a;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+  .p-pink  { background: #f9dae4; color: #7a1a35; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 2px;
+  }
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+  .build-section {
+    margin: 10px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 12px 24px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .build-table tr { border-bottom: 1px solid #f0e8d8; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 5px 0; vertical-align: top; }
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 62px;
+  }
+  .build-table .ing { color: #2a1a0a; }
+  .build-table .note-row td {
+    color: #b09070;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+  .prep-section {
+    margin: 10px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 10px 12px 12px;
+  }
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+  .prep-list li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+  .prep-list li:last-child { border-bottom: none; }
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 500;
+    font-size: 9.5px;
+    top: 5px;
+  }
+  .batch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    color: #3a2a1a;
+  }
+  .batch-table tr { border-bottom: 1px solid #f5ede0; }
+  .batch-table tr:last-child { border-bottom: none; }
+  .batch-table td { padding: 4px 0; vertical-align: top; }
+  .batch-table .qty {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #c0374a;
+    font-size: 12px;
+    width: 44px;
+    white-space: nowrap;
+  }
+  .change-note {
+    color: #b09070;
+    font-style: italic;
+    font-size: 9.5px;
+  }
+  .qr-section {
+    margin: 10px 38px 16px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .qr-sq {
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr-copy { font-size: 10.5px; color: #5a4020; line-height: 1.6; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+  .digital-footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Pink <em>Coffin</em></div>
+    <div class="glass-badge">Tall Collins Glass · Pebble Ice</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Batch Pour</div>
+      <div class="photo-hint">Insert photo</div>
+      <svg width="135" height="252" viewBox="0 0 155 290">
+        <rect x="38" y="45" width="78" height="225" rx="7" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        <rect x="40" y="78" width="74" height="190" rx="5" fill="#e8548a" opacity="0.72"/>
+        <rect x="40" y="47" width="74" height="31" rx="5" fill="rgba(255,255,255,0.12)"/>
+        <rect x="44" y="88" width="12" height="10" rx="2" fill="rgba(255,255,255,0.25)"/>
+        <rect x="62" y="102" width="10" height="9" rx="2" fill="rgba(255,255,255,0.18)"/>
+        <rect x="84" y="93" width="14" height="11" rx="2" fill="rgba(255,255,255,0.20)"/>
+        <rect x="44" y="118" width="8" height="8" rx="2" fill="rgba(255,255,255,0.15)"/>
+        <rect x="76" y="128" width="12" height="10" rx="2" fill="rgba(255,255,255,0.18)"/>
+        <rect x="100" y="38" width="5" height="170" rx="2" fill="rgba(255,255,255,0.55)"/>
+        <ellipse cx="52" cy="36" rx="18" ry="9" fill="#2a7a3a" opacity="0.92" transform="rotate(-18,52,36)"/>
+        <ellipse cx="72" cy="28" rx="14" ry="7" fill="#1e6030" opacity="0.88" transform="rotate(8,72,28)"/>
+        <ellipse cx="88" cy="40" rx="11" ry="6" fill="#3aaa52" opacity="0.82" transform="rotate(-30,88,40)"/>
+        <circle cx="83" cy="44" r="9" fill="#f0c050" opacity="0.9"/>
+        <circle cx="83" cy="44" r="5" fill="#fad870" opacity="0.7"/>
+        <line x1="83" y1="35" x2="83" y2="20" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"A blush-toned sipper that's equal parts elegant and alive — tropical guava and floral rosé wrapped around bright agave, with a kiss of Aperol bitterness and fresh lime to keep it honest. Fruity, refreshing, and dangerously easy."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-pink">Guava</span>
+          <span class="pill p-pink">Floral Rosé</span>
+          <span class="pill p-amber">Tropical</span>
+          <span class="pill p-amber">Citrus</span>
+          <span class="pill p-red">Aperol Bitter</span>
+          <span class="pill p-blue">Tequila</span>
+          <span class="pill p-green">Fresh &amp; Light</span>
+        </div>
+        <p class="sub-note">Great for: rosé lovers · tequila curious · tropical drinkers · something refreshing</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink (from Batch)</div>
+      <div class="sec-head" style="margin:0;">Method: Pour Batch · Tall Collins · Pebble Ice · Garnish</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas">4 oz</td>
+        <td class="ing">Pink Coffin batch</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— pour over pebble ice in tall collins —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400;">garnish</td>
+        <td class="ing">Banana leaf · lime on pick</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:11px; color:#3a2a1a; line-height:1.7;">
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Fill glass fully with pebble ice before pouring — the batch is pre-diluted.</li>
+        <li style="padding:4px 0 4px 14px; position:relative;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Rosé <span class="change-note">(subject to change)</span> — check current bottle on the batch label before service.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prep-section">
+
+    <div class="prep-card">
+      <div class="prep-title">Batch Ingredients</div>
+      <table class="batch-table">
+        <tr><td class="qty">1.75L</td><td>Batanga Reposado Tequila</td></tr>
+        <tr><td class="qty">1L</td><td>Rosé <span class="change-note">(subject to change)</span></td></tr>
+        <tr><td class="qty">1L</td><td>Agave Guava Puree</td></tr>
+        <tr><td class="qty">500ml</td><td>Aperol</td></tr>
+        <tr><td class="qty">750ml</td><td>Fresh Lime Juice</td></tr>
+        <tr><td class="qty">750ml</td><td>Water</td></tr>
+        <tr><td class="qty">1.5 oz</td><td>Rose Water Bitters</td></tr>
+      </table>
+    </div>
+
+    <div class="prep-card">
+      <div class="prep-title">Pink Coffin Batch</div>
+      <ol class="prep-list">
+        <li data-n="1.">Combine all ingredients in a large container.</li>
+        <li data-n="2.">Blend with immersion blender until fully combined.</li>
+        <li data-n="3.">Bottle for service or refrigerate in container. Label and date all vessels.</li>
+      </ol>
+    </div>
+
+    <div class="prep-card">
+      <div class="prep-title">Agave Guava Puree</div>
+      <ol class="prep-list">
+        <li data-n="⚑" style="font-style:italic; color:#b09070; font-size:10px;">Grab 2 guava puree packs from commissary freezer the night before — they need time to thaw.</li>
+        <li data-n="1.">Combine equal parts thawed guava puree + agave.</li>
+        <li data-n="2.">Blend until fully incorporated.</li>
+        <li data-n="3.">Bottle, label, and date.</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="40" height="40" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Prep Video — Watch Before Your First Batch</strong>
+      Scan to see a drink made, agave guava puree batching, and making a full batch. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

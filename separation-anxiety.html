@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Separation Anxiety — EEM Thai BBQ</title>
+<meta name="description" content="Separation Anxiety cocktail — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  @media screen {
+    body { background: #2a1a0e; padding: 24px 16px 40px; }
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #eee3d4; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 12px 38px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 240px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #ffd1e8 0%, #d94f8a 35%, #7b1a50 70%, #3d0a28 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 240px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(192,55,74,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red    { background: #f5dade; color: #8b1a2a; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-green  { background: #ddf0e4; color: #1a5c35; }
+  .p-blue   { background: #dde8f5; color: #1a3a6e; }
+  .p-pink   { background: #fde0ef; color: #8b1a50; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+
+  .allergy-flag {
+    background: #fff3cd;
+    border: 1px solid #f0c040;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 9.5px;
+    color: #7a4800;
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .allergy-flag .af-icon {
+    font-size: 11px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  .build-section {
+    margin: 10px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 12px 24px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .build-table tr { border-bottom: 1px solid #f0e8d8; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 3px 0; vertical-align: top; }
+
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 62px;
+  }
+
+  .build-table .ing { color: #2a1a0a; }
+
+  .build-table .note-row td {
+    color: #b09070;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+
+  .batch-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+  }
+
+  .batch-head {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .batch-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .batch-table tr { border-bottom: 1px solid #f0e8d8; }
+  .batch-table tr:last-child { border-bottom: none; }
+  .batch-table td { padding: 5px 0; vertical-align: top; }
+
+  .batch-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 72px;
+  }
+
+  .batch-table .ing { color: #2a1a0a; }
+
+  .prep-section {
+    margin: 10px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 10px 13px 12px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 2px 0 2px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 500;
+    font-size: 9.5px;
+    top: 5px;
+  }
+
+  .change-note {
+    color: #b09070;
+    font-style: italic;
+    font-size: 9.5px;
+  }
+
+  .prep-ing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .prep-ing-table tr { border-bottom: 1px solid #f0e8d8; }
+  .prep-ing-table tr:last-child { border-bottom: 1px solid #eee3d4; }
+  .prep-ing-table td { padding: 3px 0; vertical-align: top; }
+
+  .prep-ing-table .pm {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 52px;
+    white-space: nowrap;
+  }
+
+  .prep-ing-table .pi { color: #2a1a0a; line-height: 1.5; }
+
+  .prep-steps-head {
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin: 7px 0 4px;
+  }
+
+  .qr-section {
+    margin: 10px 38px 14px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qr-sq {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10.5px; color: #5a4020; line-height: 1.6; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { display: none; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Separation <em>Anxiety</em></div>
+    <div class="glass-badge">Rocks Glass</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">EEM Mai Tai Riff</div>
+      <div class="photo-hint">Insert photo</div>
+      <!-- Illustrated rocks glass with pebble ice + mint -->
+      <svg width="135" height="272" viewBox="0 0 155 310">
+        <!-- Rocks glass silhouette (wider, shorter than collins) -->
+        <path d="M32 90 L42 255 Q42 263 52 263 L103 263 Q113 263 113 255 L123 90 Z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+        <!-- Drink body — pink gradient fill -->
+        <path d="M34 100 L43 255 Q43 261 52 261 L103 261 Q112 261 112 255 L121 100 Z" fill="#c0357a" opacity="0.75"/>
+        <!-- Lighter top layer (lychee) -->
+        <path d="M34 100 L37 128 L118 128 L121 100 Z" fill="#e8a0c0" opacity="0.55"/>
+        <!-- Pebble ice shapes -->
+        <ellipse cx="60" cy="112" rx="10" ry="6" fill="rgba(255,255,255,0.55)" transform="rotate(-12,60,112)"/>
+        <ellipse cx="80" cy="105" rx="8" ry="5" fill="rgba(255,255,255,0.45)" transform="rotate(8,80,105)"/>
+        <ellipse cx="98" cy="115" rx="9" ry="5.5" fill="rgba(255,255,255,0.50)" transform="rotate(-5,98,115)"/>
+        <ellipse cx="50" cy="120" rx="7" ry="4.5" fill="rgba(255,255,255,0.40)" transform="rotate(15,50,120)"/>
+        <ellipse cx="107" cy="106" rx="8" ry="4" fill="rgba(255,255,255,0.42)" transform="rotate(-18,107,106)"/>
+        <ellipse cx="72" cy="120" rx="11" ry="6" fill="rgba(255,255,255,0.35)" transform="rotate(5,72,120)"/>
+        <!-- Straw -->
+        <rect x="100" y="55" width="5" height="190" rx="2" fill="rgba(255,255,255,0.55)"/>
+        <!-- Mint bouquet -->
+        <ellipse cx="58" cy="76" rx="14" ry="8" fill="#2a8c50" opacity="0.92" transform="rotate(-22,58,76)"/>
+        <ellipse cx="74" cy="69" rx="12" ry="7" fill="#1e7040" opacity="0.88" transform="rotate(10,74,69)"/>
+        <ellipse cx="45" cy="74" rx="10" ry="6" fill="#3aaa62" opacity="0.82" transform="rotate(-38,45,74)"/>
+        <ellipse cx="88" cy="72" rx="11" ry="6.5" fill="#2a9c58" opacity="0.85" transform="rotate(20,88,72)"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Our sweetest drink in the best way — a tropical mai tai riff built on a bold rum blend with bright lychee, nutty orgeat, and fresh lime. Fruity, fun, and just complex enough to keep you guessing."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-pink">Lychee</span>
+          <span class="pill p-amber">Tropical</span>
+          <span class="pill p-amber">Almond &amp; Orgeat</span>
+          <span class="pill p-red">Berry</span>
+          <span class="pill p-amber">Citrus</span>
+          <span class="pill p-blue">Rum-Forward</span>
+          <span class="pill p-green">Herbal &amp; Fresh</span>
+          <span class="pill p-pink">Sweet &amp; Fun</span>
+        </div>
+        <p class="sub-note">Great for: mai tai fans · tropical sweet-tooth · rum curious · something fun and different</p>
+
+        <div class="allergy-flag" style="margin-top:8px;">
+          <span class="af-icon">⚠️</span>
+          <span><strong>Tree Nut Allergy:</strong> This drink contains orgeat, which is made from almonds. Please flag for any guests with tree nut allergies before ordering.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Build Spec -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink</div>
+      <div class="sec-head" style="margin:0;">Method: Shake with Ice · Double Strain · Rocks Glass · Pebble Ice</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas">2 oz</td>
+        <td class="ing">Batch rum blend</td>
+      </tr>
+      <tr>
+        <td class="meas">¾ oz</td>
+        <td class="ing">Lychee Orgeat</td>
+      </tr>
+      <tr>
+        <td class="meas">¾ oz</td>
+        <td class="ing">Fresh lime juice</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— shake with ice · double strain into rocks glass —</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— fill to/just over brim with pebble ice —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400; padding-top:7px;">garnish</td>
+        <td class="ing">Slap mint · serve with straw</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:10.5px; color:#3a2a1a; line-height:1.6;">
+        <li style="padding:3px 0 3px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span><strong>Slap the mint</strong> firmly between your palms before garnishing to release the aromatics — this drink leans on that nose.</li>
+        <li style="padding:3px 0 3px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span><strong>Lychee</strong> is a small, sweet Asian fruit with a floral, grape-like flavor and a slight rose perfume. That's the distinct soft sweetness guests will notice right away.</li>
+        <li style="padding:3px 0 3px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span><strong>vs. a classic Mai Tai:</strong> A traditional mai tai uses orgeat with aged rum — ours swaps in lychee orgeat for a softer, more floral sweetness and layers multiple rums for more depth and proof.</li>
+        <li style="padding:3px 0 3px 14px; position:relative;"><span style="position:absolute;left:0;color:#e8a020;">·</span><strong>Tree nut allergy</strong> — orgeat is almond-based. Always confirm with the guest before building.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Prep Specs — two column -->
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Batch Blend — Rum Blend</div>
+      <table class="prep-ing-table">
+        <tr>
+          <td class="pm">1200 ml</td>
+          <td class="pi">Bacardi Añejo</td>
+        </tr>
+        <tr>
+          <td class="pm">750 ml</td>
+          <td class="pi">Plantation Overproof OFTD</td>
+        </tr>
+        <tr>
+          <td class="pm">750 ml</td>
+          <td class="pi">Bols Orange Curaçao</td>
+        </tr>
+        <tr>
+          <td class="pm">350 ml</td>
+          <td class="pi">Smith &amp; Cross Rum</td>
+        </tr>
+      </table>
+      <div class="prep-steps-head">Steps</div>
+      <ol class="prep-list">
+        <li data-n="1.">Combine all four components in the ratios above.</li>
+        <li data-n="2.">Stir to incorporate.</li>
+        <li data-n="3.">Bottle, label, and date.</li>
+      </ol>
+    </div>
+    <div class="prep-card">
+      <div class="prep-title">Lychee Orgeat</div>
+      <table class="prep-ing-table">
+        <tr>
+          <td class="pm">~2 L</td>
+          <td class="pi">Lychee boba syrup <span class="change-note">(approx. 1 container)</span></td>
+        </tr>
+        <tr>
+          <td class="pm">~2 L</td>
+          <td class="pi">Commissary orgeat <span class="change-note">(equal parts — match to container)</span></td>
+        </tr>
+      </table>
+      <div class="prep-steps-head">Steps</div>
+      <ol class="prep-list">
+        <li data-n="1.">Empty one full container of lychee boba syrup into a blending container. <span class="change-note">Boba containers hold approx. 2 L — match orgeat to whatever's in the container.</span></li>
+        <li data-n="2.">Add equal parts commissary orgeat.</li>
+        <li data-n="3.">Blend until fully incorporated.</li>
+        <li data-n="4.">Bottle, label, and date.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="42" height="42" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Prep Video — Watch Before Your First Build</strong>
+      Scan to see the full walkthrough: how to make the drink, how to build the rum blend, and how to make the lychee orgeat. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

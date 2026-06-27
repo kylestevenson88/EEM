@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirit 101s — EEM Knowledge</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --orange: #D4622A; --orange-light: #E8855A; --orange-pale: #FFF4EC; --dark: #2E2E2E; --muted: #666666; --border: #DDDDDD; --bg: #FFFFFF; --cream: #F9F9F9; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', Arial, sans-serif; background: var(--bg); color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
+  body::before { content: ''; display: block; height: 4px; background: var(--orange); flex-shrink: 0; }
+  .document { max-width: 860px; width: calc(100% - 2rem); margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+  .back-nav { padding: 0.85rem 0 0; }
+  .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .back-link:active { color: var(--orange); }
+  .header { padding: 1.25rem 0 1.5rem; border-bottom: 3px solid var(--orange); }
+  .eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .header-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; line-height: 1.0; color: var(--orange); }
+  .header-title em { font-style: italic; }
+  .header-sub { margin-top: 0.5rem; font-size: 0.8rem; font-weight: 300; color: var(--muted); }
+  .group { padding: 1.5rem 0 0; }
+  .group-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.65rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  .item-list { display: flex; flex-direction: column; }
+  .item-link { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0.5rem 0.85rem 1rem; text-decoration: none; color: var(--dark); border-bottom: 1px solid var(--border); border-left: 3px solid transparent; -webkit-tap-highlight-color: transparent; gap: 0.75rem; }
+  .item-link:last-child { border-bottom: none; }
+  .item-link:active { border-left-color: var(--orange); background: var(--orange-pale); }
+  .item-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); line-height: 1.2; }
+  .item-meta { font-size: 0.72rem; font-weight: 300; color: var(--muted); margin-top: 0.15rem; }
+  .item-arrow { color: var(--border); font-size: 1.1rem; flex-shrink: 0; }
+  .footer { background: var(--cream); border-top: 1px solid var(--border); padding: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; flex-shrink: 0; }
+  .footer-logo { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; font-weight: 700; color: var(--orange); }
+  .footer-note { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: right; }
+  @media (max-width: 480px) { .footer { flex-direction: column; text-align: center; } .footer-note { text-align: center; } }
+</style>
+</head>
+<body>
+  <main class="document">
+    <nav class="back-nav"><a href="/eem/beverage/index.html" class="back-link">‹ href="index.html" class="back-link">‹ &nbsp;Beveragenbsp;Beverage</a></nav>
+    <header class="header">
+      <div class="eyebrow">Beverage · Education</div>
+      <h1 class="header-title">Spirit <em>101s</em></h1>
+      <p class="header-sub">Short guides to each spirit category — what it is, how it tastes, and how it shows up in our inventory.</p>
+    </header>
+
+    <div class="group">
+      <div class="group-label">Clear Spirits</div>
+      <div class="item-list">
+        <a href="vodka-101.html" class="item-link"><div><div class="item-name">Vodka</div><div class="item-meta">Neutral · clean · versatile · our lineup</div></div><div class="item-arrow">›</div></a>
+        <a href="gin-101.html" class="item-link"><div><div class="item-name">Gin</div><div class="item-meta">Botanical · juniper · our lineup</div></div><div class="item-arrow">›</div></a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Agave</div>
+      <div class="item-list">
+        <a href="tequila-101.html" class="item-link"><div><div class="item-name">Tequila</div><div class="item-meta">Blue agave · Jalisco · our lineup</div></div><div class="item-arrow">›</div></a>
+        <a href="mezcal-101.html" class="item-link"><div><div class="item-name">Mezcal</div><div class="item-meta">Smoky · pit-roasted · our lineup</div></div><div class="item-arrow">›</div></a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Rum</div>
+      <div class="item-list">
+        <a href="rum-101.html" class="item-link"><div><div class="item-name">Rum</div><div class="item-meta">Sugarcane · Caribbean · our lineup</div></div><div class="item-arrow">›</div></a>
+        <a href="reserve-rum-101.html" class="item-link"><div><div class="item-name">Reserve Rum</div><div class="item-meta">Aged · premium pours · our lineup</div></div><div class="item-arrow">›</div></a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Whiskey</div>
+      <div class="item-list">
+        <a href="bourbon-101.html" class="item-link"><div><div class="item-name">Whiskies</div><div class="item-meta">Bourbon &amp; Rye · American · our lineup</div></div><div class="item-arrow">›</div></a>
+        <a href="reserve-whiskey-101.html" class="item-link"><div><div class="item-name">Reserve Whiskies</div><div class="item-meta">Premium pours · collector bottles · our lineup</div></div><div class="item-arrow">›</div></a>
+        <a href="scotch-101.html" class="item-link"><div><div class="item-name">Scotch</div><div class="item-meta">Single malt · blended · our lineup</div></div><div class="item-arrow">›</div></a>
+        <a href="japanese-whisky-101.html" class="item-link"><div><div class="item-name">Japanese Whisky</div><div class="item-meta">Refined · balanced · our lineup</div></div><div class="item-arrow">›</div></a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">Other</div>
+      <div class="item-list">
+        <a href="rye-101.html" class="item-link"><div><div class="item-name">Cordials</div><div class="item-meta">Liqueurs · modifiers · our lineup</div></div><div class="item-arrow">›</div></a>
+      </div>
+    </div>
+
+    <div style="height: 1.5rem;"></div>
+  </main>
+  <footer class="footer">
+    <div class="footer-logo">EEM</div>
+    <div class="footer-note">3808 N Williams Ave · Portland, Oregon</div>
+  </footer>
+</body>
+</html>

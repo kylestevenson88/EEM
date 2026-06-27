@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roasted Mushroom Fried Rice - EEM Thai BBQ</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background:#fff; font-family:'DM Sans', Arial, sans-serif; color:#1a1a1a; margin:0; display:flex; justify-content:center; align-items:flex-start; }
+  .card { width:8.5in; height:11in; background:#fdf8f0; color:#1a1a1a; display:flex; flex-direction:column; overflow:hidden; }
+  .top-bar { height:5px; background:#c0374a; flex:0 0 auto; }
+  .accent-bar { height:3px; background:#e8a020; flex:0 0 auto; }
+  .header { padding:12px 34px 7px; display:flex; justify-content:space-between; align-items:center; flex:0 0 auto; }
+  .title-cluster { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .dish-name { font-family:'Playfair Display', Georgia, serif; font-size:29px; font-weight:700; color:#c0374a; line-height:1.05; }
+  .title-pills { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+  .title-pill { border-radius:20px; padding:3px 9px; font-size:8px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#1a5c35; background:#ddf0e4; white-space:nowrap; }
+  .price-badge { background:#c0374a; color:#fff; font-size:9px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; padding:4px 12px; border-radius:20px; white-space:nowrap; }
+  .allergen-bar { margin:0 34px 7px; border:1px solid #c0374a; border-radius:8px; padding:6px 14px; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; flex:0 0 auto; }
+  .allergen-label { font-size:8px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#c0374a; margin-right:4px; }
+  .allergen-tag { font-size:8px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#8b1a2a; background:#f5dade; border-radius:20px; padding:2px 7px; }
+  .allergen-tag.opt { color:#7a4800; background:#fdecd0; }
+  .allergen-tag.warn { color:#7a1a1a; background:#f5dade; font-weight:800; }
+  .top-section { display:grid; grid-template-columns:285px 1fr; margin:0 34px; border-radius:12px; overflow:hidden; border:1px solid #e8dece; min-height:195px; flex:0 0 auto; }
+  .photo-pane { background:linear-gradient(160deg,#281006 0%,#4c2410 54%,#1c0902 100%); position:relative; display:flex; align-items:center; justify-content:center; min-height:195px; overflow:hidden; }
+  .photo-pane svg { width:100%; height:100%; position:absolute; top:0; left:0; }
+  .float-tag { position:absolute; top:10px; left:10px; background:rgba(80,38,8,.92); color:#fff; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; padding:3px 10px; border-radius:20px; z-index:2; }
+  .info-pane { background:#fff; padding:13px 18px; display:flex; flex-direction:column; gap:7px; border-left:1px solid #e8dece; }
+  .sec-eyebrow { font-size:8px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:#e8a020; margin-bottom:2px; }
+  .sec-head { font-family:'Playfair Display', Georgia, serif; font-size:13px; font-weight:700; color:#c0374a; margin-bottom:4px; }
+  .desc { font-family:'Playfair Display', Georgia, serif; font-style:italic; font-size:12px; line-height:1.48; color:#3a2a1a; }
+  .pills { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+  .pill { border-radius:20px; padding:3px 8px; font-size:8.6px; font-weight:700; line-height:1; }
+  .p-red { background:#f5dade; color:#8b1a2a; } .p-amber { background:#fdecd0; color:#7a4800; } .p-green { background:#ddf0e4; color:#1a5c35; } .p-blue { background:#dde8f5; color:#1a3a6e; } .p-purple { background:#ecddf5; color:#4a1a6e; }
+  .divider-h { border:none; border-top:1px solid #eee3d4; }
+  .section-box { margin:7px 34px 0; background:#fff; border:1px solid #e8dece; border-radius:12px; padding:9px 21px 10px; flex:0 0 auto; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
+  .knowledge p { font-size:11.2px; color:#2a1a0a; line-height:1.5; }
+  .knowledge em { display:block; font-size:9.2px; color:#b09070; line-height:1.45; margin-top:5px; }
+  .callout { background:#fdf3e0; border:1px solid #f0d8a0; border-radius:10px; padding:9px 12px; }
+  .callout li { font-size:10px; color:#2a1a0a; line-height:1.38; }
+  .callout ul { list-style:none; } .callout li { padding:2px 0 2px 13px; position:relative; } .callout li::before { content:'·'; position:absolute; left:0; color:#e8a020; font-weight:700; }
+  .prep-section { margin:7px 34px 0; display:grid; grid-template-columns:1fr 1fr; gap:10px; flex:0 0 auto; }
+  .prep-card { background:#fff; border:1px solid #e8dece; border-radius:10px; padding:8px 12px 8px; }
+  .prep-title { font-family:'Playfair Display', Georgia, serif; font-size:12px; font-weight:700; color:#c0374a; margin-bottom:5px; padding-bottom:5px; border-bottom:1px solid #eee3d4; }
+  .prep-list { list-style:none; padding:0; font-size:10px; line-height:1.24; color:#3a2a1a; }
+  .prep-list li { padding:2.5px 0 2.5px 16px; position:relative; border-bottom:1px solid #f5ede0; }
+  .prep-list li:last-child { border-bottom:none; }
+  .prep-list li::before { content:attr(data-n); position:absolute; left:0; color:#e8a020; font-weight:700; font-size:9.5px; top:3px; }
+  .small-note { font-size:9px; color:#b09070; font-style:italic; line-height:1.32; margin-top:5px; padding-top:5px; border-top:1px solid #eee3d4; }
+  .mods-section { margin:7px 34px 0; background:#fff; border:1px solid #e8dece; border-radius:12px; padding:8px 21px 9px; flex:0 0 auto; }
+  .mods-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px 18px; margin-top:7px; }
+  .mod-type { font-size:8px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#e8a020; margin-bottom:3px; }
+  .mod-item { font-size:10.3px; color:#3a2a1a; padding:2.7px 0; border-bottom:1px solid #f5ede0; line-height:1.32; }
+  .mod-item:last-child { border-bottom:none; } .locked { color:#8b1a2a; font-weight:700; }
+  .qr-section { margin:7px 34px 7px; background:#fff8ee; border:1px solid #f0d8b0; border-radius:10px; padding:6px 16px; display:flex; align-items:center; gap:14px; flex:0 0 auto; }
+  .qr-sq { width:44px; height:44px; border-radius:6px; background:#1a1a1a; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .qr-copy { font-size:9.8px; color:#5a4020; line-height:1.42; }
+  .qr-copy strong { display:block; font-size:10.2px; font-weight:700; color:#c0374a; margin-bottom:2px; }
+  .spacer { flex:1; min-height:0; } .bottom-accent { height:3px; background:#e8a020; flex:0 0 auto; } .bottom-bar { height:5px; background:#c0374a; flex:0 0 auto; }
+  .digital-footer { text-align:center; padding:6px 14px; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:#c0374a; background:#fdf8f0; border-top:1px solid #eee3d4; flex:0 0 auto; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div><div class="accent-bar"></div>
+  <div class="header">
+    <div class="title-cluster">
+      <div class="dish-name">Roasted Mushroom Fried Rice (V)</div>
+      <div class="title-pills"><span class="title-pill">Vegan</span><span class="title-pill">Dairy Free</span><span class="title-pill">Nut Free</span><span class="title-pill">Egg Free</span></div>
+    </div>
+    <div class="price-badge">Reg $15.5 / XL $30</div>
+  </div>
+  <div class="allergen-bar"><span class="allergen-label">Allergens ·</span><span class="allergen-tag">Soy</span><span class="allergen-tag">Gluten</span><span class="allergen-tag">Allium</span><span class="allergen-tag">Soybean Oil</span><span class="allergen-tag">Nightshade</span><span class="allergen-tag opt">Citrus*</span><span class="allergen-tag opt">Egg*</span></div>
+  <div class="top-section">
+    <div class="photo-pane">
+      <svg viewBox="0 0 285 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- dark warm background -->
+        <rect width="285" height="300" fill="#1e1005"/>
+        <!-- subtle radial glow -->
+        <ellipse cx="142" cy="185" rx="115" ry="85" fill="#3d2010" opacity="0.65"/>
+
+        <!-- PLATE -->
+        <ellipse cx="142" cy="222" rx="105" ry="27" fill="#c8b89a"/>
+        <ellipse cx="142" cy="218" rx="105" ry="25" fill="#ddd0b8"/>
+        <ellipse cx="142" cy="214" rx="97" ry="21" fill="#f5ede0"/>
+        <!-- decorative plate rim -->
+        <ellipse cx="142" cy="218" rx="105" ry="25" fill="none" stroke="#c4a87a" stroke-width="1.5"/>
+        <ellipse cx="142" cy="214" rx="97" ry="21" fill="none" stroke="#d4b882" stroke-width="0.8"/>
+        <!-- rim tick marks -->
+        <line x1="67" y1="212" x2="69" y2="208" stroke="#c4a87a" stroke-width="1"/>
+        <line x1="98" y1="203" x2="100" y2="199" stroke="#c4a87a" stroke-width="1"/>
+        <line x1="142" y1="200" x2="144" y2="196" stroke="#c4a87a" stroke-width="1"/>
+        <line x1="185" y1="203" x2="187" y2="199" stroke="#c4a87a" stroke-width="1"/>
+        <line x1="215" y1="212" x2="217" y2="208" stroke="#c4a87a" stroke-width="1"/>
+
+        <!-- RICE BASE — jasmine rice texture -->
+        <ellipse cx="142" cy="202" rx="82" ry="20" fill="#e8d8a0"/>
+        <!-- rice grain dots -->
+        <ellipse cx="110" cy="198" rx="2.5" ry="1.2" fill="#f5eac0" transform="rotate(-20,110,198)"/>
+        <ellipse cx="125" cy="195" rx="2.5" ry="1.2" fill="#f0e4b8" transform="rotate(10,125,195)"/>
+        <ellipse cx="140" cy="193" rx="2.5" ry="1.2" fill="#f5eac0" transform="rotate(-5,140,193)"/>
+        <ellipse cx="156" cy="195" rx="2.5" ry="1.2" fill="#f0e4b8" transform="rotate(20,156,195)"/>
+        <ellipse cx="170" cy="198" rx="2.5" ry="1.2" fill="#f5eac0" transform="rotate(-15,170,198)"/>
+        <ellipse cx="118" cy="202" rx="2.2" ry="1.1" fill="#f0e4b8" transform="rotate(8,118,202)"/>
+        <ellipse cx="133" cy="200" rx="2.2" ry="1.1" fill="#f5eac0" transform="rotate(-12,133,200)"/>
+        <ellipse cx="150" cy="200" rx="2.2" ry="1.1" fill="#f0e4b8" transform="rotate(18,150,200)"/>
+        <ellipse cx="165" cy="203" rx="2.2" ry="1.1" fill="#f5eac0" transform="rotate(-8,165,203)"/>
+
+        <!-- MUSHROOM PIECES — cremini, roasted dark -->
+        <ellipse cx="108" cy="188" rx="24" ry="10" fill="#7a4e28" transform="rotate(-18,108,188)"/>
+        <ellipse cx="107" cy="186" rx="20" ry="8" fill="#8a5c30" transform="rotate(-18,107,186)"/>
+        <ellipse cx="142" cy="182" rx="22" ry="9" fill="#7c5228" transform="rotate(5,142,182)"/>
+        <ellipse cx="140" cy="180" rx="18" ry="7.5" fill="#8c5e30" transform="rotate(5,140,180)"/>
+        <ellipse cx="174" cy="187" rx="20" ry="9" fill="#7a4e28" transform="rotate(15,174,187)"/>
+        <ellipse cx="172" cy="185" rx="17" ry="7.5" fill="#8a5a30" transform="rotate(15,172,185)"/>
+        <!-- mushroom highlights (roasted sheen) -->
+        <ellipse cx="104" cy="184" rx="5" ry="2.5" fill="#c87040" opacity="0.4" transform="rotate(-18,104,184)"/>
+        <ellipse cx="138" cy="178" rx="4.5" ry="2" fill="#c87040" opacity="0.35" transform="rotate(5,138,178)"/>
+        <ellipse cx="170" cy="183" rx="4" ry="2" fill="#c87040" opacity="0.4" transform="rotate(15,170,183)"/>
+
+        <!-- SHISHITO PEPPERS — charred, dark green -->
+        <path d="M88 185 Q80 172 84 162 Q90 158 94 168 Q96 178 88 185Z" fill="#3a6a28"/>
+        <path d="M89 183 Q82 172 86 164 Q90 161 93 170Z" fill="#4a7a30"/>
+        <line x1="88" y1="185" x2="84" y2="162" stroke="#2a5020" stroke-width="0.8" opacity="0.7"/>
+        <path d="M193 188 Q200 175 197 164 Q191 160 187 170 Q185 180 193 188Z" fill="#3a6a28"/>
+        <path d="M192 186 Q198 174 195 165 Q190 162 187 171Z" fill="#4a7a30"/>
+        <line x1="193" y1="188" x2="197" y2="164" stroke="#2a5020" stroke-width="0.8" opacity="0.7"/>
+        <!-- wok char spots on peppers -->
+        <circle cx="87" cy="175" r="2" fill="#1a3a10" opacity="0.55"/>
+        <circle cx="192" cy="177" r="1.8" fill="#1a3a10" opacity="0.5"/>
+
+        <!-- FRIED SHALLOTS — golden wisps -->
+        <path d="M118 178 Q124 170 132 174 Q128 180 118 178Z" fill="#c89028" opacity="0.9"/>
+        <path d="M152 175 Q158 168 165 172 Q161 178 152 175Z" fill="#d4a030" opacity="0.85"/>
+        <path d="M128 172 Q133 165 139 169 Q136 174 128 172Z" fill="#c8902a" opacity="0.8"/>
+        <path d="M105 195 Q110 188 116 192 Q112 198 105 195Z" fill="#d09828" opacity="0.85"/>
+        <path d="M162 194 Q167 187 173 191 Q169 197 162 194Z" fill="#c89028" opacity="0.9"/>
+
+        <!-- CHILI JAM GLOSS — dark red smear -->
+        <ellipse cx="142" cy="195" rx="60" ry="8" fill="#7a1a10" opacity="0.22"/>
+        <path d="M100 193 Q122 190 142 191 Q162 192 178 190" stroke="#9a2a18" stroke-width="1.5" fill="none" opacity="0.35"/>
+
+        <!-- GREEN ONION slices -->
+        <circle cx="115" cy="183" r="2.8" fill="#5a9a3a" opacity="0.88"/>
+        <circle cx="142" cy="177" r="2.5" fill="#4a8a30" opacity="0.88"/>
+        <circle cx="165" cy="182" r="2.6" fill="#5a9a3a" opacity="0.88"/>
+        <circle cx="130" cy="176" r="2.2" fill="#4a8a30" opacity="0.82"/>
+        <circle cx="155" cy="174" r="2.2" fill="#5a9a3a" opacity="0.82"/>
+
+        <!-- LIME WEDGE -->
+        <path d="M205 195 Q218 187 224 198 Q217 207 205 201Z" fill="#8ac640" opacity="0.92"/>
+        <path d="M205 198 Q215 192 222 199" stroke="#6aa030" stroke-width="0.9" fill="none"/>
+        <path d="M214 189 L214 206" stroke="#6aa030" stroke-width="0.7" opacity="0.6"/>
+
+        <!-- STEAM wisps -->
+        <path d="M118 165 Q115 157 118 150 Q121 143 118 136" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M142 160 Q139 152 142 145 Q145 138 142 131" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M166 163 Q169 155 166 148 Q163 141 166 134" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- wok char flecks on rice -->
+        <circle cx="120" cy="206" r="1.4" fill="#4a2810" opacity="0.6"/>
+        <circle cx="148" cy="208" r="1.2" fill="#4a2810" opacity="0.55"/>
+        <circle cx="168" cy="205" r="1.3" fill="#4a2810" opacity="0.5"/>
+        <circle cx="135" cy="204" r="1.1" fill="#4a2810" opacity="0.55"/>
+      </svg>
+      <div class="float-tag">Vegan · Wok Fired to Order</div>
+    </div>
+    <div class="info-pane">
+      <div><div class="sec-eyebrow">For the Guest</div><p class="desc">"Jasmine rice wok-fried with roasted cremini mushrooms, charred shishito peppers, and house vegan chili jam - finished with crispy fried shallots, green onion, and lime. Earthy, savory, and deeply satisfying."</p></div>
+      <div class="divider-h"></div>
+      <div><div class="sec-eyebrow">Flavor Profile</div><div class="sec-head">What to listen for</div><div class="pills"><span class="pill p-red">Savory &amp; Umami</span><span class="pill p-amber">Earthy Mushroom</span><span class="pill p-red">Chili Jam Heat</span><span class="pill p-blue">Wok Char</span><span class="pill p-green">Crispy Shallot</span></div></div>
+      <div class="divider-h"></div>
+      <div><div class="sec-eyebrow">Dietary Notes</div><div class="pills"><span class="pill p-green">Vegan</span><span class="pill p-green">Dairy Free</span><span class="pill p-green">Nut Free</span><span class="pill p-green">Egg Free</span><span class="pill p-green">Fish Free</span><span class="pill p-red">Not Gluten Free</span><span class="pill p-amber">Citrus-Free Available*</span><span class="pill p-amber">Egg on Request (+charge)</span></div></div>
+    </div>
+  </div>
+  <div class="section-box two-col">
+    <div class="knowledge"><div class="sec-eyebrow">Know the Dish</div><div class="sec-head">Why this fried rice works</div><p>Jasmine rice is wok-fired with sugar for caramelization, then folded with roasted cremini mushrooms, sliced wok-charred shishitos, vegan chili jam, and thin soy for a glossy, savory finish.</p><em>The vegan chili jam brings heat and depth from chilies, galangal, tamarind, fried alliums, shallot oil, garlic oil, and golden mountain soy.</em></div>
+    <div class="callout"><div class="sec-eyebrow" style="color:#c0374a;">Guest Navigation</div><ul><li><strong>Heat level:</strong> low-medium spice from shishitos and chili jam.</li><li><strong>Vegan:</strong> plant-based base dish; chili jam has no fish sauce.</li><li><strong>Gluten-sensitive:</strong> cannot be made gluten free because of soy sauce.</li><li><strong>Citrus-free:</strong> omit the lime garnish.</li><li><strong>Egg:</strong> not in the base dish; available on the side for an extra charge.</li></ul></div>
+  </div>
+  <div class="prep-section">
+    <div class="prep-card"><div class="prep-title">Plate Build</div><ul class="prep-list"><li data-n="·">Jasmine rice - wok-fired with sugar for caramelization</li><li data-n="·">Roasted cremini mushrooms - roasted with soybean oil and salt</li><li data-n="·">Shishito peppers - low-medium spice, wok-charred and sliced</li><li data-n="·">Vegan chili jam - tossed through to coat the rice</li><li data-n="·">Thin soy to finish; garnish with fried shallot, negi, and lime</li></ul><p class="small-note">Build order: rice in the hot wok, caramelize, fold in mushrooms and shishitos, toss with vegan chili jam, finish and garnish.</p></div>
+    <div class="prep-card"><div class="prep-title">Prep Notes</div><ul class="prep-list"><li data-n="·"><strong>Vegan chili jam:</strong> Thai chilies, California chilies, galangal, shallots, garlic, golden mountain soy, tamarind, shallot oil, and garlic oil</li><li data-n="·"><strong>Method:</strong> chilies are fried first, then blended with remaining ingredients</li><li data-n="·"><strong>Texture:</strong> glossy, earthy, wok-charred, and lightly caramelized</li><li data-n="·"><strong>Garnish:</strong> crispy fried shallots, green onion, and lime wedge</li></ul><p class="small-note">Allergens: soy, gluten, allium, soybean oil, nightshade, and optional citrus/egg.</p></div>
+  </div>
+  <div class="mods-section"><div class="sec-eyebrow" style="margin-bottom:2px;">Approved Modifications</div><div class="mods-grid"><div><div class="mod-type">No ·</div><div class="mod-item">Negi (green onion)</div><div class="mod-item">Fried shallots</div><div class="mod-item">Lime</div></div><div><div class="mod-type">On the Side ·</div><div class="mod-item">Negi (green onion)</div><div class="mod-item">Fried shallots</div></div><div><div class="mod-type">Free Add ·</div><div class="mod-item">Extra lime</div></div><div><div class="mod-type">Extra Charge ·</div><div class="mod-item">Egg (on the side)</div></div></div><p class="small-note"><span class="locked">Cannot be made gluten free.</span> Citrus-free available by omitting lime. Contains soy, gluten, allium, soybean oil, and nightshade. No substitutions beyond approved mods.</p></div>
+  <div class="qr-section"><div class="qr-sq"><svg width="38" height="38" viewBox="0 0 52 52" fill="none"><rect x="3" y="3" width="19" height="19" rx="2" fill="white"/><rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/><rect x="30" y="3" width="19" height="19" rx="2" fill="white"/><rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/><rect x="3" y="30" width="19" height="19" rx="2" fill="white"/><rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/><rect x="30" y="30" width="6" height="6" fill="white"/><rect x="40" y="30" width="6" height="6" fill="white"/><rect x="30" y="40" width="6" height="6" fill="white"/><rect x="44" y="44" width="8" height="8" fill="white"/></svg></div><div class="qr-copy"><strong>The Roasted Mushroom Fried Rice Process: Wok Heat, Vegan Chili Jam, and Mushroom Fold-In</strong>Scan for the full walkthrough video. Replace this QR with your actual video link before printing.</div></div>
+  <div class="spacer"></div><div class="bottom-accent"></div><div class="bottom-bar"></div><div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

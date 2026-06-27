@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Reserve Rum 101 - EEM Thai BBQ Spirit Guide</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', 'Aptos', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 180px !important; }
+    .types-section { grid-template-columns: 1fr 1fr !important; }
+    .lineup-grid { grid-template-columns: 1fr !important; }
+    .header, .top-section, .types-section, .build-section, .price-flag-note { margin-left: 18px !important; margin-right: 18px !important; }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 14px 38px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 170px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #f5d8b8 0%, #d9a868 35%, #a8651e 70%, #5c2e10 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(92,46,16,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 3px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9px;
+    color: #9a7a50;
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  .types-section {
+    margin: 10px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 9px 18px 11px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .types-section .sec-eyebrow { grid-column: span 3; }
+
+  .type-item .type-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 1px;
+  }
+
+  .type-item p {
+    font-size: 9px;
+    line-height: 1.45;
+    color: #5a4020;
+  }
+
+  .build-section { margin: 10px 38px 0; }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .lineup-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 10px 16px 4px;
+  }
+
+  .lineup-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  .lineup-table tr.row { border-bottom: 1px solid #f5ede0; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 6px 0; vertical-align: top; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 5px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+    white-space: nowrap;
+  }
+
+  .lineup-table .vtag.alt { color: #1a5c35; background: #ddf0e4; }
+  .lineup-table .vtag.gold { color: #7a4800; background: #fdecd0; }
+
+  .lineup-table .vflavor {
+    font-size: 9px;
+    color: #9a7a50;
+    font-style: italic;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .lineup-table .num {
+    text-align: right;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c0374a;
+    white-space: nowrap;
+    padding-left: 8px;
+  }
+
+  .lineup-table .num.missing {
+    font-family: 'DM Sans', 'Aptos', Arial, sans-serif;
+    font-size: 8.5px;
+    font-weight: 500;
+    color: #c0374a;
+    font-style: italic;
+  }
+
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .story-card { background: #fff; border: 1px solid #e8dece; border-radius: 12px; padding: 9px 12px 8px; min-height: 91px; }
+  .story-title { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+  .story-name { font-family: 'Playfair Display', Georgia, serif; font-size: 12px; font-weight: 700; color: #2a1a0a; line-height: 1.05; }
+  .story-price { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 700; color: #c0374a; white-space: nowrap; }
+  .story-meta { font-size: 7.5px; letter-spacing: 1px; text-transform: uppercase; color: #c0374a; background: #f5dade; border-radius: 10px; padding: 1px 6px; display: inline-block; margin-bottom: 4px; }
+  .story-meta.alt { color: #1a5c35; background: #ddf0e4; }
+  .story-meta.gold { color: #7a4800; background: #fdecd0; }
+  .story-text { font-size: 8.8px; line-height: 1.35; color: #5a4020; }
+  .story-cue { margin-top: 4px; font-size: 8.4px; line-height: 1.3; color: #9a7a50; font-style: italic; }
+
+  .price-flag-note {
+    margin: 8px 38px 0;
+    font-size: 9px;
+    color: #9a7a50;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+
+  @page { size: Letter portrait; margin: 0; }
+  @media print {
+    html, body {
+      width: 8.5in !important; height: 11in !important; margin: 0 !important; padding: 0 !important;
+      background: #fdf8f0 !important; overflow: hidden !important;
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+    }
+    .card { width: 8.5in !important; height: 11in !important; max-width: none !important; min-height: 11in !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; position: relative !important; overflow: hidden !important; }
+    .spacer { display: none !important; }
+    .price-flag-note { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 42px !important; margin: 0 !important; }
+    .bottom-accent { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 34px !important; height: 3px !important; }
+    .bottom-bar { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 29px !important; height: 5px !important; }
+    .digital-footer { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; padding: 9px 12px !important; }
+  }
+
+
+  @media print {
+    .desc { font-size: 10px !important; line-height: 1.42 !important; }
+    .types-section { margin-top: 9px !important; padding: 8px 18px 10px !important; gap: 6px 16px !important; }
+    .type-item p { font-size: 8.65px !important; line-height: 1.35 !important; }
+    .build-section { margin-top: 10px !important; }
+    .story-card { min-height: 89px !important; padding-top: 8px !important; padding-bottom: 7px !important; }
+    .story-text { font-size: 8.65px !important; line-height: 1.32 !important; }
+    .story-cue { font-size: 8.2px !important; }
+  }
+</style></head><body><div class="card">
+  <div class="top-bar"></div><div class="accent-bar"></div>
+  <div class="header"><div class="drink-name">Reserve Rum <em>101</em></div><div class="glass-badge">Reserve Guide</div></div>
+  <div class="top-section"><div class="photo-pane"><div class="float-tag">Aged Cane &amp; Rare Barrels</div><div class="photo-hint">Cartoon</div>
+      <svg width="154" height="162" viewBox="0 0 220 220" aria-label="Cartoon reserve rum bottle with treasure chest and sugarcane">
+        <g stroke="#3abf68" stroke-width="8" stroke-linecap="round" opacity="0.9">
+          <path d="M36 184 C50 146 58 102 50 54"/>
+          <path d="M54 186 C70 144 76 98 69 42"/>
+        </g>
+        <g fill="#3abf68" opacity="0.9">
+          <ellipse cx="36" cy="92" rx="18" ry="6" transform="rotate(-28,36,92)"/>
+          <ellipse cx="63" cy="118" rx="20" ry="6" transform="rotate(24,63,118)"/>
+          <ellipse cx="50" cy="66" rx="18" ry="6" transform="rotate(32,50,66)"/>
+        </g>
+        <rect x="128" y="138" width="58" height="38" rx="5" fill="#8b4c1c" stroke="#5c2e10" stroke-width="2"/>
+        <path d="M128 142 Q157 120 186 142" fill="#a8651e" stroke="#5c2e10" stroke-width="2"/>
+        <rect x="151" y="130" width="12" height="48" fill="#e8a020" opacity="0.9"/>
+        <circle cx="157" cy="156" r="5" fill="#fdf8f0"/>
+        <rect x="88" y="22" width="17" height="13" rx="3" fill="#fbe8d2"/>
+        <rect x="78" y="35" width="38" height="124" rx="12" fill="#f7d09b" stroke="#5c2e10" stroke-width="2"/>
+        <rect x="84" y="84" width="26" height="43" rx="4" fill="#5c2e10"/>
+        <text x="97" y="101" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fdf8f0" text-anchor="middle">EEM</text>
+        <text x="97" y="114" font-family="Arial, sans-serif" font-size="5.5" letter-spacing="1.2" fill="#fdf8f0" text-anchor="middle">RESERVE</text>
+        <rect x="90" y="13" width="13" height="10" rx="2" fill="#e8a020"/>
+        <circle cx="90" cy="63" r="3" fill="#2a1a0e"/>
+        <circle cx="104" cy="63" r="3" fill="#2a1a0e"/>
+        <path d="M90 72 Q97 77 104 72" stroke="#2a1a0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M132 56 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.65"/>
+        <path d="M173 84 l4 -9 l4 9 l-4 9 z" fill="#fff" opacity="0.55"/>
+        <path d="M63 153 C68 141 82 142 86 154" stroke="#e8a020" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+</div>
+    <div class="info-pane"><div><div class="sec-eyebrow">For the Team</div><p class="desc">Reserve rum should feel like a story pour, not just a more expensive version of the well. Lead with where it comes from, how it is made, and why it deserves a slower sip. The guest does not need a lecture - they need one good reason to care.</p></div>
+    <div class="divider-h"></div><div><div class="sec-eyebrow">Selling Language</div><div class="sec-head">Give the pour a purpose</div><div class="pills"><span class="pill p-amber">Aged</span><span class="pill p-red">Single Cask</span><span class="pill p-green">Funky</span><span class="pill p-amber">Whiskey Energy</span><span class="pill p-red">Slow Sip</span></div><p class="sub-note">Best for: neat pours · whiskey drinkers · after-dinner sips · guests who want something memorable</p></div></div></div>
+  <div class="types-section"><div class="sec-eyebrow">Good to Know - How to Talk About Reserve Rum</div><div class="type-item"><div class="type-name">Start with place</div><p>Reserve rum is easiest to sell through origin: Thailand, Jamaica, Barbados, Guatemala, Trinidad, Panama, or India all point to different textures.</p></div>
+<div class="type-item"><div class="type-name">Age means texture</div><p>Age adds oak, spice, dried fruit, vanilla, and finish - but the best sell is the feeling, not the number.</p></div>
+<div class="type-item"><div class="type-name">Single cask / vintage</div><p>These bottles feel more specific: one barrel, one year, one place. Use that language when a guest wants something special.</p></div>
+<div class="type-item"><div class="type-name">Funk vs polish</div><p>Jamaican rum often brings fruit and funk; Barbados usually feels dry and structured; Latin American rums often land smoother and rounder.</p></div>
+<div class="type-item"><div class="type-name">Neat or rock</div><p>Offer these like whiskey: neat for the story, a rock for a slower sip, or a small taste when building trust.</p></div>
+<div class="type-item"><div class="type-name">The handoff</div><p>Best phrases: "This is a real sipping rum," "This has whiskey energy," or "This one is for someone who wants the rum to speak."</p></div></div>
+  <div class="build-section"><div class="story-grid"><div class="story-card">
+      <div class="story-title"><div class="story-name">Planteray Original Dark</div><div class="story-price">$25</div></div>
+      <span class="story-meta ">Dark Blend - Caribbean</span>
+      <p class="story-text">A richer, darker blend with molasses, oak, and baking spice. It is approachable enough for a rum drinker but has enough weight to justify living on the reserve shelf.</p>
+      <p class="story-cue">Guest cue: "dark, round, molasses, not too wild."</p>
+    </div>
+<div class="story-card">
+      <div class="story-title"><div class="story-name">Shakara 12 Year</div><div class="story-price">$26</div></div>
+      <span class="story-meta gold">Aged Rum - Thailand</span>
+      <p class="story-text">A Thai aged rum with a softer oak profile, warm vanilla, and tropical roundness. This is the most natural bridge between our food, our room, and the reserve rum shelf.</p>
+      <p class="story-cue">Guest cue: "Thailand, aged, smooth, food-friendly."</p>
+    </div>
+<div class="story-card">
+      <div class="story-title"><div class="story-name">Worthy Park 12 Year</div><div class="story-price">$30</div></div>
+      <span class="story-meta ">Pot Still - Jamaica</span>
+      <p class="story-text">Jamaican pot-still rum with age behind it. Expect ripe banana, baking spice, oak, and that unmistakable Jamaican funk, but more polished than the younger workhorse bottles.</p>
+      <p class="story-cue">Guest cue: "funky, aged, serious Jamaican rum."</p>
+    </div>
+<div class="story-card">
+      <div class="story-title"><div class="story-name">Plantation Guatemala Single Cask</div><div class="story-price">$37</div></div>
+      <span class="story-meta gold">Single Cask - Guatemala</span>
+      <p class="story-text">A single-cask Central American pour that leans smooth, rounded, and dessert-spiced. This is an easy recommendation for bourbon drinkers who want to try aged rum.</p>
+      <p class="story-cue">Guest cue: "soft, oaky, caramel, whiskey-adjacent."</p>
+    </div>
+<div class="story-card">
+      <div class="story-title"><div class="story-name">Plantation Trinidad 2009</div><div class="story-price">$44</div></div>
+      <span class="story-meta gold">Vintage Rum - Trinidad</span>
+      <p class="story-text">Vintage Trinidad rum brings depth without losing lift: dried fruit, spice, oak, and a cleaner finish than the bigger Jamaican styles. A strong middle lane between smooth and interesting.</p>
+      <p class="story-cue">Guest cue: "aged, polished, spice and fruit."</p>
+    </div>
+<div class="story-card">
+      <div class="story-title"><div class="story-name">Plantation Panama 2008</div><div class="story-price">$49</div></div>
+      <span class="story-meta gold">Vintage Rum - Panama</span>
+      <p class="story-text">Panama tends to pour elegant and rounded, with vanilla, oak, toffee, and a longer finish. This is the refined, slow-sipping option when the guest wants the top shelf to feel top shelf.</p>
+      <p class="story-cue">Guest cue: "elegant, rich, long finish."</p>
+    </div>
+<div class="story-card">
+      <div class="story-title"><div class="story-name">Camikara 12 Year</div><div class="story-price">$39</div></div>
+      <span class="story-meta alt">Aged Sugarcane - India</span>
+      <p class="story-text">Not technically rum, but it belongs in the conversation: long-aged Indian sugarcane spirit with oak, spice, and a dry finish. Think of it as the reserve side quest for curious guests.</p>
+      <p class="story-cue">Guest cue: "not rum, but a rare aged cane pour."</p>
+    </div></div></div>
+  <div class="price-flag-note">Reserve philosophy: rum and whiskey pours at $25+ live on the reserve shelf. Camikara is included as a reserve sugarcane sidecar.</div>
+  <div class="spacer"></div><div class="bottom-accent"></div><div class="bottom-bar"></div><div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div></body></html>

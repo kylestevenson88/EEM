@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beer & Cider — EEM Thai BBQ</title>
+<meta name="description" content="Beer & Cider Reference Card — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2a1a0e; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 40px 16px 60px; font-family: 'DM Sans', sans-serif; }
+.card { width: 100%; max-width: 750px; background: #fdf8f0; color: #1a1a1a; display: flex; flex-direction: column; box-shadow: 0 16px 60px rgba(0,0,0,0.5); border-radius: 4px; overflow: hidden; }
+.top-bar { height: 5px; background: #c0374a; }
+.accent-bar { height: 3px; background: #e8a020; }
+.bottom-accent { height: 3px; background: #e8a020; }
+.bottom-bar { height: 5px; background: #c0374a; }
+.header { padding: 16px 38px 12px; display: flex; justify-content: space-between; align-items: center; }
+.drink-name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #c0374a; line-height: 1.1; display: flex; align-items: center; gap: 12px; }
+.drink-name em { color: #e8a020; font-style: italic; }
+.cat-badge { background: #fdecd0; color: #7a4800; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
+.sec-eyebrow { font-size: 8px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #e8a020; margin-bottom: 3px; }
+.sec-head { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #c0374a; margin-bottom: 4px; }
+.divider-h { border: none; border-top: 1px solid #eee3d4; }
+.top-section { display: grid; grid-template-columns: 285px 1fr; margin: 0 38px; border-radius: 12px; overflow: hidden; border: 1px solid #e8dece; min-height: 270px; }
+.photo-pane { background: linear-gradient(160deg, #e8c87a 0%, #d4a030 35%, #a07010 70%, #6a4808 100%); position: relative; display: flex; align-items: center; justify-content: center; min-height: 270px; }
+.float-tag { position: absolute; top: 10px; left: 10px; background: rgba(192,55,74,0.82); color: #fff; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+.info-pane { background: #fff; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #e8dece; }
+.desc { font-family: 'Playfair Display', serif; font-style: italic; font-size: 12px; line-height: 1.7; color: #3a2a1a; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.pill { border-radius: 20px; padding: 3px 9px; font-size: 9.5px; font-weight: 500; }
+.p-red   { background: #f5dade; color: #8b1a2a; }
+.p-amber { background: #fdecd0; color: #7a4800; }
+.p-green { background: #ddf0e4; color: #1a5c35; }
+.p-blue  { background: #dde8f5; color: #1a3a6e; }
+.na-badge { background: #ddf0e4; color: #1a5c35; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+.products-section { margin: 14px 38px 0; }
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.product-card { background: #fff; border: 1px solid #e8dece; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.product-card.na { border-left: 3px solid #1a5c35; }
+.product-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #2a1a0e; }
+.product-sub { font-size: 9px; color: #9a7a50; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 500; }
+.product-abv { font-size: 10px; color: #c0374a; font-weight: 500; letter-spacing: 0.5px; margin-top: 1px; }
+.product-desc { font-size: 10.5px; color: #3a2a1a; line-height: 1.6; margin-top: 2px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.cider-section { margin: 12px 38px 0; }
+.cider-head { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #c0374a; border-bottom: 1px solid #eee3d4; padding-bottom: 5px; margin-bottom: 9px; }
+.cider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cider-card { background: #fff; border: 1px solid #e8dece; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.hazy-box { margin: 12px 38px 0; background: #fff8ee; border: 1px solid #f0d8b0; border-left: 3px solid #e8a020; border-radius: 8px; padding: 10px 16px; }
+.hazy-title { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: #c0374a; margin-bottom: 4px; }
+.hazy-text { font-size: 10.5px; color: #5a4020; line-height: 1.65; }
+.qr-section { margin: 12px 38px 14px; background: #fff8ee; border: 1px solid #f0d8b0; border-radius: 10px; padding: 12px 18px; display: flex; align-items: center; gap: 16px; }
+.qr-sq { width: 46px; height: 46px; border-radius: 6px; background: #1a1a1a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.qr-copy { font-size: 10px; color: #5a4020; line-height: 1.6; }
+.qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+.spacer { flex: 1; }
+.digital-footer { text-align: center; padding: 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #c0374a; background: #fdf8f0; border-top: 1px solid #eee3d4; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Beer <em style="margin-left:4px;">&amp;</em> Cider</div>
+    <div class="cat-badge">Category Reference</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Draft &amp; Can</div>
+      <svg width="210" height="240" viewBox="0 0 210 240">
+        <path d="M22 30 l3 -8 l3 8 l-3 8 z" fill="#fff" opacity="0.6"/>
+        <path d="M185 55 l3 -8 l3 8 l-3 8 z" fill="#fff" opacity="0.55"/>
+        <path d="M170 185 l2 -6 l2 6 l-2 6 z" fill="#fff" opacity="0.5"/>
+        <path d="M30 170 l2 -5 l2 5 l-2 5 z" fill="#fff" opacity="0.45"/>
+        <path d="M68 50 L58 195 Q58 205 70 205 L140 205 Q152 205 152 195 L142 50 Z" fill="#f0e8d0" stroke="#c8a040" stroke-width="2" opacity="0.92"/>
+        <path d="M71 90 L61 195 Q61 203 70 203 L140 203 Q149 203 149 195 L139 90 Z" fill="#d4900a" opacity="0.82"/>
+        <ellipse cx="105" cy="88" rx="36" ry="10" fill="#fdf8f0" opacity="0.95"/>
+        <ellipse cx="90" cy="85" rx="10" ry="7" fill="#fff" opacity="0.7"/>
+        <ellipse cx="112" cy="83" rx="12" ry="7" fill="#fff" opacity="0.65"/>
+        <ellipse cx="125" cy="87" rx="9" ry="6" fill="#fff" opacity="0.6"/>
+        <circle cx="80" cy="140" r="3" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="95" cy="160" r="2" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="115" cy="130" r="2.5" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="130" cy="155" r="2" fill="rgba(255,255,255,0.28)"/>
+        <path d="M75 60 Q72 100 70 150" stroke="rgba(255,255,255,0.3)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="92" cy="115" r="4" fill="#2a1a0e" opacity="0.7"/>
+        <circle cx="118" cy="115" r="4" fill="#2a1a0e" opacity="0.7"/>
+        <path d="M92 128 Q105 138 118 128" stroke="#2a1a0e" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <ellipse cx="84" cy="124" rx="6" ry="4" fill="#c0374a" opacity="0.18"/>
+        <ellipse cx="126" cy="124" rx="6" ry="4" fill="#c0374a" opacity="0.18"/>
+        <circle cx="36" cy="105" r="18" fill="#4a7a28"/>
+        <ellipse cx="36" cy="108" rx="9" ry="13" fill="#5c9030"/>
+        <path d="M27 108 Q36 100 45 108" fill="#6aaa38" opacity="0.8"/>
+        <path d="M27 113 Q36 105 45 113" fill="#6aaa38" opacity="0.7"/>
+        <path d="M29 118 Q36 111 43 118" fill="#6aaa38" opacity="0.6"/>
+        <circle cx="32" cy="103" r="2.2" fill="#2a1a0e" opacity="0.75"/>
+        <circle cx="40" cy="103" r="2.2" fill="#2a1a0e" opacity="0.75"/>
+        <path d="M32 109 Q36 113 40 109" stroke="#2a1a0e" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.75"/>
+        <path d="M50 100 Q58 90 68 88" stroke="#4a7a28" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="52" cy="96" rx="8" ry="5" fill="#5c9030" transform="rotate(-30,52,96)"/>
+        <path d="M32 87 Q30 80 26 76" stroke="#4a7a28" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="25" cy="75" r="2.5" fill="#6aaa38"/>
+        <path d="M40 87 Q42 80 46 76" stroke="#4a7a28" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="47" cy="75" r="2.5" fill="#6aaa38"/>
+        <circle cx="176" cy="148" r="18" fill="#c0374a"/>
+        <ellipse cx="176" cy="152" rx="14" ry="13" fill="#d44a3a"/>
+        <path d="M170 140 Q176 136 182 140" stroke="#a02828" stroke-width="2" fill="none"/>
+        <path d="M176 138 Q178 132 182 130" stroke="#6a3a10" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="183" cy="129" rx="6" ry="4" fill="#5c9030" transform="rotate(20,183,129)"/>
+        <circle cx="171" cy="150" r="2.2" fill="#2a1a0e" opacity="0.75"/>
+        <circle cx="181" cy="150" r="2.2" fill="#2a1a0e" opacity="0.75"/>
+        <path d="M171 157 Q176 161 181 157" stroke="#2a1a0e" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.75"/>
+        <ellipse cx="166" cy="155" rx="5" ry="3.5" fill="#fff" opacity="0.18"/>
+        <ellipse cx="186" cy="155" rx="5" ry="3.5" fill="#fff" opacity="0.18"/>
+        <path d="M162 148 Q155 140 150 132" stroke="#c0374a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="160" cy="145" rx="7" ry="5" fill="#d44a3a" transform="rotate(30,160,145)"/>
+        <text x="58" y="76" font-family="sans-serif" font-size="12" fill="#fff" opacity="0.7">&#10022;</text>
+        <text x="145" y="72" font-family="sans-serif" font-size="10" fill="#fff" opacity="0.6">&#10022;</text>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"We keep it focused: a Thai lager on draft, a rotating hazy IPA, two craft ciders, and two exceptional N/A options from a local Portland brewery. Something cold for every table."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">On Draft</div>
+        <div class="sec-head">Three Draft Lines</div>
+        <p style="font-size:10.5px; color:#3a2a1a; line-height:1.6;">Singha Thai Lager · Rotating Hazy IPA · Yonder Coulee Cider</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Non-Alcoholic Beer</div>
+        <div class="sec-head">HECK Brewing — Portland, OR</div>
+        <p style="font-size:10.5px; color:#3a2a1a; line-height:1.6;">Both N/A options are from HECK, brewed right here in Portland. Less than 0.5% ABV. Served with a glass.</p>
+        <div style="margin-top:6px;"><span class="na-badge">Non-Alcoholic</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-section">
+    <div class="sec-eyebrow" style="margin-bottom:8px;">Beer — Full List</div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-sub">Draft · Thai Lager</div>
+        <div class="product-name">Singha</div>
+        <div class="product-abv">5.0% ABV</div>
+        <div class="tag-row">
+          <span class="pill p-amber">Light-Bodied</span>
+          <span class="pill p-amber">Slightly Sweet</span>
+          <span class="pill p-green">Crisp</span>
+        </div>
+        <div class="product-desc">Thailand's flagship lager. Clean and easy — the beer the food was built around. A natural pairing for the whole menu.</div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-sub">Draft · Rotating</div>
+        <div class="product-name">Rotating IPA</div>
+        <div class="product-abv">ABV Varies · Always Hazy</div>
+        <div class="tag-row">
+          <span class="pill p-amber">Tropical</span>
+          <span class="pill p-amber">Juicy</span>
+          <span class="pill p-green">Soft Bitter</span>
+        </div>
+        <div class="product-desc">Always a hazy IPA — check the board for what's pouring. Juicy and approachable; tends to convert guests who don't usually order IPAs.</div>
+      </div>
+
+      <div class="product-card na">
+        <div class="product-sub">N/A · Can · HECK Brewing</div>
+        <div class="product-name">Gentle Persuasion Golden</div>
+        <div class="product-abv">&lt;0.5% ABV · Served with a glass</div>
+        <div class="tag-row">
+          <span class="pill p-amber">Light Malt</span>
+          <span class="pill p-amber">Slightly Sweet</span>
+          <span class="pill p-green">Clean Finish</span>
+        </div>
+        <div class="product-desc">Easy-drinking N/A golden ale. The softer, more approachable of the two HECK options — good for guests new to N/A beer.</div>
+      </div>
+
+      <div class="product-card na">
+        <div class="product-sub">N/A · Can · HECK Brewing</div>
+        <div class="product-name">Silver Linings IPA</div>
+        <div class="product-abv">&lt;0.5% ABV · Served with a glass</div>
+        <div class="tag-row">
+          <span class="pill p-green">Hoppy</span>
+          <span class="pill p-amber">Citrus</span>
+          <span class="pill p-blue">Bitter Edge</span>
+        </div>
+        <div class="product-desc">N/A IPA with genuine hop character. More assertive than the Golden — right for guests who want something with a little edge.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hazy-box">
+    <div class="hazy-title">What's a Hazy IPA?</div>
+    <div class="hazy-text">Unlike traditional IPAs — clear and sharply bitter — hazy IPAs (also called New England IPAs or NEIPAs) are intentionally unfiltered. The result is a soft, cloudy pour that's fruit-forward and juicy rather than resinous or aggressive, with bitterness as a backdrop rather than the main event. Pillowy mouthfeel, tropical and citrus notes, very easy to drink. They tend to convert IPA skeptics. If a guest asks "is it too bitter?" — it's not.</div>
+  </div>
+
+  <div class="cider-section">
+    <div class="cider-head">Cider</div>
+    <div class="cider-grid">
+
+      <div class="cider-card">
+        <div class="product-sub">Can · 16 oz · Incline Cider Co.</div>
+        <div class="product-name">Prickly Pear</div>
+        <div class="product-abv">6.9% ABV · Served in the can with a glass</div>
+        <div class="tag-row">
+          <span class="pill p-red">Prickly Pear</span>
+          <span class="pill p-amber">Lightly Sweet</span>
+          <span class="pill p-red">Floral</span>
+        </div>
+        <div class="product-desc">Bright, fruit-forward cider with natural prickly pear. Gluten-free. The can comes to the table — guest pours their own.</div>
+      </div>
+
+      <div class="cider-card">
+        <div class="product-sub">Draft · Yonder Cider · Portland, OR</div>
+        <div class="product-name">Coulee</div>
+        <div class="product-abv">6.9% ABV</div>
+        <div class="tag-row">
+          <span class="pill p-amber">Pineapple</span>
+          <span class="pill p-green">Lime</span>
+          <span class="pill p-amber">Cardamom</span>
+          <span class="pill p-amber">Coconut</span>
+        </div>
+        <div class="product-desc">Tropical and bright — pineapple, lime, and cardamom with hints of coconut and a light tannin finish. Inspired by the mezcal cocktails of Oaxaca. Local Portland cidery.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="36" height="36" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Beer Process — Behind the Brew</strong>
+      Scan to watch a video on how beer is made — a quick, engaging primer for staff and curious guests alike. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

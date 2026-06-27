@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rye — EEM Thai BBQ Spirit Guide</title>
+<meta content="Rye Whiskey Spirit Guide — EEM Thai BBQ, Portland" name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 220px !important; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 230px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #f0dcc0 0%, #d4ae74 35%, #a8651e 70%, #6e3a14 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(110,58,20,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Rye vs Bourbon callout */
+  .vs-section {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+
+  .vs-section .sec-eyebrow { grid-column: span 2; }
+
+  .vs-col { padding: 2px 0 4px; }
+  .vs-col:first-child { border-right: 1px solid #f0d8b0; padding-right: 24px; }
+
+  .vs-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 2px;
+  }
+
+  .vs-col p {
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #5a4020;
+  }
+
+  /* Lineup table */
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+  }
+
+  .build-col-head {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .lineup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .lineup-table th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b09070;
+    font-weight: 500;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #f0e8d8;
+  }
+
+  .lineup-table th.num, .lineup-table td.num { text-align: right; }
+
+  .lineup-table tr.row { border-bottom: 1px solid #f0e8d8; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 8px 6px 8px 0; vertical-align: middle; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .lineup-table .vbase {
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+  }
+
+  .lineup-table .vflavor {
+    color: #3a2a1a;
+    font-weight: 500;
+  }
+
+  .lineup-table .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0374a;
+  }
+
+  .lineup-table .price.missing {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  /* Talking points */
+  .prep-section {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+
+  .prep-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    html, body { width: 8.5in; height: 11in; margin: 0 !important; padding: 0 !important; background: #fdf8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { display: block !important; min-height: 11in !important; }
+    .card { width: 8.5in !important; max-width: none !important; min-height: 11in !important; height: 11in !important; box-shadow: none !important; border-radius: 0 !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="header">
+<div class="drink-name">Rye <em>101</em></div>
+<div class="glass-badge">Spirit Guide</div>
+</div>
+<div class="top-section">
+<div class="photo-pane">
+<div class="float-tag">Spicy &amp; Bold</div>
+<div class="photo-hint">Cartoon</div>
+<!-- Cartoon rye: bottle, wheat/rye stalks, rocks glass -->
+<svg height="195" viewbox="0 0 220 220" width="170">
+<!-- Rye stalks -->
+<g fill="none" stroke="#c0822e" stroke-width="2.5">
+<line x1="40" x2="35" y1="190" y2="120"></line>
+<line x1="55" x2="52" y1="190" y2="115"></line>
+<line x1="180" x2="178" y1="190" y2="115"></line>
+<line x1="195" x2="190" y1="190" y2="120"></line>
+</g>
+<g fill="#e8a020">
+<ellipse cx="34" cy="115" rx="6" ry="11" transform="rotate(-10,34,115)"></ellipse>
+<ellipse cx="51" cy="110" rx="6" ry="11" transform="rotate(8,51,110)"></ellipse>
+<ellipse cx="178" cy="110" rx="6" ry="11" transform="rotate(-8,178,110)"></ellipse>
+<ellipse cx="190" cy="115" rx="6" ry="11" transform="rotate(10,190,115)"></ellipse>
+</g>
+<!-- Bottle -->
+<rect fill="#fbe8d2" height="16" rx="3" width="20" x="80" y="24"></rect>
+<rect fill="#fdf0dc" height="122" rx="10" stroke="#e0c098" stroke-width="2" width="40" x="70" y="40"></rect>
+<!-- Label -->
+<rect fill="#8b3a1a" height="40" rx="4" width="28" x="76" y="82"></rect>
+<text fill="#fdf8f0" font-family="Playfair Display, serif" font-size="11" font-weight="700" text-anchor="middle" x="90" y="99">EEM</text>
+<text fill="#fdf8f0" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1.5" text-anchor="middle" x="90" y="112">RYE</text>
+<!-- Bottle cap -->
+<rect fill="#c0374a" height="10" rx="2" width="16" x="82" y="16"></rect>
+<!-- Cartoon smiling face -->
+<circle cx="82" cy="62" fill="#2a1a0e" r="3"></circle>
+<circle cx="98" cy="62" fill="#2a1a0e" r="3"></circle>
+<path d="M82 70 Q90 78 98 70" fill="none" stroke="#2a1a0e" stroke-linecap="round" stroke-width="2"></path>
+<!-- Rocks glass with ice -->
+<path d="M125,148 L170,148 L163,193 L132,193 Z" fill="#fdf0dc" stroke="#e0c098" stroke-width="2"></path>
+<rect fill="#a8651e" height="22" opacity="0.65" rx="4" width="28" x="133" y="156"></rect>
+<rect fill="#fff" height="14" opacity="0.7" rx="3" width="14" x="137" y="150"></rect>
+<!-- Sparkles -->
+<path d="M55 55 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.6"></path>
+<path d="M150 105 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.5"></path>
+</svg>
+</div>
+<div class="info-pane">
+<div>
+<div class="sec-eyebrow">For the Team</div>
+<p class="desc">Rye whiskey is bourbon's spicier cousin — at least 51% of the mash bill is rye grain instead of corn. Same American whiskey rules apply (new charred oak barrels), but rye brings a peppery, sometimes herbal bite that cuts through sweetness. It's the backbone of classics like the Old Fashioned, Manhattan, and Sazerac.</p>
+</div>
+<div class="divider-h"></div>
+<div>
+<div class="sec-eyebrow">Flavor Profile</div>
+<div class="sec-head">What to listen for</div>
+<div class="pills">
+<span class="pill p-red">Peppery</span>
+<span class="pill p-red">Spicy</span>
+<span class="pill p-green">Herbal</span>
+<span class="pill p-amber">Dry</span>
+<span class="pill p-amber">Toasted Grain</span>
+</div>
+<p class="sub-note">Great for: Manhattan &amp; Sazerac fans · guests who find bourbon "too sweet"</p>
+</div>
+</div>
+</div>
+<!-- Rye vs Bourbon -->
+<div class="vs-section">
+<div class="sec-eyebrow">Good to Know</div>
+<div class="vs-col">
+<div class="vs-name">Bourbon</div>
+<p>51%+ corn. Sweeter, rounder, more caramel and vanilla — corn brings natural sweetness to the front.</p>
+</div>
+<div class="vs-col">
+<div class="vs-name">Rye</div>
+<p>51%+ rye grain. Drier and spicier, with pepper and herbal notes — same process, different grain, different attitude.</p>
+</div>
+</div>
+<!-- Lineup -->
+<div class="build-section">
+<div class="build-col-head">
+<div class="sec-eyebrow" style="margin-bottom:2px;">Our Lineup</div>
+<div class="sec-head" style="margin:0;">Rye, by the Glass</div>
+</div>
+<table class="lineup-table"><tr>
+<th style="width:46%;">Rye</th>
+<th>Flavor Notes</th>
+<th class="num">Price</th>
+</tr><tr class="row"><td><span class="vname">Dickel Rye</span><span class="vtag">Well</span><br/><span class="vbase">Tennessee</span></td><td class="vflavor">Spicy, smooth, balanced</td><td class="num price">$9</td></tr><tr class="row"><td><span class="vname">Rittenhouse</span><br/><span class="vbase">Bottled-in-Bond · Kentucky</span></td><td class="vflavor">Bold, peppery, classic</td><td class="num price">$10</td></tr><tr class="row"><td><span class="vname">Sazerac Rye</span><br/><span class="vbase">Kentucky</span></td><td class="vflavor">Spicy, citrus, herbal</td><td class="num price">$10</td></tr><tr class="row"><td><span class="vname">High West Double Rye</span><br/><span class="vbase">Blend · Utah</span></td><td class="vflavor">Bright, sharp, layered spice</td><td class="num price">$13</td></tr><tr class="row"><td><span class="vname">Templeton Rye</span><br/><span class="vbase">Indiana/Iowa</span></td><td class="vflavor">Sweet, smooth, light spice</td><td class="num price">$14</td></tr><tr class="row"><td><span class="vname">Woodford Reserve Rye</span><br/><span class="vbase">Kentucky</span></td><td class="vflavor">Rich, spicy, fruity</td><td class="num price missing">price TBD</td></tr><tr class="row"><td><span class="vname">Basil Hayden Dark Rye</span><br/><span class="vbase">Blend · Kentucky</span></td><td class="vflavor">Smooth, dark fruit, spice</td><td class="num price">$19</td></tr><tr class="row"><td><span class="vname">Balcones Texas Rye</span><br/><span class="vbase">Texas</span></td><td class="vflavor">Bold, oily, intense spice</td><td class="num price">$21</td></tr></table>
+</div>
+<!-- Talking Points -->
+<div class="prep-section">
+<div class="prep-card">
+<div class="prep-title">Everyday Pours</div>
+<ul class="prep-list">
+<li>Dickel Rye &amp; Rittenhouse — reliable, classic rye base for cocktails</li>
+<li>Sazerac Rye — the standard for, well, a Sazerac</li>
+<li>Templeton — softer, good entry point for rye-curious guests</li>
+</ul>
+</div>
+<div class="prep-card">
+<div class="prep-title">Talking Points</div>
+<ul class="prep-list">
+<li>If a guest says bourbon is "too sweet," rye is the move</li>
+<li>Balcones is a big, bold pour — great for rye fans wanting more</li>
+<li>Basil Hayden Dark Rye is a blend, slightly softer than a straight rye</li>
+</ul>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="bottom-accent"></div>
+<div class="bottom-bar"></div>
+<div class="digital-footer">EEM Thai BBQ  ·  Portland, Oregon  ·  3808 N Williams Ave</div>
+</div>
+</body>
+</html>

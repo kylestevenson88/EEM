@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approved by Chef. — EEM Thai BBQ</title>
+<meta name="description" content="Approved by Chef. cocktail — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #d8eee2; padding-top: 12px; margin-top: 4px; }
+    .header, .top-section, .build-section, .shrub-ref, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #2e7d54; }
+  .accent-bar { height: 3px; background: #7ec8a0; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2e7d54;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #7ec8a0; font-style: italic; }
+
+  .glass-badge {
+    background: #2e7d54;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .clear-badge {
+    display: inline-block;
+    background: #e6f4ed;
+    color: #1a5c35;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+    border: 1px solid #a3d5ba;
+    margin: 0 38px 8px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 8px 38px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d0e8da;
+    min-height: 300px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #b8f0d0 0%, #2e7d54 50%, #174a30 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(46,125,84,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #d0e8da;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #2e7d54;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e7d54;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+  .p-teal  { background: #d8f5ef; color: #0d4a3a; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #5a7a68;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #d8eee2;
+  }
+
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #d0e8da;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #d8eee2;
+  }
+
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .build-table tr { border-bottom: 1px solid #eaf4ee; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 5px 0; vertical-align: top; }
+
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e7d54;
+    width: 62px;
+  }
+
+  .build-table .ing { color: #2a1a0a; }
+
+  .build-table .note-row td {
+    color: #7aaa88;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+
+  .shrub-ref {
+    margin: 12px 38px 0;
+    background: #f0faf5;
+    border: 1px solid #a3d5ba;
+    border-radius: 10px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .shrub-ref-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2e7d54;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shrub-ref-copy { font-size: 10.5px; color: #1a5c35; line-height: 1.6; }
+  .shrub-ref-copy strong { display: block; font-size: 11px; font-weight: 500; color: #2e7d54; margin-bottom: 2px; }
+
+  .qr-section {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qr-sq {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10.5px; color: #5a4020; line-height: 1.6; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #2e7d54; margin-bottom: 2px; }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #7ec8a0; }
+  .bottom-bar { height: 5px; background: #2e7d54; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2e7d54;
+    background: #fdf8f0;
+    border-top: 1px solid #d8eee2;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Approved by <em>Chef.</em></div>
+    <div class="glass-badge">Skinny Tall Collins</div>
+  </div>
+
+  <span class="clear-badge">Clear-Headed · Non-Alcoholic</span>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Cucumber Shrub Build</div>
+      <div class="photo-hint">Insert photo</div>
+      <svg width="120" height="272" viewBox="0 0 140 310">
+        <rect x="33" y="55" width="74" height="232" rx="5" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        <rect x="35" y="160" width="70" height="125" rx="4" fill="#3aaa62" opacity="0.55"/>
+        <rect x="35" y="57" width="70" height="103" rx="4" fill="rgba(255,255,255,0.18)"/>
+        <rect x="42" y="170" width="16" height="14" rx="3" fill="rgba(255,255,255,0.22)"/>
+        <rect x="66" y="190" width="14" height="12" rx="3" fill="rgba(255,255,255,0.16)"/>
+        <rect x="90" y="155" width="14" height="20" rx="3" fill="rgba(255,255,255,0.20)"/>
+        <rect x="42" y="210" width="22" height="16" rx="3" fill="rgba(255,255,255,0.14)"/>
+        <rect x="42" y="47" width="56" height="10" rx="3" fill="rgba(255,255,255,0.3)"/>
+        <ellipse cx="52" cy="42" rx="18" ry="10" fill="#1e7040" opacity="0.95" transform="rotate(-18,52,42)"/>
+        <ellipse cx="68" cy="34" rx="20" ry="9" fill="#2e9a55" opacity="0.9" transform="rotate(8,68,34)"/>
+        <ellipse cx="40" cy="38" rx="14" ry="8" fill="#3aaa62" opacity="0.85" transform="rotate(-30,40,38)"/>
+        <ellipse cx="84" cy="38" rx="16" ry="9" fill="#156635" opacity="0.9" transform="rotate(20,84,38)"/>
+        <line x1="53" y1="55" x2="48" y2="30" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Cool, crisp, and endlessly refreshing — our house cucumber shrub shines bright over large ice with a zippy ginger-lime seltzer. Clean and complex without a drop of alcohol. Chef approved for a reason."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-teal">Cucumber</span>
+          <span class="pill p-green">Crisp &amp; Fresh</span>
+          <span class="pill p-amber">Ginger</span>
+          <span class="pill p-blue">Lime</span>
+          <span class="pill p-green">Herbal</span>
+          <span class="pill p-teal">Light &amp; Bright</span>
+        </div>
+        <p class="sub-note">Great for: sober-curious · designated drivers · palate cleansers · heat-of-the-moment refreshers</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink</div>
+      <div class="sec-head" style="margin:0;">Method: No Shake · Layer Build · Serve as Poured</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#7aaa88; font-weight:400; padding-top:7px;">step 1</td>
+        <td class="ing">Fill glass halfway with Ginger Lime Seltzer</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— preserves carbonation —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#7aaa88; font-weight:400;">step 2</td>
+        <td class="ing">Add large ice cubes</td>
+      </tr>
+      <tr>
+        <td class="meas">2 oz</td>
+        <td class="ing">House Cucumber Shrub</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— pour shrub over ice —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#7aaa88; font-weight:400;">garnish</td>
+        <td class="ing">Banana leaves with pick · straw</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:11px; color:#3a2a1a; line-height:1.7;">
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #eaf4ee;"><span style="position:absolute;left:0;color:#2e7d54;">·</span>Seltzer first — it sits below the shrub and keeps the fizz alive.</li>
+        <li style="padding:4px 0 4px 14px; position:relative;"><span style="position:absolute;left:0;color:#2e7d54;">·</span>Fan banana leaves slightly before threading the pick through both layers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="shrub-ref">
+    <div class="shrub-ref-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+    </div>
+    <div class="shrub-ref-copy">
+      <strong>House Cucumber Shrub — See Dedicated Card</strong>
+      Shrub description and full recipe on its own card.
+    </div>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="42" height="42" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Watch This Drink Being Made</strong>
+      Scan to see a full build walkthrough — seltzer layer, ice placement, shrub pour, and garnish. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div style="height:12px;"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

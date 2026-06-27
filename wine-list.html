@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wine List — EEM Thai BBQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .top-bar    { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  /* ── Header ── */
+  .header {
+    padding: 14px 38px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .page-title em {
+    color: #e8a020;
+    font-style: italic;
+  }
+
+  .header-sub {
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9a7a50;
+    margin-top: 3px;
+  }
+
+  .header-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  /* ── Wine Grid ── */
+  .wine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 14px 38px;
+  }
+
+  /* ── Wine Entry ── */
+  .wine-entry {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wine-color-bar {
+    height: 4px;
+  }
+  .bar-red    { background: #8b1a2a; }
+  .bar-white  { background: #e8a020; }
+  .bar-rose   { background: #d4607a; }
+  .bar-bubble { background: #5a8ab0; }
+
+  .wine-inner {
+    padding: 11px 13px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .wine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .wine-type-badge {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .badge-red    { background: #f5dade; color: #8b1a2a; }
+  .badge-white  { background: #fdecd0; color: #7a4800; }
+  .badge-rose   { background: #fde0e6; color: #8b2040; }
+  .badge-bubble { background: #dde8f5; color: #1a3a6e; }
+
+  .wine-name-block { flex: 1; }
+
+  .wine-producer {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.15;
+  }
+
+  .wine-varietal {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    color: #e8a020;
+    margin-top: 1px;
+  }
+
+  .wine-region {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9a7a50;
+    margin-top: 2px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  .wine-desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #3a2a1a;
+  }
+
+  .sec-eyebrow {
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 5px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .p-red    { background: #f5dade; color: #8b1a2a; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-green  { background: #ddf0e4; color: #1a5c35; }
+  .p-blue   { background: #dde8f5; color: #1a3a6e; }
+  .p-pink   { background: #fde0e6; color: #8b2040; }
+
+  .wine-farming {
+    font-size: 9px;
+    color: #9a7a50;
+    line-height: 1.55;
+    margin-top: 2px;
+  }
+
+  .wine-farming strong {
+    color: #5a8040;
+    font-weight: 500;
+  }
+
+  .wine-analog {
+    font-size: 9px;
+    color: #5a4020;
+    line-height: 1.5;
+    background: #fff8ee;
+    border-left: 2px solid #e8a020;
+    padding: 3px 7px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 1px;
+  }
+
+  .analog-label {
+    font-weight: 500;
+    color: #e8a020;
+    text-transform: uppercase;
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    margin-right: 3px;
+  }
+
+  /* ── Footer ── */
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar    { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="page-title">Wine <em>List</em></div>
+      <div class="header-sub">By the Glass &nbsp;·&nbsp; Current Selections</div>
+    </div>
+    <div class="header-badge">Four Wines · All Organic</div>
+  </div>
+
+  <!-- Wine Grid -->
+  <div class="wine-grid">
+
+    <!-- RED: Altre Vie Dolcetto d'Alba -->
+    <div class="wine-entry">
+      <div class="wine-color-bar bar-red"></div>
+      <div class="wine-inner">
+        <div class="wine-header">
+          <div class="wine-name-block">
+            <div class="wine-producer">Altre Vie</div>
+            <div class="wine-varietal">Dolcetto d'Alba 'Anfora' 2024</div>
+            <div class="wine-region">Piedmont, Italy · DOC</div>
+          </div>
+          <span class="wine-type-badge badge-red">Red</span>
+        </div>
+
+        <hr class="divider-h">
+
+        <p class="wine-desc">The everyday red of Piedmont — the grape Italians reach for on casual weeknights. This one is made by Gianluca Colombo, a side project from his celebrated Segni di Langa estate, fermented and aged entirely in clay amphora. No oak, no shortcuts. Biodynamic farming on sandy soils in the Roero.</p>
+
+        <div>
+          <div class="sec-eyebrow">Flavor Profile</div>
+          <div class="pills">
+            <span class="pill p-red">Blueberry</span>
+            <span class="pill p-red">Black Cherry</span>
+            <span class="pill p-amber">Dried Herbs</span>
+            <span class="pill p-green">Earthy Finish</span>
+            <span class="pill p-red">Juicy Tannins</span>
+          </div>
+        </div>
+
+        <p class="wine-farming"><strong>🌿 Biodynamic · Amphora Aged · Hand Harvested</strong></p>
+        <p class="wine-analog"><span class="analog-label">If you drink:</span> Pinot Noir or Beaujolais — this is your Italian cousin.</p>
+      </div>
+    </div>
+
+    <!-- WHITE: Gebbia Catarratto -->
+    <div class="wine-entry">
+      <div class="wine-color-bar bar-white"></div>
+      <div class="wine-inner">
+        <div class="wine-header">
+          <div class="wine-name-block">
+            <div class="wine-producer">Gebbia</div>
+            <div class="wine-varietal">Catarratto 2024</div>
+            <div class="wine-region">Terre Siciliane, Italy · IGT</div>
+          </div>
+          <span class="wine-type-badge badge-white">White</span>
+        </div>
+
+        <hr class="divider-h">
+
+        <p class="wine-desc">Gebbia is the passion project of Vito Lauria, a Sicilian winemaker on a mission to rescue the island's native grapes from anonymity. Catarratto is Sicily's most-planted white — here it's the rare Bianco Lucido biotype, grown on limestone at 650 meters on Monte Bonifato. Certified organic, unfined, unfiltered.</p>
+
+        <div>
+          <div class="sec-eyebrow">Flavor Profile</div>
+          <div class="pills">
+            <span class="pill p-amber">Lemon Zest</span>
+            <span class="pill p-amber">White Peach</span>
+            <span class="pill p-green">Saline Minerality</span>
+            <span class="pill p-amber">Crisp Acidity</span>
+            <span class="pill p-green">Floral</span>
+          </div>
+        </div>
+
+        <p class="wine-farming"><strong>🌿 Certified Organic · Unfined · Unfiltered</strong></p>
+        <p class="wine-analog"><span class="analog-label">If you drink:</span> Pinot Grigio or Albariño — this is crisper and more interesting.</p>
+      </div>
+    </div>
+
+    <!-- ROSÉ: Gebbia Rosè di Frappato -->
+    <div class="wine-entry">
+      <div class="wine-color-bar bar-rose"></div>
+      <div class="wine-inner">
+        <div class="wine-header">
+          <div class="wine-name-block">
+            <div class="wine-producer">Gebbia</div>
+            <div class="wine-varietal">Rosè di Frappato 2024</div>
+            <div class="wine-region">Terre Siciliane, Italy · IGT</div>
+          </div>
+          <span class="wine-type-badge badge-rose">Rosé</span>
+        </div>
+
+        <hr class="divider-h">
+
+        <p class="wine-desc">Frappato is Sicily's lightest, most playful red grape — grown under heavy sun but somehow always delicate. Here it's made as a rosé: the mermaid on the label tells you everything about the vibe. Bright, vibrant, and a little bit electric. Sourced from small organic growers with generational roots on the island.</p>
+
+        <div>
+          <div class="sec-eyebrow">Flavor Profile</div>
+          <div class="pills">
+            <span class="pill p-pink">Strawberry</span>
+            <span class="pill p-pink">Watermelon</span>
+            <span class="pill p-amber">Pink Citrus</span>
+            <span class="pill p-green">Wild Herbs</span>
+            <span class="pill p-green">Dry Finish</span>
+          </div>
+        </div>
+
+        <p class="wine-farming"><strong>🌿 Certified Organic · Native Yeasts · No Added Sulfur</strong></p>
+        <p class="wine-analog"><span class="analog-label">If you drink:</span> Whispering Angel or dry Provençal rosé — this is lighter and livelier.</p>
+      </div>
+    </div>
+
+    <!-- BUBBLES: Avinyó Petillant Blanc -->
+    <div class="wine-entry">
+      <div class="wine-color-bar bar-bubble"></div>
+      <div class="wine-inner">
+        <div class="wine-header">
+          <div class="wine-name-block">
+            <div class="wine-producer">Avinyó</div>
+            <div class="wine-varietal">Petillant Blanc — Can</div>
+            <div class="wine-region">Penedès, Catalonia · Spain</div>
+          </div>
+          <span class="wine-type-badge badge-bubble">Bubbles</span>
+        </div>
+
+        <hr class="divider-h">
+
+        <p class="wine-desc">The Esteve family has farmed this land since 1597 — the year on the label isn't a style choice, it's a deed date. This Petillant is their beloved summertime quaffer: lightly sparkling, made from estate-grown Muscat de Frontignan, Xarel-lo, and Macabeo. Not a Cava — it's a vi d'agulla, a Catalan "prickly wine." Comes by the can.</p>
+
+        <div>
+          <div class="sec-eyebrow">Flavor Profile</div>
+          <div class="pills">
+            <span class="pill p-amber">Stone Fruit</span>
+            <span class="pill p-green">Floral Muscat</span>
+            <span class="pill p-blue">Fine Bubbles</span>
+            <span class="pill p-amber">Citrus Zest</span>
+            <span class="pill p-green">Refreshing</span>
+          </div>
+        </div>
+
+        <p class="wine-farming"><strong>🌿 Estate Organic Farms · Served by the Can</strong></p>
+        <p class="wine-analog"><span class="analog-label">If you drink:</span> Prosecco or Cava — this is softer, more floral, less sweet.</p>
+      </div>
+    </div>
+
+  </div><!-- /.wine-grid -->
+
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

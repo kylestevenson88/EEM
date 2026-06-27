@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EEM — Cocktail Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #D4622A;
+  --orange-light: #E8855A;
+  --orange-pale: #FFF4EC;
+  --dark: #2E2E2E;
+  --muted: #666666;
+  --border: #DDDDDD;
+  --bg: #FFFFFF;
+  --cream: #F9F9F9;
+  --purple: #6B3FA0;
+  --purple-bg: #F5F0FA;
+  --purple-border: #C9B0E0;
+  --red: #C0392B;
+  --shadow: 0 8px 28px rgba(0,0,0,0.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  background: #fff;
+  color: var(--dark);
+  font-family: 'DM Sans', Arial, sans-serif;
+  min-height: 100vh;
+  padding: 0 0 3rem;
+}
+body::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--orange);
+}
+.header,
+.search-wrap,
+.search-meta,
+.filter-row,
+.results-count,
+.cards-grid,
+.empty-state,
+.page-footer {
+  max-width: 860px;
+  width: calc(100% - 2rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+.header {
+  text-align: center;
+  padding: 2rem 1.25rem 1.2rem;
+  border-bottom: 3px solid var(--orange);
+  background: #fff;
+}
+.header-top-bar,
+.header-accent-bar { display: none; }
+.header-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.3rem, 7vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--orange);
+  letter-spacing: 0;
+}
+.header-title em { color: var(--orange); font-style: italic; }
+.header-sub {
+  margin-top: 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.search-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  padding: 0.8rem 0 0.2rem;
+}
+.search-input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 3rem 0.9rem 1rem;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--dark);
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-weight: 300;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { border-color: var(--orange-light); border-left-color: var(--orange); box-shadow: 0 0 0 3px rgba(212,98,42,0.10); }
+.search-icon {
+  position: absolute;
+  right: 1rem;
+  top: calc(50% + 0.3rem);
+  transform: translateY(-50%);
+  color: var(--orange);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+.search-meta {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  margin-top: 0.65rem;
+  margin-bottom: 1rem;
+}
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.filter-pill {
+  background: var(--cream);
+  border: 0;
+  color: var(--dark);
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.78rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.filter-pill:hover,
+.filter-pill.active {
+  background: var(--orange-pale);
+  color: var(--orange);
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+.filter-pill.active { font-weight: 600; }
+.results-count {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.75rem;
+}
+.drink-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  overflow: hidden;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.drink-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--orange-light); }
+.drink-card.cant-make { border-left-color: var(--red); background: #fff; }
+.card-top-bar { display: none; }
+.card-body { padding: 0.9rem 1rem; }
+.card-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+.card-style {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+}
+.card-desc {
+  font-size: 0.78rem;
+  color: var(--dark);
+  line-height: 1.55;
+  font-style: normal;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.card-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin-bottom: 0.75rem;
+}
+.ing-tag {
+  font-size: 0.62rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 2px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 500;
+}
+.ing-tag.spirit { background: var(--orange-pale); border-color: var(--orange-light); color: var(--orange); }
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  gap: 0.75rem;
+}
+.card-category-pill {
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: var(--orange-pale) !important;
+  border: 1px solid var(--orange-light);
+  padding: 0.18rem 0.45rem;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.drink-card.cant-make .card-category-pill { background: #FBEAE8 !important; color: var(--red); border-color: #E5B2AB; }
+.card-see-more { font-size: 0.72rem; color: var(--orange); font-weight: 600; }
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.92);
+  z-index: 100;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+  backdrop-filter: blur(3px);
+}
+.modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+.modal {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0 8px 8px 0;
+  border-left: 3px solid var(--orange);
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+  box-shadow: 0 18px 70px rgba(0,0,0,0.16);
+  position: relative;
+}
+.modal-top-bar { height: 3px; background: var(--orange); }
+.modal-accent-bar { display: none; }
+.modal-header { padding: 1.35rem 1.6rem 1rem; border-bottom: 1px solid var(--border); }
+.modal-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+.modal-style {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.modal-desc { font-size: 0.86rem; color: var(--dark); line-height: 1.65; font-weight: 300; }
+.modal-body { padding: 1.15rem 1.6rem 1.35rem; }
+.modal-section-head {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.modal-section-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.modal-section-head:first-of-type { margin-top: 0; }
+.recipe-table { width: 100%; border-collapse: collapse; }
+.recipe-table tr td { padding: 0.42rem 0; font-size: 0.84rem; border-bottom: 1px dotted var(--border); vertical-align: top; }
+.recipe-table tr:last-child td { border-bottom: none; }
+.recipe-table .qty { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--orange); width: 5rem; }
+.recipe-table .ing { color: var(--dark); font-weight: 500; }
+.recipe-table .ing-note { color: var(--muted); font-size: 0.74rem; font-style: italic; padding-left: 0.5rem; }
+.method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.method-box,
+.upsell-box {
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  padding: 0.75rem 0.85rem;
+}
+.method-label,
+.upsell-label {
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.method-value,
+.upsell-spirit { font-size: 0.84rem; color: var(--dark); font-weight: 500; line-height: 1.35; }
+.garnish-line { font-size: 0.84rem; color: var(--dark); line-height: 1.55; }
+.garnish-icon { color: var(--orange); }
+.ring-in-box {
+  background: var(--purple-bg);
+  color: var(--dark);
+  border: 1px solid var(--purple-border);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1rem;
+}
+.ring-in-title { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.65rem; font-weight: 600; }
+.ring-in-steps { list-style: none; display: flex; flex-direction: column; gap: 0.42rem; }
+.ring-in-steps li { font-size: 0.82rem; color: var(--dark); display: flex; gap: 0.65rem; align-items: flex-start; line-height: 1.5; }
+.ring-step-num { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--purple); min-width: 1.2rem; }
+.upsell-row { display: flex; align-items: stretch; gap: 0.65rem; margin-bottom: 0.65rem; }
+.upsell-col { flex: 1; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 0.65rem 0.75rem; }
+.upsell-upgrade { color: var(--orange); }
+.upsell-arrow { font-size: 1rem; color: var(--orange); font-weight: 700; align-self: center; }
+.upsell-why { font-size: 0.76rem; color: var(--dark); line-height: 1.6; font-style: italic; padding-top: 0.65rem; border-top: 1px solid var(--orange-light); }
+.also-known { font-size: 0.74rem; color: var(--muted); font-style: italic; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.modal-close { position: absolute; top: 0.8rem; right: 1rem; background: none; border: none; font-size: 1.35rem; color: var(--muted); cursor: pointer; line-height: 1; padding: 0.25rem; }
+.modal-close:hover { color: var(--orange); }
+.empty-state { text-align: center; padding: 3rem 1rem; }
+.empty-icon { font-size: 2.5rem; margin-bottom: 0.8rem; opacity: 0.45; }
+.empty-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; color: var(--orange); margin-bottom: 0.5rem; font-style: italic; }
+.empty-sub { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+.page-footer {
+  margin-top: 2.5rem;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: #DDD; border-radius: 4px; }
+@media (max-width: 700px) {
+  .header, .modal-header, .modal-body { padding-left: 1rem; padding-right: 1rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .method-row, .upsell-row { grid-template-columns: 1fr; display: grid; }
+  .upsell-arrow { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top-bar"></div>
+  <div class="header-accent-bar"></div>
+  <div class="header-title">Cocktail <em>Search</em></div>
+  <div class="header-sub">EEM Thai BBQ · Bar Bible Series</div>
+</div>
+
+<div class="search-wrap">
+  <input
+    class="search-input"
+    id="searchInput"
+    type="text"
+    placeholder="Search by drink, spirit, mixer, modifier, or keyword…"
+    autocomplete="off"
+  />
+  <span class="search-icon">⌕</span>
+</div>
+
+<div class="search-meta" id="searchMeta">Showing all drinks we can make · tap a card for recipe, bottle recs & ring-in</div>
+
+<div class="filter-row" id="filterRow"></div>
+
+<div class="results-count" id="resultsCount"></div>
+
+<div class="cards-grid" id="cardsGrid"></div>
+
+<div class="empty-state" id="emptyState" style="display:none;">
+  <div class="empty-icon">🥃</div>
+  <div class="empty-title">We can't make that one.</div>
+  <div class="empty-sub">We don't have the ingredients for that drink right now.<br>Let the guest know and offer one of our menu cocktails instead.</div>
+</div>
+
+<div class="page-footer">EEM Thai BBQ · Portland, Oregon · Cocktail Search</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-top-bar"></div>
+    <div class="modal-accent-bar"></div>
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-header">
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-style" id="modalStyle"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// FULL INVENTORY
+// ─────────────────────────────────────────────
+const SPIRITS = {
+  // VODKA
+  vodka: true, // Lewis & Clark, Timberline, Ketel One, Tito's, Luksusowa, Grey Goose
+  // GIN
+  gin: true, // Beefeater, Bombay Sapphire, Haymans Old Tom, The Botanist, Aria, Roku, Ransom Old Tom, Hendrick's, Freeland, Citadelle, Tanqueray Ten, Song Cai, Freeland Old Tom
+  // TEQUILA
+  tequila_blanco: true, // Pueblo Viejo, Batanga, Terramana, Acre Largo, Espolon, Volcan
+  tequila_reposado: true, // Batanga, Terramana, Leyenda del Milagro, Siete Leguas, Arette, Volcan
+  tequila_anejo: true, // San Matias, Siete Leguas, Casa Noble
+  tequila: true, // umbrella
+  mezcal: true, // Union, Banhez (spirit), Los Vecinos, Ilegal Reposado
+  // RUM
+  rum_white: true, // Planteray 3 Star, Havana Club
+  rum_dark: true, // Old Monk, Barbancourt, Hamilton Pot Still Black, Gosling's Black Seal, Doctor Bird
+  rum_overproof: true, // Wray & Nephew, Planteray OFTD, Hamilton 151, Don Q 151, Pusser's Gunpowder
+  rum_aged: true, // Clement, Cruzan Black Strap, Paranubes, Planteray Original Dark
+  rum_pineapple: true, // Doctor Bird Pineapple
+  rum: true,
+  cachaca: true, // Cachaca 51
+  pisco: true, // Control Pisco Premium
+  // WHISKEY - BOURBON
+  bourbon: true, // Evan Williams, Maker's Mark, Buffalo Trace, Four Roses, Wild Turkey 101, Elijah Craig, Eagle Rare, Big Nose Kate, Uncle Nearest, Angel's Envy, Woodford
+  // WHISKEY - IRISH
+  irish_whiskey: true, // Jameson
+  // WHISKEY - RYE
+  rye: true, // Dickel, Rittenhouse, Sazerac, High West, Templeton, Woodford Rye, Basil Hayden Dark Rye, Balcones, Pikesville
+  // SCOTCH
+  scotch: true, // JW Black, Buchanan's Pineapple, Highland Park 12, Laphroaig, Bruichladdich
+  scotch_blended: true, // Johnnie Walker Black, Buchanan's
+  scotch_single_malt: true, // Highland Park, Laphroaig, Bruichladdich
+  // JAPANESE WHISKY
+  japanese_whisky: true, // Toki, Ohishi, Nikka Coffey
+  // ALL WHISKEY umbrella
+  whiskey: true,
+  whisky: true,
+  // COGNAC / BRANDY
+  cognac: true, // Cognac Park VSOP, Hennessy VS
+  brandy: true, // Korbel, Cardenal Mendoza, Singani 63, Laird's Apple Brandy
+  apple_brandy: true, // Laird's Straight Apple Brandy (100 proof bottled in bond)
+  calvados: false, // we have apple brandy but not calvados specifically
+  // ─── CORDIALS & LIQUEURS (from photos) ───
+  coffee_liqueur: true, // NDD Coffee Liqueur + Mr. Black
+  mr_black: true,
+  ndd_coffee: true,
+  kahlua: false, // we have NDD + Mr. Black, not Kahlua
+  // Luxardo products
+  luxardo_maraschino: true,
+  maraschino: true,
+  luxardo_bitter_bianco: true,
+  luxardo_amaretto: true,
+  amaretto: true,
+  // Amari
+  amaro_nonino: true,
+  amaro_ramazzotti: true,
+  amaro_montenegro: true,
+  amaro_averna: true,
+  averna: true,
+  amaro_meletti: true,
+  amaro_ciociaro: true,
+  fernet_branca: true,
+  fernet: true,
+  aperitivo_nonino: true, // Nonino Aperitivo (lighter, botanical)
+  // Italian Liqueurs
+  campari: true,
+  aperol: true,
+  cynar: true,
+  strega: true,
+  frangelico: true, // hazelnut (TREE NUT ALLERGY)
+  licor_43: true,
+  combier_peche: true, // peach de vigne
+  st_germain: true,
+  // Herbal / Specialty
+  benedictine: true, // D.O.M.
+  chartreuse: true, // L'Excuse Herbal stands in for both green and yellow
+  green_chartreuse: true, // L'Excuse Herbal (green style)
+  yellow_chartreuse: true, // L'Excuse Herbal (amber style)
+  velvet_falernum: true,
+  allspice_dram: true, // St. Elizabeth Allspice Dram
+  nixta: true, // corn liqueur
+  l_excuse: true, // herbal liqueur
+  jeppson_malort: true,
+  malort: true,
+  // Fruit Liqueurs (Combier)
+  combier_pamplemousse: true, // grapefruit
+  combier_rose: true,
+  combier_cassis: true,
+  cassis: true,
+  // Banhez
+  banhez_mango: true,
+  banhez_pineapple: true,
+  // Giffard
+  giffard_banana: true,
+  creme_de_banane: true,
+  // Orchard Apricot
+  apricot_liqueur: true,
+  // NDD Ginger Liqueur
+  ginger_liqueur: true,
+  // Grand Marnier / Orange Liqueur
+  grand_marnier: true,
+  dry_curacao: true, // Pierre Ferrand Dry Curaçao — well orange liqueur
+  ferrand_curacao: true,
+  triple_sec: true, // Ferrand Dry Curaçao is the well; Grand Marnier for Cadillac upgrades
+  cointreau: true, // sub Ferrand or Grand Marnier
+  orange_liqueur: true,
+  // Rims
+  salt_rim: true,
+  sugar_rim: true,
+  tajin_rim: true,
+  // Absinthe / Anise
+  pernod: true, // Pernod Absinthe
+  absinthe: true,
+  herbsaint: true,
+  // Brandy/Singani
+  singani: true,
+  // Ancho Reyes
+  ancho_reyes: true, // chile ancho liqueur
+  // Strega
+  // Lyre's N/A
+  lyres_agave: true,
+  // VERMOUTHS (mentioned by user)
+  dry_vermouth: true,
+  sweet_vermouth: true,
+  vermouth: true,
+  bianco_vermouth: true,
+  // BITTERS (mentioned by user)
+  angostura_bitters: true,
+  orange_bitters: true,
+  peychauds_bitters: true,
+  bitters: true,
+  // MIXERS
+  tonic: true,
+  coca_cola: true,
+  cola: true,
+  coke: true,
+  diet_coke: true,
+  pineapple_juice: true,
+  orange_juice: true,
+  cranberry_juice: true,
+  grapefruit_juice: true, // white grapefruit
+  soda_water: true,
+  ginger_beer: true, // confirmed in house
+  ginger_syrup: true, // house ginger heat, non-carbonated
+  ginger_ale: false,
+  coconut_water: true, // confirmed by bar team as a mixer
+  oat_milk: true, // only cream-adjacent dairy alternative on the bar
+  coconut_cream: false, // not listed (pina colada needs this)
+  cream: false, // not listed
+  milk: false,
+  heavy_cream: false,
+  half_and_half: false,
+  guava_nectar: true,
+  mango_nectar: true,
+  jarritos_grapefruit: true, // confirmed Jarritos flavors: grapefruit, pineapple, mandarin
+  jarritos_pineapple: true,
+  jarritos_mandarin: true,
+  fresh_lemon_juice: true,
+  fresh_lime_juice: true,
+  lemon_juice: true,
+  lime_juice: true,
+  simple_syrup: true,
+  agave_syrup: true,
+  honey: true,
+  honey_syrup: true,
+  tonka_bean_syrup: true,
+  tonka_syrup: true,
+  grenadine: false, // not listed in the current glossary/spirit list
+  red_wine: true,
+  rose: true,
+  white_wine: true,
+  prosecco: true,
+  sparkling_wine: true,
+  mint: true,
+  thai_basil: true,
+  fresh_thai_basil: true,
+  // OLIVES & GARNISH
+  olives: true, // Castelvetrano
+  castelvetrano: true,
+  amarena_cherries: true,
+  maraschino_cherries: true, // they use Amarena
+  // Things we CANNOT make
+  drambuie: false, // needed for Rusty Nail — wait, we have Scotch + Benedictine (which is similar but not drambuie)
+  baileys: false,
+  irish_cream: false,
+  blue_curacao: false,
+  peach_schnapps: false,
+  midori: true, // confirmed in house
+  lillet_blanc: true, // confirmed in house
+  elderflower: false, // we have St-Germain which IS elderflower!
+};
+// Correct the elderflower entry — St-Germain IS elderflower liqueur
+SPIRITS.elderflower = true;
+SPIRITS.elderflower_liqueur = true;
+// Drambuie is Scotch + honey + herbs — we can approximate but don't have it
+// Actually Rusty Nail = Scotch + Drambuie — we don't have Drambuie
+SPIRITS.drambuie = false;
+
+// ─────────────────────────────────────────────
+// DRINKS DATABASE
+// ─────────────────────────────────────────────
+const DRINKS = [
+  // ══════ WHISKEY / BOURBON ══════
+  {
+    name: "Old Fashioned",
+    aliases: ["old fashion", "ofa", "of"],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "The ur-cocktail. Bourbon or rye, sugar, and bitters — stirred long and cold, expressed with orange. Strong, aromatic, and unapologetically simple.",
+    requires: ["bourbon", "angostura_bitters"],
+    ingredients: [
+      { qty: "2 oz", name: "Bourbon", note: "Buffalo Trace or Eagle Rare recommended" },
+      { qty: "1 bar spoon", name: "Simple syrup", note: "or sugar cube" },
+      { qty: "2 dashes", name: "Angostura bitters" },
+      { qty: "1 dash", name: "Orange bitters" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass",
+    garnish: "Orange peel (expressed & discarded or draped), Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select spirit (default Buffalo Trace unless guest specifies)",
+      "Add modifier: OLD FASHIONED",
+      "Note any spirit upgrade in the order"
+    ],
+    upsell: {
+      well: "Buffalo Trace",
+      call: "Eagle Rare 10yr or Elijah Craig",
+      why: "Eagle Rare adds dry oak complexity that makes an Old Fashioned sing. Elijah Craig is a great mid-tier upsell — more vanilla and caramel depth for about a dollar more."
+    }
+  },
+  {
+    name: "Manhattan",
+    aliases: ["manny", "perfect manhattan", "rob roy"],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "Rye (or bourbon) meets sweet vermouth, bound by bitters. Stirred until bone cold, served up in a chilled coupe. Elegant and spirit-forward.",
+    requires: ["rye", "sweet_vermouth", "angostura_bitters"],
+    ingredients: [
+      { qty: "2 oz", name: "Rye whiskey", note: "Rittenhouse or Sazerac recommended" },
+      { qty: "1 oz", name: "Sweet vermouth" },
+      { qty: "2 dashes", name: "Angostura bitters" }
+    ],
+    method: "Stir",
+    glass: "Coupe, chilled",
+    garnish: "Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select spirit: Rye (or Bourbon if guest requests)",
+      "Add modifier: MANHATTAN",
+      "Note preferred spirit in order"
+    ],
+    upsell: {
+      well: "Rittenhouse Rye",
+      call: "Pikesville Rye or Basil Hayden Dark Rye",
+      why: "Pikesville is a 110-proof Maryland-style rye — more body and spice, stands up beautifully to the vermouth. Basil Hayden Dark Rye adds a fruit-forward twist that guests who lean sweet tend to love."
+    }
+  },
+  {
+    name: "Whiskey Sour",
+    aliases: ["whisky sour", "bourbon sour", "amaretto sour"],
+    style: "Classic Cocktail · Shaken",
+    category: "whiskey",
+    description: "Bourbon, lemon juice, and a touch of sweetness — shaken bright and tart. One of the most ordered classic cocktails for good reason.",
+    requires: ["bourbon"],
+    ingredients: [
+      { qty: "2 oz", name: "Bourbon", note: "Maker's Mark or Four Roses recommended" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Simple syrup" },
+      { qty: "½ oz", name: "Luxardo Amaretto", note: "optional — gives it a beautiful depth" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass over ice, or coupe",
+    garnish: "Amarena cherry, orange peel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select spirit (Bourbon recommended)",
+      "Add modifier: WHISKEY SOUR",
+      "Specify if guest wants it up or on the rocks",
+      "If adding Amaretto, flag tree-nut concern before building"
+    ],
+    upsell: {
+      well: "Maker's Mark",
+      call: "Four Roses or Angel's Envy",
+      why: "Angel's Envy is finished in port wine casks — the subtle sweetness makes it a natural fit for a sour. Four Roses is a clean, familiar bourbon upgrade that stays balanced in citrus."
+    }
+  },
+  {
+    name: "Sazerac",
+    aliases: ["sazerac rye"],
+    style: "New Orleans Classic · Stirred",
+    category: "whiskey",
+    description: "The oldest American cocktail. Rye, Peychaud's bitters, and a sugar cube — rinsed with absinthe, served in a chilled rocks glass. No ice, no garnish, no compromise.",
+    requires: ["rye", "peychauds_bitters", "absinthe"],
+    ingredients: [
+      { qty: "2 oz", name: "Rye whiskey", note: "Sazerac Rye recommended" },
+      { qty: "1 bar spoon", name: "Simple syrup" },
+      { qty: "3 dashes", name: "Peychaud's bitters" },
+      { qty: "1 rinse", name: "Pernod Absinthe", note: "coat the glass, discard excess" }
+    ],
+    method: "Stir",
+    glass: "Chilled rocks glass, no ice",
+    garnish: "Lemon peel (expressed and discarded)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Rye (Sazerac Rye ideal)",
+      "Add modifier: SAZERAC",
+      "Communicate NO ICE to bartender via note"
+    ],
+    upsell: {
+      well: "Sazerac Rye",
+      call: "Rittenhouse or High West Double Rye",
+      why: "Rittenhouse at 100 proof gives the Sazerac the backbone it was built for — more assertive rye spice that pushes through the absinthe rinse beautifully. Named after the drink's birthplace, Sazerac Rye is already the right call here."
+    }
+  },
+  {
+    name: "Paper Plane",
+    aliases: ["paper airplane"],
+    style: "Modern Classic · Shaken",
+    category: "whiskey",
+    description: "Equal parts bourbon, Aperol, Amaro Nonino, and lemon. Invented at the Violet Hour in Chicago — one of the great modern cocktails. Balanced, bitter, bright.",
+    requires: ["bourbon", "aperol", "amaro_nonino"],
+    ingredients: [
+      { qty: "¾ oz", name: "Bourbon" },
+      { qty: "¾ oz", name: "Aperol" },
+      { qty: "¾ oz", name: "Amaro Nonino" },
+      { qty: "¾ oz", name: "Fresh lemon juice" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Bourbon",
+      "Add modifier: PAPER PLANE",
+      "This is equal parts — flag if guest has Nonino allergy (walnut heritage)"
+    ],
+    upsell: {
+      well: "Maker's Mark",
+      call: "Four Roses or Buffalo Trace",
+      why: "Paper Plane is an equal-parts cocktail, so the bourbon needs to play well with others — not dominate. Four Roses' fruit-forward profile integrates beautifully without fighting the Aperol or Nonino."
+    }
+  },
+  {
+    name: "Toronto",
+    aliases: [],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "A rye and Fernet-Branca cocktail that's dark, herbal, and deeply satisfying. The Toronto is underrated — bold rye backbone with bitter menthol depth.",
+    requires: ["rye", "fernet_branca"],
+    ingredients: [
+      { qty: "1½ oz", name: "Rye whiskey" },
+      { qty: "¼ oz", name: "Fernet-Branca" },
+      { qty: "¼ oz", name: "Simple syrup" },
+      { qty: "2 dashes", name: "Angostura bitters" }
+    ],
+    method: "Stir",
+    glass: "Coupe, chilled",
+    garnish: "Orange twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Rye",
+      "Add modifier: TORONTO / FERNET COCKTAIL"
+    ],
+    upsell: {
+      well: "Dickel Rye",
+      call: "Rittenhouse or Templeton Rye",
+      why: "Rittenhouse at full proof holds its own against the Fernet — you want the rye to be assertive enough that it doesn't disappear into the bitterness. Templeton is a smooth, approachable option for guests who want a more accessible version."
+    }
+  },
+  {
+    name: "Black Manhattan",
+    aliases: ["averna manhattan"],
+    style: "Modern Classic · Stirred",
+    category: "whiskey",
+    description: "A Manhattan where Averna amaro substitutes for sweet vermouth — darker, more bitter, herbal. Invented at Bourbon & Branch in San Francisco.",
+    requires: ["rye", "averna"],
+    ingredients: [
+      { qty: "2 oz", name: "Rye or Bourbon" },
+      { qty: "1 oz", name: "Amaro Averna" },
+      { qty: "2 dashes", name: "Angostura bitters" }
+    ],
+    method: "Stir",
+    glass: "Coupe, chilled",
+    garnish: "Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Rye or Bourbon",
+      "Add modifier: BLACK MANHATTAN"
+    ],
+    upsell: {
+      well: "Rittenhouse Rye",
+      call: "Elijah Craig or Wild Turkey 101 Bourbon",
+      why: "Averna is rich and slightly sweet — a high-proof bourbon like Wild Turkey 101 provides the counterbalance you need. Elijah Craig's dark fruit notes layer beautifully with the amaro's caramel."
+    }
+  },
+  {
+    name: "Penicillin",
+    aliases: [],
+    style: "Modern Classic · Shaken",
+    category: "whiskey",
+    description: "A stunning modern classic from Sam Ross. Blended Scotch and lemon shaken with honey-ginger syrup, floated with peaty single malt. Smoke, citrus, honey.",
+    requires: ["scotch_blended", "scotch_single_malt", "ginger_syrup", "honey_syrup"],
+    ingredients: [
+      { qty: "2 oz", name: "Blended Scotch", note: "Johnnie Walker Black" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Honey syrup" },
+      { qty: "¼ oz", name: "Ginger syrup", note: "house ginger heat; NDD Ginger Liqueur can reinforce if bartender chooses" },
+      { qty: "¼ oz", name: "Laphroaig (float)", note: "poured over the back of a spoon" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass, large ice",
+    garnish: "Crystallized ginger on skewer",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Scotch (blended)",
+      "Add modifier: PENICILLIN",
+      "Specify to bartender: Laphroaig float required"
+    ],
+    upsell: {
+      well: "Johnnie Walker Black (base) + Laphroaig (float)",
+      call: "Johnnie Walker Black or Buchanan's Pineapple (base) + Laphroaig (float)",
+      why: "The Laphroaig float is non-negotiable — that peat is the whole point of the drink. For the base, Johnnie Walker Black is the cleanest listed blended Scotch; Buchanan's Pineapple is available if the guest wants a playful, tropical-leaning twist. The spec is already premium; present it with confidence and the upsell sells itself."
+    }
+  },
+  {
+    name: "Godfather",
+    aliases: [],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "Scotch and Amaretto. Short, simple, smooth — with an almond sweetness that softens the malt. Over ice, no ceremony.",
+    requires: ["scotch", "amaretto"],
+    ingredients: [
+      { qty: "1½ oz", name: "Scotch", note: "Highland Park 12 recommended" },
+      { qty: "¾ oz", name: "Luxardo Amaretto" }
+    ],
+    method: "Build (stir gently)",
+    glass: "Rocks glass, ice",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Scotch",
+      "Add modifier: GODFATHER"
+    ],
+    upsell: {
+      well: "Highland Park 12yr",
+      call: "Highland Park 12yr or Johnnie Walker Black",
+      why: "Highland Park 12 is the strongest fit here — its honeyed, heathery character is ideal with the almond sweetness of the amaretto. Johnnie Walker Black keeps the build familiar and blended if the guest prefers that profile."
+    }
+  },
+  {
+    name: "Japanese Highball",
+    aliases: ["highball", "whisky highball", "toki highball"],
+    style: "Refresher · Built",
+    category: "whiskey",
+    description: "Suntory Toki, precise dilution, soda. The Japanese highball is all about restraint — cold glass, cold soda poured along the side to preserve the bubbles. Endlessly drinkable.",
+    requires: ["japanese_whisky"],
+    ingredients: [
+      { qty: "1½ oz", name: "Toki (Suntory)", note: "45ml preferred" },
+      { qty: "4 oz", name: "Chilled soda water" }
+    ],
+    method: "Build — chill glass with ice, add whisky, pour soda along spoon",
+    glass: "Highball glass, crystal clear ice",
+    garnish: "Lemon twist (optional)",
+    ring_in: [
+      "Ring as SPIRIT + SODA",
+      "Select Toki Suntory",
+      "Add note: HIGHBALL preparation"
+    ]
+  },
+  {
+    name: "Godmother",
+    aliases: [],
+    style: "Classic Cocktail · Stirred",
+    category: "vodka",
+    description: "The Godfather's sister. Vodka and Amaretto — smooth, nutty, simple. Served over ice.",
+    requires: ["vodka", "amaretto"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka" },
+      { qty: "¾ oz", name: "Luxardo Amaretto" }
+    ],
+    method: "Build",
+    glass: "Rocks glass, ice",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: GODMOTHER"
+    ],
+    upsell: {
+      well: "Lewis & Clark or Timberline Vodka",
+      call: "Ketel One or Grey Goose",
+      why: "Ketel One's clean wheat character and slight creaminess pairs perfectly with amaretto. Grey Goose is the name-brand upsell guests recognize immediately — an easy yes for a lot of tables."
+    }
+  },
+
+  // ══════ GIN ══════
+  {
+    name: "Negroni",
+    aliases: ["classic negroni"],
+    style: "Classic Cocktail · Stirred",
+    category: "gin",
+    description: "The cocktail. Equal parts gin, Campari, and sweet vermouth — stirred cold, served over ice with an orange peel. Bitter, botanical, beautiful.",
+    requires: ["gin", "campari", "sweet_vermouth"],
+    ingredients: [
+      { qty: "1 oz", name: "Gin", note: "Aria or Bombay Sapphire recommended" },
+      { qty: "1 oz", name: "Campari" },
+      { qty: "1 oz", name: "Sweet vermouth" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass, large ice",
+    garnish: "Orange peel (expressed)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin",
+      "Add modifier: NEGRONI",
+      "Equal parts — no substitutions without checking"
+    ],
+    upsell: {
+      well: "Beefeater or Bombay Sapphire",
+      call: "The Botanist or Hendrick's",
+      why: "The Botanist's 22 botanicals add incredible complexity to a Negroni without overpowering it. Hendrick's is the name guests know — the floral cucumber note makes the drink brighter and more aromatic."
+    }
+  },
+  {
+    name: "Negroni Sbagliato",
+    aliases: ["sbagliato", "negroni with prosecco", "wrong negroni"],
+    style: "Classic Cocktail · Built",
+    category: "aperitivo",
+    description: "The 'wrong' Negroni — Campari and sweet vermouth topped with prosecco instead of gin. Lighter, bubblier, and surprisingly elegant.",
+    requires: ["campari", "sweet_vermouth", "prosecco"],
+    ingredients: [
+      { qty: "1 oz", name: "Campari" },
+      { qty: "1 oz", name: "Sweet vermouth" },
+      { qty: "2 oz", name: "Prosecco" }
+    ],
+    method: "Build gently (don't muddy the bubbles)",
+    glass: "Rocks glass or wine glass, ice",
+    garnish: "Orange half-wheel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Add modifier: NEGRONI SBAGLIATO",
+      "Note: PROSECCO (not Champagne)"
+    ],
+    upsell: {
+      well: "Campari + Sweet Vermouth + Prosecco",
+      call: "No spirit upgrade — the story is the sell",
+      why: "The Sbagliato went viral after Emma D'Arcy ordered one on the House of the Dragon press tour. Many guests have heard of it but never tried it. That context alone makes it an easy, enthusiastic order for the right table."
+    }
+  },
+  {
+    name: "Boulevardier",
+    aliases: ["bourbon negroni"],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "The Negroni's older American cousin. Bourbon where gin once was, with Campari and sweet vermouth. Richer, more complex, deeply satisfying.",
+    requires: ["bourbon", "campari", "sweet_vermouth"],
+    ingredients: [
+      { qty: "1¼ oz", name: "Bourbon", note: "Buffalo Trace or Four Roses" },
+      { qty: "1 oz", name: "Campari" },
+      { qty: "1 oz", name: "Sweet vermouth" }
+    ],
+    method: "Stir",
+    glass: "Coupe or rocks glass",
+    garnish: "Orange peel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Bourbon",
+      "Add modifier: BOULEVARDIER"
+    ],
+    upsell: {
+      well: "Buffalo Trace",
+      call: "Elijah Craig or Eagle Rare 10yr",
+      why: "Elijah Craig's dark fruit and vanilla notes are a natural match for sweet vermouth. Eagle Rare adds more oak structure — great for guests who want a drier, more spirit-forward Boulevardier."
+    }
+  },
+  {
+    name: "Martini",
+    aliases: ["gin martini", "dry martini", "dirty martini", "vodka martini", "vesper"],
+    style: "Classic Cocktail · Stirred",
+    category: "gin",
+    description: "The benchmark. Gin (or vodka) and dry vermouth — stirred or shaken per the guest. Served ice cold in a chilled coupe or martini glass.",
+    requires: ["gin", "dry_vermouth"],
+    ingredients: [
+      { qty: "2½ oz", name: "Gin", note: "Tanqueray Ten, Botanist, or Hendrick's recommended" },
+      { qty: "½ oz", name: "Dry vermouth", note: "adjust to guest preference — extra dry = less" },
+      { qty: "dash", name: "Orange bitters", note: "optional" }
+    ],
+    method: "Stir (or shake if guest requests — don't argue)",
+    glass: "Chilled martini glass or coupe",
+    garnish: "Castelvetrano olive (dirty: add brine), or lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select spirit (Gin or Vodka)",
+      "Add modifier: MARTINI",
+      "Note: dry / extra dry / dirty / 2 olives / up / etc. in order notes"
+    ],
+    upsell: {
+      well: "Beefeater or Bombay Sapphire",
+      call: "Tanqueray Ten or Hendrick's (gin) · Grey Goose or Ketel One (vodka)",
+      why: "Tanqueray Ten is distilled with fresh citrus — the most elegant, refined Martini gin we carry. For vodka Martinis, Grey Goose is the name-brand upgrade guests are reaching for. Always ask: gin or vodka?"
+    }
+  },
+  {
+    name: "Tom Collins",
+    aliases: ["collins", "john collins", "vodka collins"],
+    style: "Classic Cocktail · Built",
+    category: "gin",
+    description: "Gin, lemon juice, simple syrup, and soda. One of the great tall drinks — bright, citrusy, and built to quench.",
+    requires: ["gin"],
+    ingredients: [
+      { qty: "2 oz", name: "Gin", note: "Beefeater or Bombay Sapphire" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Simple syrup" },
+      { qty: "3 oz", name: "Soda water" }
+    ],
+    method: "Shake first 3, strain into ice-filled Collins glass, top soda",
+    glass: "Collins glass, ice",
+    garnish: "Lemon wheel, Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin (or Vodka for John Collins)",
+      "Add modifier: TOM COLLINS"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "Citadelle or Aria Portland Dry",
+      why: "Citadelle is a French gin with delicate botanicals that stay bright and refreshing in a Collins. Aria is our local Portland gin — a great story to tell and a natural fit for the lemon-soda format."
+    }
+  },
+  {
+    name: "Gimlet",
+    aliases: ["gin gimlet", "vodka gimlet"],
+    style: "Classic Cocktail · Shaken",
+    category: "gin",
+    description: "Gin and fresh lime. Simple and sharp — the Gimlet rewards a quality gin. Served up or on the rocks per the guest.",
+    requires: ["gin"],
+    ingredients: [
+      { qty: "2 oz", name: "Gin" },
+      { qty: "¾ oz", name: "Fresh lime juice" },
+      { qty: "¾ oz", name: "Simple syrup" }
+    ],
+    method: "Shake",
+    glass: "Coupe or rocks glass",
+    garnish: "Lime wheel or peel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin (or Vodka)",
+      "Add modifier: GIMLET"
+    ],
+    upsell: {
+      well: "Beefeater or Bombay Sapphire",
+      call: "Hendrick's or The Botanist",
+      why: "Hendrick's cucumber and rose notes make a Gimlet taste almost garden-fresh. The Botanist lets the lime shine while adding herbal complexity. Either is a worthwhile upgrade — easy sell for gin lovers."
+    }
+  },
+  {
+    name: "Bee's Knees",
+    aliases: ["bees knees"],
+    style: "Prohibition Classic · Shaken",
+    category: "gin",
+    description: "Gin, lemon, and honey syrup — a Prohibition-era classic that uses honey to mask the harshness of bathtub gin. With good gin, it's just gorgeous.",
+    requires: ["gin"],
+    ingredients: [
+      { qty: "2 oz", name: "Gin" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "¾ oz", name: "Honey syrup" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin",
+      "Add modifier: BEES KNEES"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "Hendrick's or Aria Portland Dry",
+      why: "Bee's Knees is a delicate drink — the honey should be the star. Hendrick's floral quality harmonizes beautifully with honey and lemon without the sharpness of a big London Dry. Aria is a lovely local option."
+    }
+  },
+  {
+    name: "Clover Club",
+    aliases: [],
+    style: "Classic Cocktail · Shaken",
+    category: "gin",
+    description: "Gin, lemon, raspberry syrup — pre-Prohibition and absolutely delicious. Pink, frothy, and more complex than it looks.",
+    requires: ["gin", "combier_cassis"],
+    ingredients: [
+      { qty: "2 oz", name: "Gin" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Combier Cassis", note: "or raspberry syrup if prepped" },
+      { qty: "¼ oz", name: "Simple syrup" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "Fresh raspberries (if available), or lemon peel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin",
+      "Add modifier: CLOVER CLUB"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "Freeland Old Tom or Hayman's Old Tom",
+      why: "The Clover Club was originally made with Old Tom gin — our Hayman's or Freeland Old Tom are the historically correct choice and a great talking point. Their gentle sweetness balances the cassis perfectly."
+    }
+  },
+  {
+    name: "Last Word",
+    aliases: ["last words"],
+    style: "Prohibition Classic · Shaken",
+    category: "gin",
+    description: "One of the great equal-parts cocktails: gin, green Chartreuse, Maraschino, and lime. Unfortunately we don't have Chartreuse — but we have something close for a riff.",
+    requires: ["gin", "luxardo_maraschino", "green_chartreuse"],
+    ingredients: [
+      { qty: "¾ oz", name: "Gin" },
+      { qty: "¾ oz", name: "L'Excuse Herbal (green style)", note: "our Chartreuse alternative" },
+      { qty: "¾ oz", name: "Luxardo Maraschino" },
+      { qty: "¾ oz", name: "Fresh lime juice" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + L'Excuse (green) + Luxardo Maraschino",
+      "Add modifier: LAST WORD",
+      "Note to bartender: L'Excuse green style stands in for Chartreuse"
+    ]
+  },
+  {
+    name: "Aperol Spritz",
+    aliases: ["spritz", "aperol spritz"],
+    style: "Aperitivo · Built",
+    category: "aperitivo",
+    description: "Aperol, prosecco, soda. The spritz is the aperitivo hour. Light, bitter, orange, and endlessly refreshing. Perfect before Thai food.",
+    requires: ["aperol", "prosecco"],
+    ingredients: [
+      { qty: "2 oz", name: "Aperol" },
+      { qty: "3 oz", name: "Prosecco" },
+      { qty: "1 oz", name: "Soda water" }
+    ],
+    method: "Build gently in wine glass over ice",
+    glass: "Large wine glass, ice",
+    garnish: "Orange half-wheel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Aperol",
+      "Add modifier: SPRITZ",
+      "Note: Prosecco (not champagne)"
+    ],
+    upsell: {
+      well: "Aperol + Prosecco",
+      call: "No spirit to upgrade — the upsell is the Cynar riff",
+      why: "The Aperol Spritz has no base spirit to upgrade. But if a guest seems adventurous, mention the Cynar Spritz — earthier, more interesting, lower ABV. A great way to introduce guests to amaro through a familiar format."
+    }
+  },
+  {
+    name: "Hugo Spritz",
+    aliases: ["hugo"],
+    style: "Aperitivo · Built",
+    category: "aperitivo",
+    description: "St-Germain elderflower, prosecco, mint, and soda. The Hugo Spritz is the lighter, floral cousin of the Aperol Spritz. From northern Italy. Completely crushable.",
+    requires: ["st_germain", "prosecco", "mint"],
+    ingredients: [
+      { qty: "1½ oz", name: "St-Germain elderflower" },
+      { qty: "3 oz", name: "Prosecco" },
+      { qty: "1 oz", name: "Soda water" },
+      { qty: "3-4", name: "Fresh mint leaves" }
+    ],
+    method: "Build gently, mint in last",
+    glass: "Large wine glass, ice",
+    garnish: "Fresh mint sprig, lime wheel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select St-Germain",
+      "Add modifier: HUGO SPRITZ"
+    ],
+    upsell: {
+      well: "St-Germain + Prosecco (no base spirit needed)",
+      call: "No spirit upgrade — this drink is perfect as-is",
+      why: "The Hugo is a low-ABV aperitivo build — it doesn't have a base spirit to upgrade. The upsell here is the conversation: tell guests about St-Germain elderflower and how it's harvested once a year in the French Alps."
+    }
+  },
+  {
+    name: "French 75",
+    aliases: ["french seventy five"],
+    style: "Classic Cocktail · Shaken",
+    category: "gin",
+    description: "Gin, lemon, and simple syrup — shaken and topped with prosecco. Named for the French 75mm artillery piece because it hits that hard.",
+    requires: ["gin", "prosecco"],
+    ingredients: [
+      { qty: "1½ oz", name: "Gin", note: "or Cognac — guest's choice" },
+      { qty: "½ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Simple syrup" },
+      { qty: "2 oz", name: "Prosecco" }
+    ],
+    method: "Shake first 3, strain into flute, top prosecco",
+    glass: "Champagne flute or coupe",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin or Cognac",
+      "Add modifier: FRENCH 75"
+    ],
+    upsell: {
+      well: "Beefeater Gin (or Hennessy VS Cognac)",
+      call: "Tanqueray Ten (gin) or Cognac Park VSOP (cognac)",
+      why: "Always ask: gin or cognac? The cognac version is richer and more classic. Cognac Park VSOP is a beautiful upsell — more refined than Hennessy and priced accordingly. Tanqueray Ten elevates the gin version with citrus-forward distillation."
+    }
+  },
+  {
+    name: "Jungle Bird",
+    aliases: ["jungle bird"],
+    style: "Tropical Classic · Shaken",
+    category: "rum",
+    description: "One of the great tropical cocktails from the Kuala Lumpur Hilton, 1978. Dark rum, Campari, pineapple, lime, and simple syrup. Bitter, fruity, and completely unexpected.",
+    requires: ["rum_dark", "campari", "pineapple_juice"],
+    ingredients: [
+      { qty: "1½ oz", name: "Dark rum", note: "Hamilton Pot Still Black or Doctor Bird" },
+      { qty: "¾ oz", name: "Campari" },
+      { qty: "1½ oz", name: "Pineapple juice" },
+      { qty: "½ oz", name: "Fresh lime juice" },
+      { qty: "½ oz", name: "Simple syrup" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass or Collins, ice",
+    garnish: "Pineapple wedge, Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Dark Rum",
+      "Add modifier: JUNGLE BIRD"
+    ],
+    upsell: {
+      well: "Hamilton Pot Still Black or Doctor Bird",
+      call: "Doctor Bird or Smith & Cross (float)",
+      why: "Smith & Cross as a float on a Jungle Bird is a power move — its funky Jamaican intensity amplifies the Campari and pineapple. Doctor Bird is already a call option worth naming; guests who know rum will recognize it."
+    }
+  },
+  {
+    name: "Daiquiri",
+    aliases: ["classic daiquiri", "frozen daiquiri", "strawberry daiquiri", "banana daiquiri"],
+    style: "Classic Cocktail · Shaken",
+    category: "rum",
+    description: "Rum, lime, sugar. Three ingredients and no excuses. A properly made daiquiri is one of the finest cocktails in existence — ice cold, bright, and precise.",
+    requires: ["rum_white"],
+    ingredients: [
+      { qty: "2 oz", name: "White rum", note: "Planteray 3 Star or Havana Club" },
+      { qty: "¾ oz", name: "Fresh lime juice" },
+      { qty: "¾ oz", name: "Simple syrup" }
+    ],
+    method: "Shake hard with lots of ice",
+    glass: "Coupe, chilled",
+    garnish: "Lime wheel or none",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select White Rum",
+      "Add modifier: DAIQUIRI",
+      "Specify if guest wants frozen (require server note to kitchen/bar)"
+    ],
+    upsell: {
+      well: "Planteray 3 Star",
+      call: "Havana Club or Paranubes Oaxacan",
+      why: "Havana Club makes an incredibly clean, classic Daiquiri — smooth and balanced. Paranubes is a wild card upsell for adventurous guests: a funky, agricole-style Oaxacan rum that turns a Daiquiri into a real conversation."
+    }
+  },
+  {
+    name: "Hemingway Daiquiri",
+    aliases: ["papa doble", "hemingway"],
+    style: "Classic Cocktail · Shaken",
+    category: "rum",
+    description: "Rum, grapefruit juice, maraschino, and lime. Ernest Hemingway's drink of choice — drier and more complex than a standard daiquiri.",
+    requires: ["rum_white", "luxardo_maraschino", "grapefruit_juice"],
+    ingredients: [
+      { qty: "2 oz", name: "White rum" },
+      { qty: "½ oz", name: "Fresh lime juice" },
+      { qty: "½ oz", name: "White grapefruit juice" },
+      { qty: "½ oz", name: "Luxardo Maraschino" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "Lime twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select White Rum",
+      "Add modifier: HEMINGWAY DAIQUIRI"
+    ],
+    upsell: {
+      well: "Planteray 3 Star",
+      call: "Havana Club or Paranubes Oaxacan",
+      why: "The Hemingway is dry and complex — aged white rum lets the grapefruit and maraschino shine. Havana Club is the historically natural choice; Hemingway drank daiquiris in Havana. Great talking point for spirit-curious guests."
+    }
+  },
+  {
+    name: "Dark and Stormy",
+    aliases: ["dark & stormy"],
+    style: "Classic Cocktail · Built",
+    category: "rum",
+    description: "Gosling's Black Seal rum and ginger beer over ice. Traditionally trademarked to Gosling's — dark rum floated over ginger beer with a lime.",
+    requires: ["rum_dark", "ginger_beer"],
+    ingredients: [
+      { qty: "2 oz", name: "Gosling's Black Seal rum" },
+      { qty: "4 oz", name: "Ginger beer" },
+      { qty: "½ oz", name: "Fresh lime juice" }
+    ],
+    method: "Build, float rum over ginger beer",
+    glass: "Highball, ice",
+    garnish: "Lime wedge",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gosling's Black Seal rum",
+      "Add modifier: DARK AND STORMY",
+      "Note: rum floated over ginger beer"
+    ]
+  },
+  {
+    name: "Moscow Mule",
+    aliases: ["mule", "kentucky mule", "mexican mule", "vodka mule", "bourbon mule", "tequila mule"],
+    style: "Classic Cocktail · Built",
+    category: "vodka",
+    description: "Vodka, lime, and ginger beer in a copper mug. A crowd-pleaser — and ginger beer is confirmed in our mixer set.",
+    requires: ["vodka", "ginger_beer"],
+    ingredients: [
+      { qty: "2 oz", name: "Vodka" },
+      { qty: "4 oz", name: "Ginger beer" },
+      { qty: "½ oz", name: "Fresh lime juice" }
+    ],
+    method: "Build in copper mug",
+    glass: "Copper mug, ice",
+    garnish: "Lime wedge, mint",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: MOSCOW MULE",
+      "Note: ginger beer, not soda"
+    ],
+    upsell: {
+      well: "Lewis & Clark or Timberline Vodka",
+      call: "Ketel One or Tito's",
+      why: "The Mule is refreshing and ginger-forward — the vodka is clean backdrop. Tito's is the name guests recognize and ask for by name. Ketel One is the quality upgrade most bartenders would recommend. Both are an easy sell: 'Would you like to do that with Ketel One or Tito's?'"
+    }
+  },
+  {
+    name: "Caipirinha",
+    aliases: ["caipirinha"],
+    style: "Brazilian Classic · Built",
+    category: "rum",
+    description: "Cachaça, lime, and sugar — Brazil's national cocktail. Muddled lime, cachaça 51, sugar over ice. Tart, funky, completely addictive.",
+    requires: ["cachaca"],
+    ingredients: [
+      { qty: "2 oz", name: "Cachaça 51" },
+      { qty: "½", name: "Lime (quartered and muddled)" },
+      { qty: "¾ oz", name: "Simple syrup", note: "or 2 bar spoons of sugar" }
+    ],
+    method: "Muddle lime and sugar, add cachaça, fill with crushed ice",
+    glass: "Rocks glass, crushed ice",
+    garnish: "Lime wheel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Cachaça",
+      "Add modifier: CAIPIRINHA",
+      "Flag: requires muddled lime"
+    ],
+    upsell: {
+      well: "Cachaça 51 (only option — and the right one)",
+      call: "Cachaça 51 (no upgrade available — the story is the sell)",
+      why: "We carry one cachaça and it is the right call. The upsell here is the conversation: most guests have never had a Caipirinha. Tell them what it is, what cachaça is, and watch their curiosity do the rest."
+    }
+  },
+  {
+    name: "Pisco Sour",
+    aliases: ["chilean pisco sour", "peruvian sour"],
+    style: "South American Classic · Shaken",
+    category: "brandy",
+    description: "Pisco, lime, simple syrup, and Fee Foam — with Angostura bitters dropped on top. Peru's national cocktail. Bright, silky, and slightly mysterious.",
+    requires: ["pisco"],
+    ingredients: [
+      { qty: "2 oz", name: "Control Pisco Premium" },
+      { qty: "¾ oz", name: "Fresh lime juice" },
+      { qty: "¾ oz", name: "Simple syrup" },
+      { qty: "4-6 drops", name: "Fee Brothers Fee Foam", note: "egg-free foaming agent" }
+    ],
+    method: "Dry shake first (no ice), then wet shake with ice",
+    glass: "Coupe, chilled",
+    garnish: "3 drops Angostura bitters on foam",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Pisco",
+      "Add modifier: PISCO SOUR",
+      "Note: uses Fee Foam, not egg white — still confirm allergies"
+    ],
+    upsell: {
+      well: "Control Pisco Premium (our only pisco — excellent)",
+      call: "Control Pisco Premium (no upgrade needed — the story sells it)",
+      why: "We carry one pisco and it delivers. The real upsell is the description: Peru's national cocktail, egg-free Fee Foam, three drops of Angostura bitters on top. Guests who have never had one will almost always say yes when it is explained well."
+    }
+  },
+  {
+    name: "Sidecar",
+    aliases: ["sidecar cocktail"],
+    style: "Classic Cocktail · Shaken",
+    category: "cognac",
+    description: "Cognac, Ferrand Dry Curaçao, and lemon. The Sidecar is a Prohibition-era classic — spirit-forward, citrus-bright, with a sugared rim. Ferrand Dry Curaçao is actually the historically correct orange liqueur here.",
+    requires: ["cognac", "dry_curacao"],
+    ingredients: [
+      { qty: "1½ oz", name: "Cognac", note: "Hennessy VS or Cognac Park VSOP" },
+      { qty: "¾ oz", name: "Ferrand Dry Curaçao", note: "historically correct orange liqueur for this drink" },
+      { qty: "¾ oz", name: "Fresh lemon juice" }
+    ],
+    method: "Shake",
+    glass: "Sugared rim coupe, chilled",
+    garnish: "Lemon twist, sugared rim",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Cognac",
+      "Add modifier: SIDECAR"
+    ],
+    upsell: {
+      well: "Hennessy VS",
+      call: "Cognac Park VSOP",
+      why: "Cognac Park VSOP is the right upsell here — aged longer and more nuanced. The Sidecar is spirit-forward enough that guests will actually taste the difference. A clear, easy upgrade pitch: the VSOP adds real complexity the VS does not have."
+    }
+  },
+  {
+    name: "Stinger",
+    aliases: [],
+    style: "Classic Cocktail · Stirred",
+    category: "cognac",
+    description: "Cognac and crème de menthe. A digestif cocktail from the 1890s — smooth, minty, and decadent. Served over crushed ice.",
+    requires: ["cognac"],
+    canMake: false,
+    note: "We don't carry crème de menthe. Cannot make.",
+    ingredients: [
+      { qty: "2 oz", name: "Cognac" },
+      { qty: "1 oz", name: "Crème de menthe (white)", note: "NOT IN HOUSE" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass, crushed ice",
+    garnish: "Mint sprig",
+    ring_in: ["We cannot make this — no crème de menthe in house."]
+  },
+  {
+    name: "Corpse Reviver #2",
+    aliases: ["corpse reviver"],
+    style: "Classic Cocktail · Shaken",
+    category: "gin",
+    description: "Gin, Ferrand Dry Curaçao, Lillet Blanc, lemon, and a rinse of absinthe. The greatest hangover cure ever formalized into a recipe.",
+    requires: ["gin", "grand_marnier", "absinthe", "lillet_blanc"],
+    ingredients: [
+      { qty: "¾ oz", name: "Gin" },
+      { qty: "¾ oz", name: "Ferrand Dry Curaçao", note: "well orange liqueur" },
+      { qty: "¾ oz", name: "Lillet Blanc" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "1 rinse", name: "Pernod Absinthe" }
+    ],
+    method: "Shake, rinse glass with absinthe first",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + Ferrand Dry Curaçao + Lillet Blanc",
+      "Add modifier: CORPSE REVIVER #2",
+      "Note to bartender: absinthe rinse on the glass before straining"
+    ],
+    upsell: {
+      well: "Beefeater + Ferrand Dry Curaçao",
+      call: "Tanqueray Ten + Grand Marnier",
+      why: "The Corpse Reviver #2 is a precise equal-parts drink — every ingredient shows. Tanqueray Ten's citrus distillation makes the lemon and Lillet sing. Grand Marnier can be used as the plush orange-liqueur upgrade, while Ferrand Dry Curaçao is the accurate well curaçao. A subtle but meaningful upgrade on a cocktail-literate order."
+    }
+  },
+  {
+    name: "Cosmopolitan",
+    aliases: ["cosmo"],
+    style: "Modern Classic · Shaken",
+    category: "vodka",
+    description: "Vodka, triple sec, cranberry juice, and lime. The Cosmopolitan was the cocktail of the '90s and still orders well. Tart, pink, and served ice cold.",
+    requires: ["vodka", "grand_marnier", "cranberry_juice"],
+    ingredients: [
+      { qty: "1½ oz", name: "Citrus vodka", note: "use regular vodka + add a bit of lemon" },
+      { qty: "½ oz", name: "Ferrand Dry Curaçao" },
+      { qty: "½ oz", name: "Fresh lime juice" },
+      { qty: "1 oz", name: "Cranberry juice" }
+    ],
+    method: "Shake",
+    glass: "Chilled coupe or martini glass",
+    garnish: "Orange twist (flamed, optional)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: COSMOPOLITAN"
+    ],
+    upsell: {
+      well: "Lewis & Clark or Timberline Vodka",
+      call: "Ketel One or Grey Goose",
+      why: "Ketel One is the classic Cosmo vodka — clean, slightly creamy, and balances the cranberry and lime beautifully. Grey Goose is the name-brand luxury choice. Both are easy yes orders on a Cosmo."
+    }
+  },
+  {
+    name: "Sex on the Beach",
+    aliases: [],
+    style: "Classic Cocktail · Built",
+    category: "vodka",
+    description: "Vodka, peach schnapps, orange juice, and cranberry juice. A fruity, bright highball — we can make a close version using our Combier Pêche.",
+    requires: ["vodka", "combier_peche", "orange_juice", "cranberry_juice"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka" },
+      { qty: "½ oz", name: "Combier Pêche de Vigne", note: "sub for peach schnapps — more refined" },
+      { qty: "2 oz", name: "Orange juice" },
+      { qty: "2 oz", name: "Cranberry juice" }
+    ],
+    method: "Build over ice",
+    glass: "Highball or Collins, ice",
+    garnish: "Orange slice",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: SEX ON THE BEACH"
+    ],
+    upsell: {
+      well: "Lewis & Clark or Timberline Vodka",
+      call: "Ketel One",
+      why: "This is juice-forward — the vodka plays a supporting role. Ketel One is a modest, easy upsell that most guests are happy with. The Combier Peche is already a step above standard peach schnapps so the spec is solid at well too."
+    }
+  },
+  {
+    name: "Madras",
+    aliases: ["cape codder", "cape cod"],
+    style: "Simple Cocktail · Built",
+    category: "vodka",
+    description: "Vodka, orange juice, and cranberry juice. A Cape Cod with OJ added — easy, refreshing, no drama.",
+    requires: ["vodka", "orange_juice", "cranberry_juice"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka" },
+      { qty: "2 oz", name: "Orange juice" },
+      { qty: "2 oz", name: "Cranberry juice" }
+    ],
+    method: "Build over ice",
+    glass: "Highball or rocks glass, ice",
+    garnish: "Lime wedge",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: MADRAS or CAPE COD"
+    ],
+    upsell: {
+      well: "Lewis & Clark or Timberline Vodka",
+      call: "Ketel One or Grey Goose",
+      why: "Simple builds are where name-brand vodka matters most to guests who care about their spirit. Grey Goose is the aspirational pick. Ketel One is the quality pick. Either is a natural, low-resistance upsell on a casual order."
+    }
+  },
+  {
+    name: "Greyhound / Salty Dog",
+    aliases: ["greyhound", "salty dog"],
+    style: "Simple Cocktail · Built",
+    category: "vodka",
+    description: "Vodka (or gin) and grapefruit juice. With a salted rim, it's a Salty Dog. Easy to make, easy to drink.",
+    requires: ["vodka", "grapefruit_juice"],
+    ingredients: [
+      { qty: "2 oz", name: "Vodka", note: "or Gin" },
+      { qty: "4 oz", name: "White grapefruit juice" }
+    ],
+    method: "Build over ice",
+    glass: "Highball, ice (salted rim for Salty Dog)",
+    garnish: "Salted rim for Salty Dog, grapefruit wedge",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka or Gin",
+      "Add modifier: GREYHOUND or SALTY DOG",
+      "Note: SALTED RIM for Salty Dog"
+    ],
+    upsell: {
+      well: "Lewis & Clark Vodka or Beefeater Gin",
+      call: "Ketel One (vodka) or Roku (gin)",
+      why: "Gin Greyhounds are underrated — the botanicals play beautifully against grapefruit. Roku's Japanese citrus botanicals are a natural match. For vodka, Ketel One's clean profile lets the grapefruit breathe. Always ask: gin or vodka?"
+    }
+  },
+  {
+    name: "Paloma",
+    aliases: ["paloma cocktail"],
+    style: "Mexican Classic · Built",
+    category: "tequila",
+    description: "Tequila, grapefruit, lime, and a pinch of salt. Mexico's most popular cocktail — lighter and more refreshing than a Margarita. We can build it with white grapefruit juice and soda, or use Jarritos Grapefruit when the guest wants it sweeter and bubblier.",
+    requires: ["tequila_blanco", "grapefruit_juice"],
+    ingredients: [
+      { qty: "2 oz", name: "Tequila blanco", note: "Espolon or Batanga recommended" },
+      { qty: "½ oz", name: "Fresh lime juice" },
+      { qty: "2 oz", name: "White grapefruit juice", note: "or Jarritos Grapefruit for sweeter soda-style Paloma" },
+      { qty: "pinch", name: "Salt" }
+    ],
+    method: "Build over ice, top with soda water or Jarritos Grapefruit",
+    glass: "Highball or rocks glass, ice",
+    garnish: "Grapefruit wedge, choice of rim: salt / Tajín / none",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila Blanco",
+      "Add modifier: PALOMA",
+      "Note if guest wants Jarritos Grapefruit instead of soda"
+    ],
+    upsell: {
+      well: "Espolon Blanco or Batanga Blanco",
+      call: "Acre Largo Blanco or Volcan Blanco",
+      why: "Acre Largo and Volcan Blanco are both listed blanco options that keep a Paloma clean, bright, and agave-forward. Batanga is the easy value call when a guest wants something straightforward."
+    }
+  },
+  {
+    name: "Margarita",
+    aliases: ["classic margarita", "skinny margarita", "spicy margarita", "tommy's margarita", "marg"],
+    style: "Classic Cocktail · Shaken",
+    category: "tequila",
+    description: "The most ordered cocktail in the United States. Tequila, Ferrand Dry Curaçao, and lime — with a salted rim. Shaken hard, served up or on the rocks. Ask about the rim: salt, Tajín, or none.",
+    requires: ["tequila_blanco", "dry_curacao"],
+    ingredients: [
+      { qty: "2 oz", name: "Tequila blanco", note: "or reposado — guest preference" },
+      { qty: "¾ oz", name: "Ferrand Dry Curaçao", note: "well orange liqueur" },
+      { qty: "¾ oz", name: "Fresh lime juice" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass, large ice — or coupe if guest wants it up",
+    garnish: "Lime wheel + guest's choice of rim: salt / Tajín / sugar / none",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila (Blanco / Reposado / Añejo)",
+      "Add modifier: MARGARITA",
+      "Note rim choice: SALT RIM / TAJÍN RIM / SUGAR RIM / NO RIM",
+      "Note: up or rocks in order notes",
+      "For Spicy: add ANCHO REYES to notes",
+      "For Cadillac upgrade: see CADILLAC MARGARITA"
+    ],
+    upsell: {
+      well: "Espolon Blanco (with Ferrand Dry Curacao)",
+      call: "Siete Leguas Reposado or Arette Reposado → Grand Marnier for Cadillac",
+      why: "The Margarita is your biggest upsell opportunity. Blanco for bright and sharp; reposado for rich and round. The Cadillac pitch is clean: 'Would you like to do a Cadillac with Grand Marnier?' Most guests say yes. Two sentences, meaningful revenue."
+    }
+  },
+  {
+    name: "Spicy Margarita",
+    aliases: ["spicy marg", "ancho margarita"],
+    style: "Classic Cocktail · Shaken",
+    category: "tequila",
+    description: "The standard Margarita punched up with Ancho Reyes chile liqueur. Warm, smoky, spicy, and totally craveable.",
+    requires: ["tequila_blanco", "grand_marnier", "ancho_reyes"],
+    ingredients: [
+      { qty: "1½ oz", name: "Tequila blanco" },
+      { qty: "½ oz", name: "Ancho Reyes" },
+      { qty: "½ oz", name: "Ferrand Dry Curaçao", note: "well orange" },
+      { qty: "¾ oz", name: "Fresh lime juice" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass, salted or Tajín rim if desired",
+    garnish: "Lime wheel, choice of rim: salt / Tajín / none",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila Blanco",
+      "Add modifier: SPICY MARGARITA",
+      "Note rim choice in order notes",
+      "Note: Ancho Reyes in build"
+    ],
+    upsell: {
+      well: "Espolon Blanco",
+      call: "Batanga Reposado or Arette Reposado",
+      why: "Reposado adds warmth and body that complements the Ancho Reyes perfectly — the oak and smoke in the tequila mirror the dried chile. Suggest it as 'a little richer and rounder with the spice.' An easy conversation that almost always converts."
+    }
+  },
+  {
+    name: "Tommy's Margarita",
+    aliases: ["tommys margarita", "agave margarita"],
+    style: "Modern Classic · Shaken",
+    category: "tequila",
+    description: "Julio Bermejo's 1990s San Francisco classic — tequila, lime, and agave syrup only. No triple sec. The cleanest, purest tequila-forward margarita.",
+    requires: ["tequila_blanco"],
+    ingredients: [
+      { qty: "2 oz", name: "Tequila blanco", note: "Siete Leguas or Arette reposado recommended" },
+      { qty: "1 oz", name: "Fresh lime juice" },
+      { qty: "½ oz", name: "Agave syrup" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass, ice",
+    garnish: "Lime wheel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila",
+      "Add modifier: TOMMY'S MARGARITA (no triple sec)"
+    ],
+    upsell: {
+      well: "Espolon Blanco",
+      call: "Acre Largo Blanco or Volcan Blanco",
+      why: "Tommy's Margarita was invented to showcase tequila. No triple sec, just agave nectar — the spirit is completely exposed. This is the build where the tequila upgrade matters most. Acre Largo or Volcan Blanco keep the drink bright and premium without inventing a bottle we do not list."
+    }
+  },
+  {
+    name: "Tequila Sunrise",
+    aliases: [],
+    style: "Classic Cocktail · Built",
+    category: "tequila",
+    description: "Tequila, orange juice, and grenadine — poured so the grenadine sinks to create a sunrise effect. Festive and fruit-forward.",
+    requires: ["tequila_blanco", "orange_juice", "grenadine"],
+    canMake: false,
+    note: "Grenadine is not listed in the current glossary or spirit list. Confirm with the bar before offering a Tequila Sunrise.",
+    ingredients: [
+      { qty: "2 oz", name: "Tequila blanco" },
+      { qty: "4 oz", name: "Orange juice" },
+      { qty: "½ oz", name: "Grenadine", note: "not confirmed in current references" }
+    ],
+    method: "Build tequila + OJ over ice, pour grenadine slowly over back of spoon",
+    glass: "Highball glass, ice",
+    garnish: "Orange half-wheel, Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila Blanco",
+      "Add modifier: TEQUILA SUNRISE"
+    ],
+    upsell: {
+      well: "Espolon Blanco",
+      call: "Batanga Blanco or Volcan Blanco",
+      why: "The Tequila Sunrise is juice-forward so the tequila supports rather than leads. Volcan is a visually striking bottle guests notice. Batanga is a clean, accessible upgrade without a big price jump — an easy yes."
+    }
+  },
+  {
+    name: "Mezcal Negroni",
+    aliases: ["oaxacan negroni", "smoky negroni"],
+    style: "Modern Classic · Stirred",
+    category: "mezcal",
+    description: "The Negroni with mezcal in place of gin — smokier, earthier, and more complex. Phil Ward's Oaxacan Old Fashioned spirit applied to the Negroni format.",
+    requires: ["mezcal", "campari", "sweet_vermouth"],
+    ingredients: [
+      { qty: "1 oz", name: "Mezcal", note: "Los Vecinos or Union" },
+      { qty: "1 oz", name: "Campari" },
+      { qty: "1 oz", name: "Sweet vermouth" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass, ice",
+    garnish: "Orange peel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Mezcal",
+      "Add modifier: MEZCAL NEGRONI"
+    ],
+    upsell: {
+      well: "Banhez Mezcal or Union",
+      call: "Los Vecinos del Campo or Ilegal Reposado",
+      why: "Los Vecinos brings more complex earthy smoke that elevates the Negroni significantly. Ilegal Reposado adds oak depth on top of the smoke — great for guests who want the richness of a Negroni with a real mezcal backbone."
+    }
+  },
+  {
+    name: "Oaxacan Old Fashioned",
+    aliases: ["oaxacan", "mezcal old fashioned"],
+    style: "Modern Classic · Stirred",
+    category: "mezcal",
+    description: "Phil Ward's classic split-base: reposado tequila and mezcal, agave syrup, mole bitters (or Angostura). One of the great modern cocktail achievements.",
+    requires: ["tequila_reposado", "mezcal"],
+    ingredients: [
+      { qty: "1½ oz", name: "Tequila reposado", note: "Siete Leguas or Arette" },
+      { qty: "½ oz", name: "Mezcal" },
+      { qty: "1 bar spoon", name: "Agave syrup" },
+      { qty: "2 dashes", name: "Angostura bitters" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass, large ice",
+    garnish: "Orange peel (flamed if possible)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila + Mezcal (split)",
+      "Add modifier: OAXACAN OLD FASHIONED"
+    ],
+    upsell: {
+      well: "Arette Reposado + Banhez Mezcal",
+      call: "Siete Leguas Reposado + Los Vecinos del Campo Mezcal",
+      why: "This is a split-base drink — both spirits matter equally. Siete Leguas is a landmark reposado with real oak character. Los Vecinos is a more complex mezcal with a longer finish. Upgrading both is the full sell; upgrading just the tequila is the easy entry point."
+    }
+  },
+  {
+    name: "Naked and Famous",
+    aliases: [],
+    style: "Modern Classic · Shaken",
+    category: "mezcal",
+    description: "Equal parts mezcal, Aperol, yellow Chartreuse, and lemon. A symmetrical masterpiece from Death & Co — bright, smoky, bittersweet.",
+    requires: ["mezcal", "aperol", "yellow_chartreuse"],
+    ingredients: [
+      { qty: "¾ oz", name: "Mezcal" },
+      { qty: "¾ oz", name: "Aperol" },
+      { qty: "¾ oz", name: "L'Excuse Herbal (amber style)", note: "our yellow Chartreuse alternative" },
+      { qty: "¾ oz", name: "Fresh lemon juice" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Mezcal + Aperol + L'Excuse (amber style)",
+      "Add modifier: NAKED AND FAMOUS",
+      "Note to bartender: L'Excuse amber style stands in for yellow Chartreuse"
+    ]
+  },
+  {
+    name: "Bamboo",
+    aliases: ["bamboo cocktail"],
+    style: "Classic Cocktail · Stirred",
+    category: "classic",
+    description: "Dry and sweet vermouth, sherry-style, with bitters. The Bamboo is low-ABV and almost infinitely refreshing — a bartender's handshake cocktail.",
+    requires: ["dry_vermouth", "sweet_vermouth", "orange_bitters"],
+    ingredients: [
+      { qty: "1½ oz", name: "Dry vermouth" },
+      { qty: "1½ oz", name: "Sweet vermouth", note: "or bianco vermouth" },
+      { qty: "2 dashes", name: "Orange bitters" },
+      { qty: "1 dash", name: "Angostura bitters" }
+    ],
+    method: "Stir",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Add modifier: BAMBOO (low ABV)",
+      "Great rec for guests who want something light"
+    ],
+    upsell: {
+      well: "Dry Vermouth + Sweet Vermouth",
+      call: "No spirit upgrade — the recommendation IS the upsell",
+      why: "The Bamboo is all vermouth — nothing to upgrade. The sell here is the suggestion itself: 'It's very low ABV, complex, and delicious — a bartender's handshake drink.' Guests who trust your recommendation and try it are the ones who come back for it."
+    }
+  },
+
+  {
+    name: "Spirit + Coca-Cola / Diet Coke",
+    aliases: ["rum and coke", "cuba libre", "whiskey coke", "vodka coke", "diet coke", "coca cola", "cola highball"],
+    style: "Simple Highball · Built",
+    category: "classic",
+    description: "A quick server lookup for Coke and Diet Coke builds. We can use Coca-Cola or Diet Coke as a mixer with rum, whiskey, vodka, Fernet, or tequila when a guest asks for a straightforward highball.",
+    requires: ["coke", "diet_coke"],
+    ingredients: [
+      { qty: "1½-2 oz", name: "Guest's chosen spirit", note: "rum, whiskey, vodka, tequila, or Fernet" },
+      { qty: "4 oz", name: "Coca-Cola or Diet Coke" },
+      { qty: "½ oz", name: "Fresh lime juice", note: "optional; use for Cuba Libre" }
+    ],
+    method: "Build over ice",
+    glass: "Highball or rocks glass, ice",
+    garnish: "Lime wedge",
+    ring_in: [
+      "Ring selected spirit",
+      "Add mixer: Coca-Cola or Diet Coke",
+      "For Cuba Libre: select rum and note lime"
+    ],
+    upsell: {
+      well: "Well spirit + Coke/Diet Coke",
+      call: "Named call spirit from the spirit list",
+      why: "This is a simple highball, so the guest's preferred bottle matters. Use the spirit list for the exact bottle and price, then make sure the Coke vs Diet Coke choice is clear in the notes."
+    }
+  },
+  {
+    name: "Fernet and Coke",
+    aliases: ["fernandito", "fernet cola", "fernet and diet coke", "fernet diet"],
+    style: "Simple Cocktail · Built",
+    category: "amaro",
+    description: "Argentina's most beloved drink: Fernet-Branca over ice, topped with Coke. Herbal, bitter, and weirdly perfect. It grows on you fast.",
+    requires: ["fernet_branca", "coke"],
+    ingredients: [
+      { qty: "1½ oz", name: "Fernet-Branca" },
+      { qty: "4 oz", name: "Coca-Cola", note: "Diet Coke available on request" }
+    ],
+    method: "Build over ice",
+    glass: "Highball or rocks glass, ice",
+    garnish: "Lime wedge (optional)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Fernet-Branca",
+      "Add modifier: FERNET + COKE"
+    ],
+    upsell: {
+      well: "Fernet-Branca (only option)",
+      call: "Fernet-Branca — there is no upgrade, and that is the point",
+      why: "There is no upsell here. Fernet is Fernet. The move is telling guests this is Argentina's most beloved cocktail and watching their reaction on the first sip. Some will love it. All of them will remember it."
+    }
+  },
+  {
+    name: "Americano",
+    aliases: [],
+    style: "Aperitivo Classic · Built",
+    category: "aperitivo",
+    description: "The cocktail James Bond ordered before a Martini. Campari, sweet vermouth, and soda water — low ABV, bitter, and deeply civilized.",
+    requires: ["campari", "sweet_vermouth"],
+    ingredients: [
+      { qty: "1½ oz", name: "Campari" },
+      { qty: "1½ oz", name: "Sweet vermouth" },
+      { qty: "2 oz", name: "Soda water" }
+    ],
+    method: "Build over ice",
+    glass: "Rocks glass or highball, ice",
+    garnish: "Orange slice",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Add modifier: AMERICANO (low ABV)"
+    ],
+    upsell: {
+      well: "Campari + Sweet Vermouth",
+      call: "No spirit to upgrade — the upsell is the story",
+      why: "The Americano is what James Bond ordered before switching to Martinis in Casino Royale. That line alone closes the sale. Low ABV, bitter, and civilized — a great rec for guests who want something interesting but not strong."
+    }
+  },
+  {
+    name: "Jack Rose",
+    aliases: ["applejack sour"],
+    style: "Prohibition Classic · Shaken",
+    category: "brandy",
+    description: "Applejack (or apple brandy), lemon juice, and grenadine. Pink and tart — a pre-Prohibition classic with beautiful autumn flavors.",
+    requires: ["apple_brandy", "grenadine"],
+    canMake: false,
+    note: "Laird's is confirmed in the glossary, but grenadine is not listed in the current glossary or spirit list. Confirm before offering a Jack Rose.",
+    ingredients: [
+      { qty: "2 oz", name: "Laird's Straight Apple Brandy" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Grenadine", note: "not confirmed in current references" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Apple Brandy (Laird's)",
+      "Add modifier: JACK ROSE"
+    ],
+    upsell: {
+      well: "Laird's Straight Apple Brandy",
+      call: "Laird's Straight Apple Brandy — only option, and it is the right one",
+      why: "Laird's is America's oldest distillery, making apple brandy since 1698. Bottled in bond at 100 proof. The story is the upsell. Tell it with confidence and the drink sells itself."
+    }
+  },
+  {
+    name: "Café Correcto",
+    aliases: ["espresso amaro", "amaro coffee"],
+    style: "Digestif · Built",
+    category: "amaro",
+    description: "A shot of amaro alongside coffee — or, as a cocktail, amaro stirred with coffee liqueur over ice. Not a formal recipe, but endlessly satisfying.",
+    requires: ["fernet_branca", "coffee_liqueur"],
+    ingredients: [
+      { qty: "1 oz", name: "Fernet-Branca or Ramazzotti" },
+      { qty: "1 oz", name: "NDD Coffee Liqueur or Mr. Black" }
+    ],
+    method: "Build over ice, or serve neat",
+    glass: "Rocks glass or cordial",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Fernet + Coffee Liqueur",
+      "Add modifier: AMARO COFFEE"
+    ]
+  },
+  {
+    name: "Espresso Martini",
+    aliases: ["espresso cocktail", "coffee martini", "mr black martini"],
+    style: "Modern Classic · Shaken",
+    category: "vodka",
+    description: "Vodka, coffee liqueur, and espresso — shaken hard and strained for a crema-topped, caffeinated devastation. Invented by Dick Bradsell in London.",
+    requires: ["vodka", "coffee_liqueur"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka" },
+      { qty: "¾ oz", name: "Mr. Black Coffee Liqueur" },
+      { qty: "¾ oz", name: "NDD Coffee Liqueur" },
+      { qty: "1 oz", name: "Fresh espresso", note: "or cold brew concentrate — ask bar/kitchen" }
+    ],
+    method: "Shake hard with ice — the crema comes from the shake",
+    glass: "Chilled coupe or martini glass",
+    garnish: "3 coffee beans",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka + Coffee Liqueur",
+      "Add modifier: ESPRESSO MARTINI",
+      "Coordinate espresso with bar — confirm hot espresso is available"
+    ],
+    upsell: {
+      well: "Lewis & Clark Vodka + Mr. Black",
+      call: "Grey Goose or Ketel One + Mr. Black",
+      why: "Mr. Black is already the premium coffee component — the vodka is where the upsell lives. Grey Goose is the aspirational name-brand choice. Ketel One has a slight creaminess that pairs beautifully with cold brew. Either makes a noticeably better drink."
+    }
+  },
+  {
+    name: "Black Russian / Oat Milk White Russian",
+    aliases: ["black russian", "white russian", "the dude"],
+    style: "Classic Cocktail · Built",
+    category: "vodka",
+    description: "Vodka and coffee liqueur over ice. Add oat milk for our dairy-free White Russian-style build — The Dude abides. Simple, strong, and delicious.",
+    requires: ["vodka", "coffee_liqueur"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka" },
+      { qty: "¾ oz", name: "NDD Coffee Liqueur or Mr. Black" },
+      { qty: "1 oz", name: "Oat milk (WHITE RUSSIAN-STYLE ONLY)", note: "we carry oat milk only, no dairy cream" }
+    ],
+    method: "Build over ice (White Russian-style: float oat milk over the back of a spoon)",
+    glass: "Rocks glass, ice",
+    garnish: "None",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: BLACK RUSSIAN or WHITE RUSSIAN",
+      "White Russian-style: use oat milk only; no dairy cream on the bar"
+    ],
+    upsell: {
+      well: "Lewis & Clark Vodka",
+      call: "Ketel One or Grey Goose",
+      why: "The White Russian is The Dude's drink — guests who order it are often in a nostalgic headspace. Ketel One elevates it subtly and cleanly. Grey Goose is the luxury version. Always clarify that our White Russian-style build uses oat milk rather than dairy cream."
+    }
+  },
+  {
+    name: "Harvey Wallbanger",
+    aliases: ["wallbanger"],
+    style: "Classic Cocktail · Built",
+    category: "vodka",
+    description: "Vodka, orange juice, and Galliano floated on top. A '70s classic — we don't carry Galliano but we have Licor 43 which gives a similar vanilla-herbal character.",
+    requires: ["vodka", "orange_juice", "licor_43"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka" },
+      { qty: "4 oz", name: "Orange juice" },
+      { qty: "½ oz", name: "Licor 43", note: "sub for Galliano — similar herbal-vanilla profile" }
+    ],
+    method: "Build vodka + OJ over ice, float Licor 43 on top",
+    glass: "Highball, ice",
+    garnish: "Orange slice",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka + Licor 43",
+      "Add modifier: HARVEY WALLBANGER (Licor 43 sub)"
+    ],
+    upsell: {
+      well: "Lewis & Clark Vodka",
+      call: "Ketel One",
+      why: "The Wallbanger is OJ-forward — the Licor 43 float does the heavy lifting on flavor. Ketel One is the right upgrade: clean enough to let the vanilla-herbal float shine without competing. A modest, easy upsell on a fun nostalgic order."
+    }
+  },
+  {
+    name: "Singapore Sling",
+    aliases: ["singapore sling"],
+    style: "Classic Cocktail · Shaken",
+    category: "gin",
+    description: "Gin, cherry liqueur, Bénédictine, pineapple juice, lime, Ferrand Dry Curaçao, and bitters. The famous Raffles Hotel recipe — tropical, tart, and complex.",
+    requires: ["gin", "benedictine", "pineapple_juice", "dry_curacao"],
+    ingredients: [
+      { qty: "1½ oz", name: "Gin" },
+      { qty: "½ oz", name: "Bénédictine" },
+      { qty: "½ oz", name: "Ferrand Dry Curaçao" },
+      { qty: "½ oz", name: "Combier Cassis", note: "sub for cherry brandy" },
+      { qty: "2 oz", name: "Pineapple juice" },
+      { qty: "½ oz", name: "Fresh lime juice" },
+      { qty: "1 dash", name: "Angostura bitters" }
+    ],
+    method: "Shake, strain over ice",
+    glass: "Collins glass or highball, ice",
+    garnish: "Pineapple wedge, Amarena cherry, orange slice",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + Bénédictine + Ferrand Dry Curaçao",
+      "Add modifier: SINGAPORE SLING"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "Tanqueray Ten or The Botanist",
+      why: "The Singapore Sling has five modifiers plus gin — it can get busy fast. Tanqueray Ten's citrus distillation keeps everything bright and clean. The Botanist brings herbal precision that prevents the drink from tasting muddy. Worth the conversation."
+    }
+  },
+  {
+    name: "Bee Sting",
+    aliases: ["bee sting cocktail"],
+    style: "Modern Cocktail · Shaken",
+    category: "tequila",
+    description: "Tequila, honey syrup, lemon, and Ancho Reyes. Sweet heat with tequila backbone — very much in the spirit of EEM.",
+    requires: ["tequila_blanco", "ancho_reyes"],
+    ingredients: [
+      { qty: "1½ oz", name: "Tequila blanco" },
+      { qty: "½ oz", name: "Ancho Reyes" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Honey syrup" }
+    ],
+    method: "Shake",
+    glass: "Coupe or rocks glass",
+    garnish: "Lemon peel",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila + Ancho Reyes",
+      "Add modifier: BEE STING"
+    ],
+    upsell: {
+      well: "Espolon Blanco",
+      call: "Acre Largo Blanco or Volcan Blanco",
+      why: "Arette is a classic Jalisco blanco with bright agave character that works beautifully with honey and Ancho Reyes. A cleaner more expressive tequila makes a noticeably better Bee Sting — the heat amplifies whatever is in the base spirit."
+    }
+  },
+  {
+    name: "Kir Royale",
+    aliases: ["kir", "kir royale"],
+    style: "Classic Aperitivo · Built",
+    category: "sparkling",
+    description: "A splash of Cassis topped with prosecco. French, elegant, and barely a drink. Perfect for guests who want something light and festive.",
+    requires: ["combier_cassis", "prosecco"],
+    ingredients: [
+      { qty: "½ oz", name: "Combier Cassis" },
+      { qty: "4 oz", name: "Prosecco" }
+    ],
+    method: "Add cassis to flute, top with prosecco",
+    glass: "Champagne flute",
+    garnish: "None (or lemon twist)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Add modifier: KIR ROYALE",
+      "Note: Prosecco + Cassis"
+    ],
+    upsell: {
+      well: "Prosecco + Combier Cassis",
+      call: "No upgrade needed — this is the spec",
+      why: "The Kir Royale is elegant by nature. The upsell is the description: a French aperitif, a splash of black currant, topped with sparkling wine. Guests who want something festive and light will love being steered toward one."
+    }
+  },
+  {
+    name: "Mimosa",
+    aliases: ["mimosa cocktail", "bellini"],
+    style: "Brunch Classic · Built",
+    category: "sparkling",
+    description: "Prosecco and OJ (or for a Bellini, prosecco and fruit nectar). Light, festive, and works at any hour.",
+    requires: ["prosecco", "orange_juice"],
+    ingredients: [
+      { qty: "3 oz", name: "Prosecco" },
+      { qty: "3 oz", name: "Orange juice", note: "or mango nectar for a Mango Bellini" }
+    ],
+    method: "Build gently, pour OJ first",
+    glass: "Flute or wine glass",
+    garnish: "Orange slice",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Add modifier: MIMOSA",
+      "Variation: BELLINI with mango or guava nectar instead of OJ"
+    ],
+    upsell: {
+      well: "Prosecco + OJ",
+      call: "Mango Nectar Bellini — a natural same-price conversation upgrade",
+      why: "The Bellini variation with our mango nectar is a genuine upgrade at the same price. Mention it. Guests ordering a Mimosa often do not know they can get a mango Bellini — and when offered, most of them take it."
+    }
+  },
+  {
+    name: "Rusty Nail",
+    aliases: ["rusty nail cocktail"],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "Scotch and Drambuie. Unfortunately, we don't carry Drambuie in house.",
+    requires: ["scotch", "drambuie"],
+    canMake: false,
+    note: "We don't carry Drambuie. Cannot make a traditional Rusty Nail.",
+    ingredients: [
+      { qty: "1½ oz", name: "Scotch" },
+      { qty: "¾ oz", name: "Drambuie", note: "NOT IN HOUSE" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass, ice",
+    garnish: "Lemon twist",
+    ring_in: ["We cannot make this — no Drambuie in house. We can offer a Godfather (Scotch + Amaretto) instead."]
+  },
+  {
+    name: "Irish Coffee",
+    aliases: ["hot coffee cocktail"],
+    style: "Hot Cocktail · Built",
+    category: "whiskey",
+    description: "Hot coffee, Irish whiskey, brown sugar, and traditionally whipped cream. A warming classic — best we can do at EEM depends on cream availability.",
+    requires: ["irish_whiskey"],
+    ingredients: [
+      { qty: "1½ oz", name: "Jameson Irish Whiskey" },
+      { qty: "5 oz", name: "Hot coffee" },
+      { qty: "1 tsp", name: "Brown sugar" },
+      { qty: "1 oz", name: "Oat milk", note: "bar carries oat milk only; classic whipped cream may not be available" }
+    ],
+    method: "Warm the glass, add sugar and whiskey, pour coffee, float oat milk",
+    glass: "Irish coffee mug or heatproof glass",
+    garnish: "Grated nutmeg (if available)",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Jameson",
+      "Add modifier: IRISH COFFEE",
+      "Confirm guest is okay with oat milk instead of dairy cream"
+    ],
+    upsell: {
+      well: "Jameson Irish Whiskey",
+      call: "Jameson",
+      why: "Jameson is already the right bottle — it is the standard and it works. Jameson is the listed Irish whiskey, and it is the standard for this build. The accuracy move is to confirm the cream or oat milk situation before promising the classic presentation."
+    }
+  },
+  {
+    name: "Bee's Knees (Gin)",
+    aliases: ["bees knees gin"],
+    style: "Prohibition Classic · Shaken",
+    category: "gin",
+    description: "Gin, honey syrup, and fresh lemon. A Prohibition-era classic.",
+    requires: ["gin"],
+    hidden: true // duplicate of above
+  },
+  {
+    name: "Cynar Spritz",
+    aliases: ["cynar cocktail", "artichoke spritz"],
+    style: "Modern Aperitivo · Built",
+    category: "aperitivo",
+    description: "Cynar, prosecco, and soda water. Earthy, bitter, and dangerously sippable. A bartender's choice for guests who think they hate bittersweet drinks — until they try this.",
+    requires: ["cynar", "prosecco"],
+    ingredients: [
+      { qty: "1½ oz", name: "Cynar" },
+      { qty: "3 oz", name: "Prosecco" },
+      { qty: "1 oz", name: "Soda water" }
+    ],
+    method: "Build gently",
+    glass: "Wine glass or highball, ice",
+    garnish: "Orange slice",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Cynar",
+      "Add modifier: CYNAR SPRITZ"
+    ],
+    upsell: {
+      well: "Cynar + Prosecco",
+      call: "No spirit upgrade — Cynar is the whole build",
+      why: "The Cynar Spritz sells through the story: artichoke-based aperitivo from Italy, bitter and refreshing. This is a gateway amaro drink. Describe it before guests ask — most will be curious enough to try it."
+    }
+  },
+  {
+    name: "Bijou",
+    aliases: [],
+    style: "Classic Cocktail · Stirred",
+    category: "gin",
+    description: "Gin, sweet vermouth, and Strega. The Bijou is a pre-Prohibition classic named for the three gems — gin (diamond), vermouth (ruby), and Chartreuse/Strega (emerald).",
+    requires: ["gin", "sweet_vermouth", "strega"],
+    ingredients: [
+      { qty: "1 oz", name: "Gin" },
+      { qty: "1 oz", name: "Sweet vermouth" },
+      { qty: "1 oz", name: "Strega" }
+    ],
+    method: "Stir",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + Strega + Sweet Vermouth",
+      "Add modifier: BIJOU"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "The Botanist or Hendrick's",
+      why: "The Bijou has three equal components — gin, vermouth, and Strega. The Botanist's complex botanicals integrate beautifully with Strega's herb-saffron profile. A cocktail-literate order deserves a quality gin recommendation delivered with confidence."
+    }
+  },
+  {
+    name: "Bees Knees with Honey Ginger",
+    aliases: [],
+    style: "House Riff · Shaken",
+    category: "gin",
+    description: "A Bee's Knees elevated with NDD Ginger Liqueur — honey, lemon, gin, and a ginger warmth on the finish.",
+    requires: ["gin", "ginger_liqueur"],
+    ingredients: [
+      { qty: "1½ oz", name: "Gin" },
+      { qty: "½ oz", name: "NDD Ginger Liqueur" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "½ oz", name: "Honey syrup" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + Ginger Liqueur",
+      "Add modifier: GINGER BEE'S KNEES"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "Hendrick's or Aria Portland Dry",
+      why: "The NDD Ginger Liqueur and honey syrup are doing expressive work — a floral gin like Hendrick's harmonizes beautifully rather than competing. Aria is our local Portland gin and a natural talking point for guests who appreciate local craft."
+    }
+  },
+  {
+    name: "St-Germain Cocktail",
+    aliases: ["elderflower cocktail", "st germain spritz"],
+    style: "Aperitivo · Built",
+    category: "gin",
+    description: "St-Germain elderflower, gin, and soda — the simplest and most elegant use of this bottle. Light, floral, and perfect for anyone who asks 'what's good here?'",
+    requires: ["st_germain", "gin"],
+    ingredients: [
+      { qty: "1½ oz", name: "Gin or Vodka" },
+      { qty: "¾ oz", name: "St-Germain elderflower" },
+      { qty: "½ oz", name: "Fresh lemon juice" },
+      { qty: "2 oz", name: "Soda water" }
+    ],
+    method: "Build over ice",
+    glass: "Wine glass or highball, ice",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + St-Germain",
+      "Add modifier: ELDERFLOWER SPRITZ"
+    ],
+    upsell: {
+      well: "Beefeater (or Lewis & Clark Vodka)",
+      call: "Hendrick's (gin) or Ketel One (vodka)",
+      why: "Always ask: gin or vodka? Hendrick's cucumber-floral profile pairs almost magically with St-Germain elderflower — it's one of those combinations that tastes like it was designed together. For vodka drinkers, Ketel One stays clean and lets the elderflower lead."
+    }
+  },
+  {
+    name: "Vieux Carré",
+    aliases: ["vieux carre", "new orleans cocktail"],
+    style: "Classic Cocktail · Stirred",
+    category: "whiskey",
+    description: "Rye, cognac, sweet vermouth, Bénédictine, and bitters. Created at the Hotel Monteleone in New Orleans — one of the great stirred cocktails.",
+    requires: ["rye", "cognac", "sweet_vermouth", "benedictine"],
+    ingredients: [
+      { qty: "¾ oz", name: "Rye whiskey" },
+      { qty: "¾ oz", name: "Cognac (Hennessy VS)" },
+      { qty: "¾ oz", name: "Sweet vermouth" },
+      { qty: "1 bar spoon", name: "Bénédictine" },
+      { qty: "1 dash", name: "Angostura bitters" },
+      { qty: "1 dash", name: "Peychaud's bitters" }
+    ],
+    method: "Stir",
+    glass: "Rocks glass, ice",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Rye + Cognac + Benedictine",
+      "Add modifier: VIEUX CARRÉ"
+    ],
+    upsell: {
+      well: "Sazerac Rye + Hennessy VS",
+      call: "Rittenhouse Rye + Cognac Park VSOP",
+      why: "The Vieux Carre is a split-base cocktail — both spirits contribute equally. Upgrading both to Rittenhouse and Cognac Park is the full story: a more structured rye and a more refined cognac make a noticeably superior drink. A great order for serious cocktail guests."
+    }
+  },
+  {
+    name: "Hanky Panky",
+    aliases: [],
+    style: "Classic Cocktail · Stirred",
+    category: "gin",
+    description: "Gin, sweet vermouth, and Fernet-Branca — invented by Ada Coleman at the Savoy bar. Herbal, bitter, and wonderfully strange.",
+    requires: ["gin", "sweet_vermouth", "fernet_branca"],
+    ingredients: [
+      { qty: "1½ oz", name: "Gin" },
+      { qty: "1½ oz", name: "Sweet vermouth" },
+      { qty: "1 bar spoon", name: "Fernet-Branca" }
+    ],
+    method: "Stir",
+    glass: "Coupe, chilled",
+    garnish: "Orange twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Gin + Fernet-Branca",
+      "Add modifier: HANKY PANKY"
+    ],
+    upsell: {
+      well: "Beefeater",
+      call: "Hendrick's or Tanqueray Ten",
+      why: "The Hanky Panky is gin-forward — Fernet plays a supporting role. Hendrick's floral character softens the Fernet's intensity into something almost elegant. Tanqueray Ten is the precision option. Either turns a curious order into a genuinely impressive drink."
+    }
+  },
+  {
+    name: "Midori Sour",
+    aliases: ["midori cocktail", "melon sour", "japanese sour"],
+    style: "Classic Cocktail · Shaken",
+    category: "vodka",
+    description: "Midori melon liqueur, vodka, and lemon juice — bright green, sweet-tart, and completely unapologetic about being fun. A crowd pleaser that orders well.",
+    requires: ["midori", "vodka"],
+    ingredients: [
+      { qty: "1 oz", name: "Midori" },
+      { qty: "1 oz", name: "Vodka" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "¼ oz", name: "Simple syrup" }
+    ],
+    method: "Shake",
+    glass: "Coupe or rocks glass",
+    garnish: "Lemon wheel, Amarena cherry",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka + Midori",
+      "Add modifier: MIDORI SOUR"
+    ],
+    upsell: {
+      well: "Lewis & Clark Vodka",
+      call: "Ketel One",
+      why: "Midori is doing most of the flavor work — the vodka just needs to be clean. Ketel One is the right upgrade: neutral enough to let the melon shine, with a quality you can actually taste. An easy sell for guests already excited about the Midori."
+    }
+  },
+  {
+    name: "Japanese Slipper",
+    aliases: ["slipper cocktail"],
+    style: "Classic Cocktail · Shaken",
+    category: "vodka",
+    description: "Midori, Grand Marnier, and lemon juice. Equal parts — bright, melon-forward, and deceptively easy to drink.",
+    requires: ["midori", "grand_marnier"],
+    ingredients: [
+      { qty: "1 oz", name: "Midori" },
+      { qty: "1 oz", name: "Grand Marnier" },
+      { qty: "1 oz", name: "Fresh lemon juice" }
+    ],
+    method: "Shake",
+    glass: "Coupe, chilled",
+    garnish: "Lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Midori + Grand Marnier",
+      "Add modifier: JAPANESE SLIPPER"
+    ],
+    upsell: {
+      well: "Midori + Ferrand Dry Curacao",
+      call: "Midori + Grand Marnier",
+      why: "Grand Marnier in place of the well Curacao adds cognac depth that makes the Japanese Slipper taste more grown-up. A small upgrade in price, a real upgrade in flavor — good for guests who want something fruit-forward but more refined."
+    }
+  },
+  {
+    name: "Cadillac Margarita",
+    aliases: ["cadillac marg", "grand marnier margarita", "top shelf margarita"],
+    style: "Premium Classic · Shaken",
+    category: "tequila",
+    description: "The Margarita's upscale cousin — reposado tequila with Grand Marnier in place of the well Curaçao. Richer, more complex, and unmistakably premium. This is the upsell when a guest wants the best version of the drink.",
+    requires: ["tequila_reposado", "grand_marnier"],
+    ingredients: [
+      { qty: "2 oz", name: "Tequila reposado", note: "Siete Leguas or Arette recommended" },
+      { qty: "¾ oz", name: "Grand Marnier", note: "the Cadillac upgrade — replaces well Ferrand Curaçao" },
+      { qty: "¾ oz", name: "Fresh lime juice" }
+    ],
+    method: "Shake",
+    glass: "Rocks glass, large ice — or coupe if guest prefers up",
+    garnish: "Lime wheel + guest's choice of rim: salt / Tajín / sugar / none",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Tequila Reposado (top shelf)",
+      "Add modifier: CADILLAC MARGARITA",
+      "Note: GRAND MARNIER — not well Curaçao",
+      "Note rim choice in order notes",
+      "This is a premium build — ring accordingly"
+    ],
+    upsell: {
+      well: "Reposado Tequila + Grand Marnier (this IS the upgrade build)",
+      call: "Siete Leguas Reposado or Arette Reposado + Grand Marnier",
+      why: "The Cadillac is already the upsell from a standard Margarita. If a guest is ordering one, the next move is a premium reposado. Siete Leguas is the prestige rec. Arette is the accessible step up. Either keeps the momentum of a guest who is already spending."
+    }
+  },
+  {
+    name: "Lemon Drop",
+    aliases: ["lemon drop martini", "lemon drop shot"],
+    style: "Classic Cocktail · Shaken",
+    category: "vodka",
+    description: "Vodka, Ferrand Dry Curaçao, and fresh lemon — shaken bright and served in a sugar-rimmed coupe. Citrusy, clean, and crowd-pleasing. The sugar rim is non-negotiable: it balances the lemon tartness on every sip.",
+    requires: ["vodka", "dry_curacao", "sugar_rim"],
+    ingredients: [
+      { qty: "1½ oz", name: "Vodka", note: "Ketel One or Grey Goose recommended" },
+      { qty: "½ oz", name: "Ferrand Dry Curaçao" },
+      { qty: "¾ oz", name: "Fresh lemon juice" },
+      { qty: "¼ oz", name: "Simple syrup" }
+    ],
+    method: "Shake hard with ice, double strain into chilled coupe",
+    glass: "Sugar-rimmed coupe, chilled",
+    garnish: "Sugar rim (required) + lemon twist",
+    ring_in: [
+      "Ring as COCKTAIL",
+      "Select Vodka",
+      "Add modifier: LEMON DROP",
+      "Note: SUGAR RIM — always on a Lemon Drop",
+      "Served up — no ice in the glass"
+    ],
+    upsell: {
+      well: "Lewis & Clark Vodka",
+      call: "Ketel One or Grey Goose",
+      why: "The Lemon Drop is tart and clean — the vodka is very much on display here. Ketel One rounds the lemon nicely. Grey Goose is the name-brand luxury choice. Both are easy upsells: 'Can I make that with Ketel One or Grey Goose?' is a completely natural question on this order."
+    }
+  },
+  {
+    name: "Jarritos Highball / Soda Mixer",
+    aliases: ["jarritos", "jarritos grapefruit", "jarritos pineapple", "jarritos mandarin", "pineapple jarritos", "grapefruit jarritos", "mandarin jarritos", "tequila jarritos", "mezcal jarritos", "rum jarritos", "paloma jarritos"],
+    style: "Server Lookup · Mixer",
+    category: "lookup",
+    description: "Jarritos is confirmed as an available mixer in three flavors: pineapple, grapefruit, and mandarin. Use it for guest-call highballs, Paloma-style builds, tequila or mezcal sodas, rum highballs, or anytime a guest asks for a sweeter Mexican soda mixer.",
+    requires: ["jarritos_grapefruit", "jarritos_pineapple", "jarritos_mandarin"],
+    ingredients: [
+      { qty: "✓", name: "Jarritos Grapefruit", note: "Paloma-style builds; tequila, mezcal, vodka" },
+      { qty: "✓", name: "Jarritos Pineapple", note: "rum, tequila, mezcal, tropical highballs" },
+      { qty: "✓", name: "Jarritos Mandarin", note: "vodka, tequila, whiskey, citrusy highballs" }
+    ],
+    method: "Build over ice with guest's chosen spirit, or use as the soda component in a Paloma-style build",
+    glass: "Highball or rocks glass, ice",
+    garnish: "Lime wedge or citrus wheel",
+    ring_in: [
+      "Ring selected spirit",
+      "Add mixer: Jarritos Grapefruit / Pineapple / Mandarin",
+      "For Paloma-style builds, note Jarritos Grapefruit clearly",
+      "Confirm flavor before sending the ticket"
+    ]
+  },
+  {
+    name: "Coconut Water Mixer",
+    aliases: ["coconut water", "coconut highball", "coconut mixer", "rum coconut water", "tequila coconut water", "vodka coconut water"],
+    style: "Server Lookup · Mixer",
+    category: "lookup",
+    description: "Coconut water is confirmed as an available mixer. It is lighter and less sweet than coconut cream, so it works as a refreshing highball mixer rather than a creamy tropical ingredient.",
+    requires: ["coconut_water"],
+    ingredients: [
+      { qty: "✓", name: "Coconut water", note: "light, refreshing, not creamy" }
+    ],
+    method: "Build over ice with guest's chosen spirit; add lime if the build needs acidity",
+    glass: "Highball or rocks glass, ice",
+    garnish: "Lime wedge",
+    ring_in: [
+      "Ring selected spirit",
+      "Add mixer: coconut water",
+      "Do not confuse with coconut cream — we still do not have coconut cream confirmed"
+    ]
+  },
+  {
+    name: "Fresh Citrus & House Syrups",
+    aliases: ["lemon juice", "lime juice", "simple syrup", "agave syrup", "honey syrup", "ginger syrup", "tonka", "tonka bean syrup", "sweetener"],
+    style: "Server Lookup · Mixers & Modifiers",
+    category: "lookup",
+    description: "Quick reference for the fresh citrus and sweeteners confirmed in the glossary: fresh lemon, fresh lime, simple, agave, honey, ginger syrup, and tonka bean syrup.",
+    requires: ["fresh_lemon_juice", "fresh_lime_juice", "simple_syrup", "agave_syrup", "honey_syrup", "ginger_syrup", "tonka_bean_syrup"],
+    ingredients: [
+      { qty: "✓", name: "Fresh lemon juice", note: "sours, Sidecar, French 75, Bee's Knees" },
+      { qty: "✓", name: "Fresh lime juice", note: "Margarita, Daiquiri, Gimlet, Mule" },
+      { qty: "✓", name: "Simple syrup", note: "neutral balance and texture" },
+      { qty: "✓", name: "Agave / honey / ginger / tonka syrups", note: "use where flavor should matter" }
+    ],
+    method: "Use as modifiers — confirm exact house spec with bartender",
+    glass: "N/A",
+    garnish: "N/A",
+    ring_in: [
+      "Use this as a server reference, not a standalone drink",
+      "Agave = tequila/mezcal friendly",
+      "Honey = lemon, gin, whiskey, Scotch",
+      "Ginger syrup = ginger flavor without bubbles",
+      "Tonka = vanilla/almond/spice aroma; disclose clearly for nut-sensitive guests"
+    ]
+  },
+  {
+    name: "Fresh Thai Basil",
+    aliases: ["thai basil", "basil", "fresh basil", "herb garnish", "aromatic garnish"],
+    style: "Server Lookup · Garnish & Aromatic",
+    category: "lookup",
+    description: "Fresh Thai basil is confirmed in the glossary. It is peppery, savory, and lightly anise-like — more assertive than sweet basil and a natural fit with Thai-inspired citrus, agave, rum, and tropical builds.",
+    requires: ["fresh_thai_basil"],
+    ingredients: [
+      { qty: "✓", name: "Fresh Thai basil", note: "slap or gently press; do not aggressively muddle" }
+    ],
+    method: "Use as aromatic garnish or modifier",
+    glass: "N/A",
+    garnish: "Fresh Thai basil",
+    ring_in: [
+      "Use only where the bartender/house spec calls for Thai basil",
+      "Describe it as more aromatic, savory, and anise-like than regular basil",
+      "Avoid bruising it into bitterness"
+    ]
+  },
+];
+
+// ─────────────────────────────────────────────
+// CATEGORIES
+// ─────────────────────────────────────────────
+const CATEGORIES = [
+  { id: "all", label: "All Drinks" },
+  { id: "whiskey", label: "Whiskey" },
+  { id: "gin", label: "Gin" },
+  { id: "tequila", label: "Tequila / Mezcal" },
+  { id: "rum", label: "Rum" },
+  { id: "vodka", label: "Vodka" },
+  { id: "aperitivo", label: "Aperitivo" },
+  { id: "amaro", label: "Amaro" },
+  { id: "cognac", label: "Cognac / Brandy" },
+  { id: "sparkling", label: "Sparkling" },
+  { id: "classic", label: "Low ABV" },
+  { id: "lookup", label: "Server Lookup" },
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let activeCategory = "all";
+let searchQuery = "";
+
+function canMakeDrink(drink) {
+  if (drink.canMake === false) return false;
+  return drink.requires.every(r => SPIRITS[r]);
+}
+
+function matchesSearch(drink, query) {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  const searchable = [
+    drink.name,
+    ...(drink.aliases || []),
+    drink.style,
+    drink.description,
+    drink.category,
+    ...(drink.ingredients || []).map(i => i.name)
+  ].join(" ").toLowerCase();
+  return searchable.includes(q);
+}
+
+function matchesCategory(drink, cat) {
+  if (cat === "all") return true;
+  if (cat === "tequila") return drink.category === "tequila" || drink.category === "mezcal";
+  if (cat === "cognac") return drink.category === "cognac" || drink.category === "brandy";
+  return drink.category === cat;
+}
+
+// ─────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────
+function renderFilters() {
+  const row = document.getElementById("filterRow");
+  row.innerHTML = CATEGORIES.map(c => `
+    <button class="filter-pill ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>
+  `).join("");
+  row.querySelectorAll(".filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.cat;
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  renderFilters();
+  const visibleDrinks = DRINKS.filter(d => {
+    if (d.hidden) return false;
+    if (!matchesCategory(d, activeCategory)) return false;
+    if (!matchesSearch(d, searchQuery)) return false;
+    return true;
+  });
+
+  const makeable = visibleDrinks.filter(canMakeDrink);
+  const notMakeable = visibleDrinks.filter(d => !canMakeDrink(d));
+
+  const grid = document.getElementById("cardsGrid");
+  const empty = document.getElementById("emptyState");
+  const count = document.getElementById("resultsCount");
+  const meta = document.getElementById("searchMeta");
+
+  if (visibleDrinks.length === 0) {
+    grid.style.display = "none";
+    empty.style.display = "block";
+    count.textContent = "";
+    meta.textContent = searchQuery ? `No results for "${searchQuery}"` : "No drinks in this category";
+    return;
+  }
+
+  grid.style.display = "grid";
+  empty.style.display = "none";
+
+  const totalMakeable = makeable.length;
+  if (searchQuery) {
+    meta.textContent = `Results for "${searchQuery}"`;
+    count.textContent = `${totalMakeable} we can make · ${notMakeable.length} we can't`;
+  } else {
+    meta.textContent = "Tap a card to see full recipe & ring-in instructions";
+    count.textContent = `${totalMakeable} drinks we can make · ${notMakeable.length} we currently can't`;
+  }
+
+  const allVisible = [...makeable, ...notMakeable];
+  grid.innerHTML = allVisible.map(drink => {
+    const can = canMakeDrink(drink);
+    const catClass = drink.category.replace(/\//g, '').replace(/ /g, '-');
+    const ings = (drink.ingredients || []).slice(0, 4);
+    return `
+      <div class="drink-card ${can ? '' : 'cant-make'}" data-name="${drink.name}" style="${can ? '' : 'opacity:0.5'}">
+        <div class="card-top-bar" style="background:${can ? 'var(--red)' : '#888'}"></div>
+        <div class="card-body">
+          <div class="card-name">${drink.name}</div>
+          <div class="card-style">${drink.style}</div>
+          <div class="card-desc">${drink.description.length > 120 ? drink.description.slice(0, 120) + '…' : drink.description}</div>
+          <div class="card-ingredients">
+            ${ings.map(i => `<span class="ing-tag ${i.name.toLowerCase().includes('rum') || i.name.toLowerCase().includes('gin') || i.name.toLowerCase().includes('vodka') || i.name.toLowerCase().includes('whiskey') || i.name.toLowerCase().includes('tequila') || i.name.toLowerCase().includes('mezcal') || i.name.toLowerCase().includes('cognac') ? 'spirit' : ''}">${i.name}</span>`).join("")}
+            ${drink.ingredients && drink.ingredients.length > 4 ? `<span class="ing-tag">+${drink.ingredients.length - 4} more</span>` : ""}
+          </div>
+          <div class="card-footer">
+            <span class="card-category-pill ${catClass}">${can ? drink.category : "NOT AVAILABLE"}</span>
+            <span class="card-see-more">${can ? 'Recipe →' : 'See why →'}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".drink-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const drink = DRINKS.find(d => d.name === card.dataset.name);
+      if (drink) openModal(drink);
+    });
+  });
+}
+
+// ─────────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────────
+function openModal(drink) {
+  const can = canMakeDrink(drink);
+  document.getElementById("modalName").textContent = drink.name;
+  document.getElementById("modalStyle").textContent = drink.style;
+  document.getElementById("modalDesc").textContent = drink.description;
+
+  let body = "";
+
+  if (!can) {
+    body += `
+      <div style="background:#f5e0e0; border-radius:4px; padding:16px 18px; margin-bottom:16px; border-left:4px solid var(--red);">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:6px;font-weight:500;">⚠ Cannot Make Right Now</div>
+        <div style="font-size:14px;color:#8a2020;line-height:1.6;">${drink.note || "Missing an ingredient."}</div>
+      </div>
+    `;
+  }
+
+  if (drink.ingredients) {
+    body += `<div class="modal-section-head">Recipe</div>`;
+    body += `<table class="recipe-table">`;
+    drink.ingredients.forEach(ing => {
+      body += `<tr>
+        <td class="qty">${ing.qty}</td>
+        <td class="ing">${ing.name}</td>
+        <td class="ing-note">${ing.note || ""}</td>
+      </tr>`;
+    });
+    body += `</table>`;
+
+    if (drink.method) {
+      body += `<div class="modal-section-head">Method &amp; Glass</div>
+      <div class="method-row">
+        <div class="method-box">
+          <div class="method-label">Method</div>
+          <div class="method-value">${drink.method}</div>
+        </div>
+        <div class="method-box">
+          <div class="method-label">Glass</div>
+          <div class="method-value">${drink.glass}</div>
+        </div>
+      </div>`;
+    }
+
+    if (drink.garnish) {
+      body += `<div class="modal-section-head">Garnish</div>
+      <div class="garnish-line"><span class="garnish-icon">✦</span> ${drink.garnish}</div>`;
+    }
+  }
+
+  if (drink.upsell) {
+    body += `<div class="modal-section-head">Spirit Recommendation</div>
+    <div class="upsell-box">
+      <div class="upsell-row">
+        <div class="upsell-col">
+          <div class="upsell-label">Well</div>
+          <div class="upsell-spirit">${drink.upsell.well}</div>
+        </div>
+        <div class="upsell-arrow">→</div>
+        <div class="upsell-col">
+          <div class="upsell-label">Call Upgrade</div>
+          <div class="upsell-spirit upsell-upgrade">${drink.upsell.call}</div>
+        </div>
+      </div>
+      <div class="upsell-why">${drink.upsell.why}</div>
+    </div>`;
+  }
+
+  if (drink.ring_in && drink.ring_in.length) {
+    body += `<div class="modal-section-head">Ring-In Instructions</div>
+    <div class="ring-in-box">
+      <div class="ring-in-title">How to ring this in</div>
+      <ul class="ring-in-steps">
+        ${drink.ring_in.map((step, i) => `<li><span class="ring-step-num">${i + 1}.</span>${step}</li>`).join("")}
+      </ul>
+    </div>`;
+  }
+
+  if (drink.aliases && drink.aliases.length) {
+    body += `<div class="also-known">Also searched as: ${drink.aliases.join(", ")}</div>`;
+  }
+
+  document.getElementById("modalBody").innerHTML = body;
+  document.getElementById("modalOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("modalOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalOverlay").addEventListener("click", e => {
+  if (e.target === document.getElementById("modalOverlay")) closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+// ─────────────────────────────────────────────
+// SEARCH
+// ─────────────────────────────────────────────
+const input = document.getElementById("searchInput");
+input.addEventListener("input", () => {
+  searchQuery = input.value.trim();
+  renderAll();
+});
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>

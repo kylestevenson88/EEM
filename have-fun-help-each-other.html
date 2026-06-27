@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Have Fun Help Each Other — EEM Thai BBQ</title>
+<meta name="description" content="Have Fun Help Each Other cocktail — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @media print {
+    @page { margin: 0; size: letter portrait; }
+    body { background: #fff; padding: 0; display: block; }
+    .card { max-width: 100%; width: 100%; box-shadow: none; border-radius: 0; }
+    .top-section { min-height: 170px !important; margin: 0 28px !important; }
+    .photo-pane { min-height: 170px !important; }
+    .top-section svg { transform: scale(0.68); transform-origin: bottom center; }
+    .header { padding: 7px 28px 5px !important; }
+    .drink-name { font-size: 24px !important; }
+    .build-section { margin: 6px 28px 0 !important; padding: 7px 16px 8px !important; }
+    .fat-wash-section { margin: 6px 28px 0 !important; padding: 6px 14px !important; }
+    .fat-wash-text { font-size: 9.5px !important; line-height: 1.5 !important; }
+    .fat-wash-title { font-size: 11px !important; margin-bottom: 3px !important; }
+    .prep-section { margin: 6px 28px 0 !important; gap: 6px !important; }
+    .prep-card { padding: 6px 10px 8px !important; }
+    .prep-title { font-size: 11px !important; margin-bottom: 4px !important; padding-bottom: 4px !important; }
+    .prep-list { font-size: 9.5px !important; }
+    .prep-list li { padding-top: 2px !important; padding-bottom: 2px !important; }
+    .qr-section { margin: 6px 28px 10px !important; padding: 6px 14px !important; }
+    .qr-sq { width: 40px !important; height: 40px !important; }
+    .qr-copy { font-size: 9.5px !important; }
+    .info-pane { padding: 10px 14px !important; gap: 7px !important; }
+    .desc { font-size: 11px !important; line-height: 1.55 !important; }
+    .build-table td { padding: 3px 0 !important; }
+    .build-table .meas { font-size: 12px !important; }
+    .build-table { font-size: 10.5px !important; }
+    .sec-head { font-size: 12px !important; margin-bottom: 3px !important; }
+    .pill { font-size: 8.5px !important; padding: 2px 7px !important; }
+    .sub-note { font-size: 8.5px !important; }
+    .spacer { display: none !important; }
+    .digital-footer { padding: 6px !important; font-size: 9px !important; }
+    .bottom-accent { height: 2px !important; }
+    .bottom-bar { height: 4px !important; }
+    .top-bar { height: 4px !important; }
+    .accent-bar { height: 2px !important; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #eee3d4; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .build-section, .fat-wash-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 300px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #b8d8c0 0%, #6aab82 25%, #2e7a50 55%, #1a4a30 80%, #0d2818 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(30,80,50,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+  .p-olive { background: #eaedd8; color: #3a4a10; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Build */
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .build-table tr { border-bottom: 1px solid #f0e8d8; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 5px 0; vertical-align: top; }
+
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 62px;
+  }
+
+  .build-table .ing { color: #2a1a0a; }
+
+  .build-table .note-row td {
+    color: #b09070;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+
+  /* Fat Wash Callout */
+  .fat-wash-section {
+    margin: 12px 38px 0;
+    background: #f0f5ea;
+    border: 1px solid #c8dbb0;
+    border-radius: 12px;
+    padding: 13px 20px 14px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .fat-wash-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background: #2e7a50;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fat-wash-body { flex: 1; }
+
+  .fat-wash-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2e7a50;
+    margin-bottom: 4px;
+  }
+
+  .fat-wash-text {
+    font-size: 10.5px;
+    color: #3a4a2a;
+    line-height: 1.65;
+  }
+
+  /* Prep */
+  .prep-section {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prep-section-3 {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .prep-card.full-width {
+    grid-column: span 2;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 500;
+    font-size: 9.5px;
+    top: 5px;
+  }
+
+  .change-note {
+    color: #b09070;
+    font-style: italic;
+    font-size: 9.5px;
+  }
+
+  /* QR */
+  .qr-section {
+    margin: 12px 38px 20px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qr-sq {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10.5px; color: #5a4020; line-height: 1.6; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">Have Fun <em>Help Each Other</em></div>
+    <div class="glass-badge">Ice Cold Coupe</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Dirty Martini Riff</div>
+      <div class="photo-hint">Insert photo</div>
+      <!-- SVG coupe glass illustration -->
+      <svg width="130" height="272" viewBox="0 0 140 300">
+        <!-- Stem -->
+        <rect x="67" y="195" width="6" height="68" rx="3" fill="rgba(255,255,255,0.45)"/>
+        <!-- Base -->
+        <ellipse cx="70" cy="264" rx="28" ry="5" fill="rgba(255,255,255,0.3)"/>
+        <!-- Coupe bowl fill (liquid) -->
+        <path d="M18 70 Q18 175 70 188 Q122 175 122 70 Z" fill="#4aaa72" opacity="0.75"/>
+        <!-- Thai pickle spear hint -->
+        <rect x="86" y="48" width="4" height="130" rx="2" fill="#2d6e40" opacity="0.9"/>
+        <ellipse cx="88" cy="48" rx="6" ry="4" fill="#3aaa55" opacity="0.85"/>
+        <ellipse cx="88" cy="65" rx="4" ry="3" fill="#2d8040" opacity="0.6"/>
+        <ellipse cx="88" cy="82" rx="3.5" ry="2.5" fill="#2d8040" opacity="0.5"/>
+        <!-- Coupe outline -->
+        <path d="M18 70 Q18 175 70 188 Q122 175 122 70 Z" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+        <!-- Rim -->
+        <path d="M14 68 Q14 60 70 60 Q126 60 126 68" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+        <!-- Olive oil sheen on surface -->
+        <ellipse cx="52" cy="72" rx="12" ry="4" fill="rgba(200,230,160,0.35)" transform="rotate(-12,52,72)"/>
+        <ellipse cx="82" cy="76" rx="8" ry="3" fill="rgba(200,230,160,0.28)" transform="rotate(8,82,76)"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Our play on a dirty martini — silky olive oil-washed vodka gives a luxuriously smooth, rounded finish with none of the grease. Brightened by cucumber shrub and floral dry vermouth, then speared with a spicy Thai pickle for a sharp, funky kick."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-olive">Savory</span>
+          <span class="pill p-green">Cucumber</span>
+          <span class="pill p-blue">Dry &amp; Floral</span>
+          <span class="pill p-green">Herbal</span>
+          <span class="pill p-amber">Yuzu Citrus</span>
+          <span class="pill p-red">Spicy &amp; Funky</span>
+          <span class="pill p-olive">Silky &amp; Round</span>
+        </div>
+        <p class="sub-note">Great for: martini lovers · dirty-drink fans · anyone who thinks they don't like vodka</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Build Spec -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink</div>
+      <div class="sec-head" style="margin:0;">Method: Batch-Only · Double Strain Straight from Bottle · No Shake</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas">4 oz</td>
+        <td class="ing">Batch blend (see prep), straight from bottle</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— double strain directly into ice cold coupe —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400; padding-top:7px;">garnish</td>
+        <td class="ing">Thai pickle spear on a pick</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:11px; color:#3a2a1a; line-height:1.7;">
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Batch lives in the freezer — coupe must be ice cold before service.</li>
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span>No shaking, no dilution — the water in the batch accounts for this.</li>
+        <li style="padding:4px 0 4px 14px; position:relative;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Double strain straight from bottle through a fine mesh — keeps it crystal clear.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Fat Washing Callout -->
+  <div class="fat-wash-section">
+    <div class="fat-wash-icon">
+      <!-- Oil drop icon -->
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2 C12 2 5 10 5 15 a7 7 0 0 0 14 0 C19 10 12 2 12 2 Z" fill="rgba(255,255,255,0.85)"/>
+        <path d="M9 16 Q9 18 12 18" stroke="#2e7a50" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="fat-wash-body">
+      <div class="fat-wash-title">What is Fat Washing? — Staff Knowledge</div>
+      <p class="fat-wash-text">Fat washing is a technique that infuses a spirit with the flavor of a fat — in this case, extra virgin olive oil — then removes the fat itself, leaving behind only its rich, savory character. The spirit is combined with the fat and left to rest, allowing flavor compounds to bond with the alcohol. When frozen, the fat solidifies and is lifted away, leaving a silky-smooth, clean spirit with remarkable depth and texture. It's the secret behind the velvety mouthfeel in this drink — all the richness, none of the grease.</p>
+    </div>
+  </div>
+
+  <!-- Prep Row 1: Batch + Vodka -->
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Batch Blend</div>
+      <table class="build-table" style="margin-bottom:8px;">
+        <tr>
+          <td class="meas">1800 ml</td>
+          <td class="ing">EVOO fat-washed vodka</td>
+        </tr>
+        <tr>
+          <td class="meas">900 ml</td>
+          <td class="ing">Cucumber shrub <span style="color:#b09070;font-style:italic;font-size:9.5px;">(see separate prep card)</span></td>
+        </tr>
+        <tr>
+          <td class="meas">650 ml</td>
+          <td class="ing">Dolin Blanc dry vermouth</td>
+        </tr>
+        <tr>
+          <td class="meas">60 ml</td>
+          <td class="ing">Water</td>
+        </tr>
+      </table>
+      <ol class="prep-list">
+        <li data-n="1.">Combine all ingredients and stir until fully incorporated.</li>
+        <li data-n="2.">Bottle, label with date, and store in freezer.</li>
+      </ol>
+    </div>
+
+    <div class="prep-card">
+      <div class="prep-title">EVOO Fat-Washed Vodka</div>
+      <table class="build-table" style="margin-bottom:8px;">
+        <tr>
+          <td class="meas">(6) 1.75 L</td>
+          <td class="ing">Timberline Vodka</td>
+        </tr>
+        <tr>
+          <td class="meas">2 L</td>
+          <td class="ing">Extra Virgin Olive Oil</td>
+        </tr>
+      </table>
+      <ol class="prep-list">
+        <li data-n="1.">Combine vodka and olive oil in a large container. Label and store in dry storage for at least <strong>24 hours</strong>, agitating regularly to continue fat washing.</li>
+        <li data-n="2.">Split into smaller containers sized to fit the freezer. Freeze for <strong>24 hours</strong> until oil solidifies.</li>
+        <li data-n="3.">Remove from freezer. Lift and discard the frozen oil crown.</li>
+        <li data-n="4.">Strain vodka through a nut bag to remove all remaining frozen oil pieces.</li>
+        <li data-n="5.">Label and date the finished strained vodka. Store in dry storage.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="42" height="42" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Prep Video — Watch Before Your First Build</strong>
+      Scan to see the full prep walkthrough: fat washing the vodka, building the cucumber shrub, pickling the garnish, and batch assembly. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

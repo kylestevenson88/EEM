@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Japanese Whisky — EEM Thai BBQ Spirit Guide</title>
+<meta content="Japanese Whisky Spirit Guide — EEM Thai BBQ, Portland" name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 220px !important; }
+    .types-section { grid-template-columns: 1fr 1fr !important; }
+    .prep-section { grid-template-columns: 1fr !important; }
+    .header, .top-section, .types-section, .build-section, .prep-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 235px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #f3e6d8 0%, #d8c0a0 35%, #a8825c 70%, #5c4030 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 235px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.45);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(92,64,48,0.85);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* Good to Know - 2x2 */
+  .types-section {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 10px 18px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+  }
+
+  .types-section .sec-eyebrow { grid-column: span 2; }
+
+  .type-col .type-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 2px;
+  }
+
+  .type-col p {
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #5a4020;
+  }
+
+  /* Lineup table */
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+  }
+
+  .build-col-head {
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .lineup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .lineup-table th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b09070;
+    font-weight: 500;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #f0e8d8;
+  }
+
+  .lineup-table th.num, .lineup-table td.num { text-align: right; }
+
+  .lineup-table tr.row { border-bottom: 1px solid #f0e8d8; }
+  .lineup-table tr.row:last-child { border-bottom: none; }
+  .lineup-table td { padding: 9px 6px 9px 0; vertical-align: middle; }
+
+  .lineup-table .vname {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2a1a0a;
+  }
+
+  .lineup-table .vtag {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #f5dade;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .lineup-table .vbase {
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+  }
+
+  .lineup-table .vflavor {
+    color: #3a2a1a;
+    font-weight: 500;
+    font-size: 11.5px;
+  }
+
+  .lineup-table .vdetail {
+    display: block;
+    font-size: 9.5px;
+    color: #9a7a50;
+    font-style: italic;
+    margin-top: 2px;
+    max-width: 320px;
+  }
+
+  .lineup-table .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0374a;
+  }
+
+  /* Talking points */
+  .prep-section {
+    margin: 12px 38px 0;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+    columns: 2;
+    column-gap: 24px;
+  }
+
+  .prep-list li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+  }
+
+  .prep-list li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+  }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    html, body { width: 8.5in; height: 11in; margin: 0 !important; padding: 0 !important; background: #fdf8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { display: block !important; min-height: 11in !important; }
+    .card { width: 8.5in !important; max-width: none !important; min-height: 11in !important; height: 11in !important; box-shadow: none !important; border-radius: 0 !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="header">
+<div class="drink-name">Japanese <em>Whisky</em></div>
+<div class="glass-badge">Spirit Guide</div>
+</div>
+<div class="top-section">
+<div class="photo-pane">
+<div class="float-tag">Precision &amp; Balance</div>
+<div class="photo-hint">Cartoon</div>
+<!-- Cartoon Japanese whisky: bottle, cherry blossom branch, highball -->
+<svg height="195" viewbox="0 0 220 220" width="170">
+<!-- Cherry blossom branch -->
+<g fill="none" stroke="#8b5a3a" stroke-width="2.5">
+<path d="M30 190 Q45 150 70 130"></path>
+<path d="M190 190 Q175 150 150 130"></path>
+</g>
+<g fill="#f5b8c8">
+<circle cx="68" cy="128" r="7"></circle>
+<circle cx="80" cy="120" r="6"></circle>
+<circle cx="58" cy="118" r="6"></circle>
+<circle cx="152" cy="128" r="7"></circle>
+<circle cx="140" cy="120" r="6"></circle>
+<circle cx="162" cy="118" r="6"></circle>
+</g>
+<g fill="#e8a0b8">
+<circle cx="68" cy="128" r="2.5"></circle>
+<circle cx="80" cy="120" r="2"></circle>
+<circle cx="58" cy="118" r="2"></circle>
+<circle cx="152" cy="128" r="2.5"></circle>
+<circle cx="140" cy="120" r="2"></circle>
+<circle cx="162" cy="118" r="2"></circle>
+</g>
+<!-- Bottle -->
+<rect fill="#f5ece0" height="16" rx="3" width="20" x="80" y="22"></rect>
+<rect fill="#faf3e8" height="122" rx="10" stroke="#e0d0bc" stroke-width="2" width="40" x="70" y="38"></rect>
+<!-- Label -->
+<rect fill="#5c4030" height="40" rx="4" width="28" x="76" y="80"></rect>
+<text fill="#fdf8f0" font-family="Playfair Display, serif" font-size="11" font-weight="700" text-anchor="middle" x="90" y="97">EEM</text>
+<text fill="#fdf8f0" font-family="DM Sans, sans-serif" font-size="6" letter-spacing="1.5" text-anchor="middle" x="90" y="110">WHISKY</text>
+<!-- Bottle cap -->
+<rect fill="#c0374a" height="10" rx="2" width="16" x="82" y="14"></rect>
+<!-- Cartoon smiling face -->
+<circle cx="82" cy="60" fill="#2a1a0e" r="3"></circle>
+<circle cx="98" cy="60" fill="#2a1a0e" r="3"></circle>
+<path d="M82 68 Q90 76 98 68" fill="none" stroke="#2a1a0e" stroke-linecap="round" stroke-width="2"></path>
+<!-- Highball glass -->
+<rect fill="#faf3e8" height="60" rx="6" stroke="#e0d0bc" stroke-width="2" width="42" x="128" y="135"></rect>
+<rect fill="#bcd9f0" height="32" opacity="0.6" rx="4" width="36" x="131" y="160"></rect>
+<rect fill="#fff" height="14" opacity="0.7" rx="2" width="10" x="135" y="142"></rect>
+<rect fill="#fff" height="14" opacity="0.7" rx="2" width="10" x="150" y="148"></rect>
+<!-- Bubbles -->
+<circle cx="145" cy="175" fill="#fff" opacity="0.8" r="1.5"></circle>
+<circle cx="155" cy="180" fill="#fff" opacity="0.8" r="1.5"></circle>
+<circle cx="150" cy="168" fill="#fff" opacity="0.8" r="1.5"></circle>
+<!-- Sparkles -->
+<path d="M50 50 l4 -10 l4 10 l-4 10 z" fill="#fff" opacity="0.6"></path>
+<path d="M185 70 l5 -12 l5 12 l-5 12 z" fill="#fff" opacity="0.5"></path>
+</svg>
+</div>
+<div class="info-pane">
+<div>
+<div class="sec-eyebrow">For the Team</div>
+<p class="desc">Japanese whisky grew out of Scotch-style production, brought to Japan in the early 1900s, but it's developed its own identity — softer water, different climates, and a culture of meticulous blending have shaped a style known for balance, precision, and subtlety rather than big, bold flavors. It's less about one dominant note and more about how the parts work together.</p>
+</div>
+<div class="divider-h"></div>
+<div>
+<div class="sec-eyebrow">Flavor Profile</div>
+<div class="sec-head">What to listen for</div>
+<div class="pills">
+<span class="pill p-amber">Delicate</span>
+<span class="pill p-green">Floral</span>
+<span class="pill p-amber">Honey</span>
+<span class="pill p-red">Light Oak</span>
+<span class="pill p-green">Subtle Smoke</span>
+</div>
+<p class="sub-note">Great for: highball drinkers · guests who find Scotch "too much" · curious sippers</p>
+</div>
+</div>
+</div>
+<!-- Good to Know -->
+<div class="types-section">
+<div class="sec-eyebrow">Good to Know</div>
+<div class="type-col">
+<div class="type-name">"Blended" Means Something Different Here</div>
+<p>In Japan, blending is treated almost like an art form — master blenders combine many different whiskies (sometimes from a single distillery's various stills and casks) to hit a precise, consistent flavor profile.</p>
+</div>
+<div class="type-col">
+<div class="type-name">Coffey Still</div>
+<p>An older style of continuous still (named after its inventor, not the drink). It produces "grain whisky" — lighter and more delicate than pot-still whisky, but with its own distinct character.</p>
+</div>
+<div class="type-col">
+<div class="type-name">The Highball Culture</div>
+<p>In Japan, whisky + soda over ice is practically its own category — light, refreshing, and built to bring out a whisky's subtler notes rather than mask them.</p>
+</div>
+<div class="type-col">
+<div class="type-name">Rice Whisky</div>
+<p>Most whisky is made from malted barley or grain, but some Japanese producers make whisky from rice — giving it a softer, slightly sweeter, more delicate character.</p>
+</div>
+</div>
+<!-- Lineup -->
+<div class="build-section">
+<div class="build-col-head">
+<div class="sec-eyebrow" style="margin-bottom:2px;">Our Lineup</div>
+<div class="sec-head" style="margin:0;">Japanese Whisky, by the Glass</div>
+</div>
+<table class="lineup-table"><tr>
+<th style="width:50%;">Whisky</th>
+<th>Flavor Notes</th>
+<th class="num">Price</th>
+</tr><tr class="row"><td><span class="vname">Toki</span><span class="vtag">Suntory</span><br/><span class="vbase">Blended Whisky</span></td><td><span class="vflavor">Light, citrus, honey</span><span class="vdetail">A blend of grain, malt, and Chita single-grain whiskies — built especially for highballs.</span></td><td class="num price">$16</td></tr><tr class="row"><td><span class="vname">Fuk 3 Year</span><br/><span class="vbase">Single Grain Whisky</span></td><td><span class="vflavor">Light grain, vanilla, soft oak</span><span class="vdetail">An easy-drinking Japanese grain whisky; useful when guests want something gentle but still interesting.</span></td><td class="num price">$22</td></tr><tr class="row"><td><span class="vname">Ohishi</span><br/><span class="vbase">Rice Whisky</span></td><td><span class="vflavor">Soft, sweet, delicate</span><span class="vdetail">Made from rice instead of barley — smoother and slightly sweeter, with a lighter body.</span></td><td class="num price">$24</td></tr><tr class="row"><td><span class="vname">Nikka Coffey Grain</span><br/><span class="vbase">Grain Whisky · Coffey Still</span></td><td><span class="vflavor">Fruity, vanilla, creamy</span><span class="vdetail">Distilled on a vintage Coffey still — fruit-forward and rounder than typical grain whisky.</span></td><td class="num price">$28</td></tr><tr class="row"><td><span class="vname">Yamazaki 12 Year</span><span class="vtag">Reserve</span><br/><span class="vbase">Single Malt Whisky</span></td><td><span class="vflavor">Honey, orchard fruit, soft oak</span><span class="vdetail">A true special-occasion Japanese pour: elegant, layered, and best served neat or with a splash of water.</span></td><td class="num price">$91</td></tr></table>
+</div>
+<!-- Talking Points -->
+<div class="prep-section">
+<div class="prep-card">
+<div class="prep-title">Talking Points</div>
+<ul class="prep-list"><li>Toki is built for highballs - recommend it that way first</li><li>Fuk 3 Year and Ohishi are gentle, curious, easy-entry pours</li><li>Nikka Coffey Grain rewards sipping neat or with a splash of water</li><li>Yamazaki 12 is the premium Japanese pour - slow down and sell the story</li></ul>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="bottom-accent"></div>
+<div class="bottom-bar"></div>
+<div class="digital-footer">EEM Thai BBQ  ·  Portland, Oregon  ·  3808 N Williams Ave</div>
+</div>
+</body>
+</html>

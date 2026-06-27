@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EEM — Training Tools Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #D4622A;
+  --orange-light: #E8855A;
+  --orange-pale: #FFF4EC;
+  --dark: #2E2E2E;
+  --muted: #666666;
+  --border: #DDDDDD;
+  --bg: #FFFFFF;
+  --cream: #F9F9F9;
+  --purple: #6B3FA0;
+  --purple-bg: #F5F0FA;
+  --purple-border: #C9B0E0;
+  --shadow: 0 8px 28px rgba(0,0,0,0.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  background: #fff;
+  color: var(--dark);
+  font-family: 'DM Sans', Arial, sans-serif;
+  min-height: 100vh;
+  padding: 0 0 3rem;
+}
+body::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--orange);
+}
+.document {
+  max-width: 860px;
+  width: calc(100% - 2rem);
+  margin: 0 auto;
+}
+.header {
+  text-align: center;
+  padding: 2rem 1.25rem 1.3rem;
+  border-bottom: 3px solid var(--orange);
+  background: #fff;
+}
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+.header-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.3rem, 7vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--orange);
+  letter-spacing: 0;
+}
+.header-title em { color: var(--orange); font-style: italic; }
+.header-sub {
+  margin: 0.7rem auto 0;
+  max-width: 650px;
+  font-size: 0.86rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.hero-note {
+  margin: 1rem auto 1.2rem;
+  padding: 1.05rem 1.25rem;
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  color: #7A3010;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.content { padding: 1.35rem 0 0; }
+.system-map {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+}
+.map-step {
+  background: var(--cream);
+  padding: 0.82rem 0.55rem;
+  text-align: center;
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.map-step span {
+  display: block;
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.28rem;
+}
+.map-step strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--dark);
+  font-size: 1rem;
+  line-height: 1.05;
+}
+.map-step.final { background: var(--orange-pale); }
+.map-step.final strong { color: var(--orange); }
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.tool-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+.tool-card.featured {
+  border-left-color: var(--purple);
+  background: linear-gradient(180deg, #fff 0%, #fff 62%, var(--purple-bg) 100%);
+}
+.tool-body { padding: 0.92rem 1rem 0.98rem; }
+.tool-kicker {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.38rem;
+  font-weight: 600;
+}
+.tool-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 0.48rem;
+}
+.tool-card.featured .tool-name { color: var(--purple); }
+.tool-desc {
+  font-size: 0.78rem;
+  color: var(--dark);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+}
+.use-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  align-items: start;
+}
+.use-label {
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-weight: 600;
+}
+.tool-card.featured .use-label { color: var(--purple); }
+.use-text {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 400;
+}
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0 0 1.25rem;
+}
+.principle {
+  background: var(--cream);
+  padding: 0.95rem 1rem;
+}
+.principle span {
+  display: block;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.28rem;
+}
+.principle strong {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--orange);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+.principle p {
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: var(--dark);
+  font-weight: 300;
+}
+.close-card {
+  padding: 1.05rem 1.25rem;
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 1.3rem;
+}
+.close-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--orange);
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+}
+.close-card p {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #7A3010;
+  font-weight: 300;
+}
+.footer {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.04em;
+}
+.footer-note {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .system-map { grid-template-columns: repeat(2, 1fr); }
+  .tool-grid { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
+  .footer { flex-direction: column; text-align: center; }
+  .footer-note { text-align: center; }
+}
+@media print {
+  @page { size: letter portrait; margin: 0; }
+  body { padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .document { width: 100%; max-width: none; padding: 0.35in; }
+  .header { padding-top: 0.35in; }
+  .tool-grid { gap: 0.55rem; }
+  .tool-desc { font-size: 0.74rem; }
+  .use-text { font-size: 0.68rem; }
+}
+</style>
+</head>
+<body>
+  <main class="document">
+    <header class="header">
+      <div class="eyebrow">EEM Bar Education System</div>
+      <h1 class="header-title">How To Use <em>The Tools</em></h1>
+      <p class="header-sub">A quick guide to the training pieces that help staff move from learning the drinks, to understanding guest language, to making confident recommendations in service.</p>
+    </header>
+
+    <section class="content">
+      <div class="hero-note">
+        These tools are built to reduce friction at every point possible — for guests, servers, bartenders, and managers. Start with the drink in front of you, build the language around it, deepen the knowledge behind it, then use the searchable system when speed matters.
+      </div>
+
+      <div class="system-map" aria-label="EEM tool flow">
+        <div class="map-step"><span>01</span><strong>Cocktail Cards</strong></div>
+        <div class="map-step"><span>02</span><strong>Cocktail Compass</strong></div>
+        <div class="map-step"><span>03</span><strong>Spirit 101s</strong></div>
+        <div class="map-step"><span>04</span><strong>Spirit List</strong></div>
+        <div class="map-step"><span>05</span><strong>Glossary</strong></div>
+        <div class="map-step final"><span>06</span><strong>Cocktail Search</strong></div>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-body">
+            <div class="tool-kicker">Start Here</div>
+            <h2 class="tool-name">Cocktail Cards</h2>
+            <p class="tool-desc">The fastest way to learn what is in each drink, what flavors are involved, and how the cocktail should be described to a guest.</p>
+            <div class="use-row">
+              <div class="use-label">Use For</div>
+              <div class="use-text">Drink specs, flavor notes, guest-facing language, and building confidence with the menu.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-body">
+            <div class="tool-kicker">Translate The Guest</div>
+            <h2 class="tool-name">Cocktail Compass</h2>
+            <p class="tool-desc">A flavor map that turns guest terms into direction. Sweet, bitter, bright, boozy, tropical, savory, refreshing, familiar, adventurous — the compass helps point them toward the right drink.</p>
+            <div class="use-row">
+              <div class="use-label">Use For</div>
+              <div class="use-text">Turning vague preferences into strong recommendations without slowing down service.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-body">
+            <div class="tool-kicker">Build The Foundation</div>
+            <h2 class="tool-name">Spirit 101s</h2>
+            <p class="tool-desc">Short guides to each major spirit category: what it is, how it is made, how it usually tastes, and how it shows up in our inventory.</p>
+            <div class="use-row">
+              <div class="use-label">Use For</div>
+              <div class="use-text">Training new staff, understanding base spirits, and connecting bottle knowledge to cocktail recommendations.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-body">
+            <div class="tool-kicker">Know The Bottles</div>
+            <h2 class="tool-name">Spirit List</h2>
+            <p class="tool-desc">The inventory guide that lists the information guests most often ask for: spirit type, origin, production detail, price, and where each bottle fits.</p>
+            <div class="use-row">
+              <div class="use-label">Use For</div>
+              <div class="use-text">Answering bottle questions quickly and guiding guests toward the right pour.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-body">
+            <div class="tool-kicker">Go Deeper</div>
+            <h2 class="tool-name">Glossary</h2>
+            <p class="tool-desc">A field guide to everything we use behind the bar: spirits, liqueurs, modifiers, syrups, juices, mixers, garnishes, and ingredients that deserve more context.</p>
+            <div class="use-row">
+              <div class="use-label">Use For</div>
+              <div class="use-text">Ingredient education, allergy awareness, prep knowledge, and deeper staff development.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card featured">
+          <div class="tool-body">
+            <div class="tool-kicker">Service Mode</div>
+            <h2 class="tool-name">Cocktail Search</h2>
+            <p class="tool-desc">The searchable guide built from everything we carry and use in house. It connects drink specs, ingredients, flavor language, inventory, and guest preferences into one fast service tool.</p>
+            <div class="use-row">
+              <div class="use-label">Use For</div>
+              <div class="use-text">Finding the right cocktail quickly by spirit, flavor, ingredient, modifier, mixer, or guest request.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <span>Principle One</span>
+          <strong>Learn It</strong>
+          <p>Use the cards, 101s, spirit list, and glossary to understand what we serve and why it works.</p>
+        </div>
+        <div class="principle">
+          <span>Principle Two</span>
+          <strong>Translate It</strong>
+          <p>Use the compass to turn guest language into flavor direction and confident recommendations.</p>
+        </div>
+        <div class="principle">
+          <span>Principle Three</span>
+          <strong>Find It Fast</strong>
+          <p>Use cocktail search when service is moving and you need the answer right now.</p>
+        </div>
+      </div>
+
+      <div class="close-card">
+        <h2>The Goal</h2>
+        <p>Every piece of the system should make the next step easier. Better training creates better language. Better language creates better recommendations. Better recommendations create smoother service, stronger guest trust, and fewer moments where staff have to stop and guess.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="logo">EEM</div>
+      <div class="footer-note">Built for clarity, speed, confidence, and better service</div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EEM — Food Ingredient Glossary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #D4622A;
+  --orange-light: #E8855A;
+  --orange-pale: #FFF4EC;
+  --dark: #2E2E2E;
+  --muted: #666666;
+  --border: #DDDDDD;
+  --bg: #FFFFFF;
+  --cream: #F9F9F9;
+  --purple: #6B3FA0;
+  --purple-bg: #F5F0FA;
+  --purple-border: #C9B0E0;
+  --red: #C0392B;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: #fff;
+  color: var(--dark);
+  padding: 0;
+}
+
+.document {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cover,
+.glossary-page {
+  background: var(--bg);
+  overflow: hidden;
+  page-break-after: always;
+  border-bottom: 3px solid var(--orange);
+}
+
+.top-bar,
+.bottom-bar { display: none; }
+.accent-bar,
+.bottom-accent { height: 0; background: transparent; }
+
+.cover {
+  min-height: 10.9in;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover::before,
+.glossary-page::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--orange);
+}
+
+.cover-body {
+  padding: 2.5rem 2rem 2rem;
+  flex: 1;
+}
+
+.cover-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.cover-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--orange);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.cover-title em { font-style: italic; color: var(--orange); }
+.cover-subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.cover-divider { display: none; }
+.cover-description {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #7A3010;
+  font-weight: 300;
+}
+.category-source-grid {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.category-source-pill {
+  background: var(--cream);
+  padding: 0.8rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--dark);
+}
+.category-source-pill span {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.cover-footer-bar,
+.page-footer {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-footer-bar .logo,
+.page-header .logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.04em;
+}
+.cover-footer-bar .address,
+.page-footer span {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.page-header {
+  background: #fff;
+  border-bottom: 3px solid var(--orange);
+  padding: 1.35rem 2rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.page-header .doc-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+.page-content { padding: 1.5rem 2rem 1.75rem; }
+.category { margin-bottom: 1.75rem; }
+.category:last-child { margin-bottom: 0; }
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.category-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: var(--orange-pale) !important;
+  border: 1px solid var(--orange-light);
+}
+.category-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.category-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1.1;
+}
+.category-name em { font-style: italic; }
+.category-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+.ingredient-grid.single-col { grid-template-columns: 1fr; }
+.ingredient-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  padding: 0.85rem 1rem;
+}
+.ingredient-card.alert-border { border-left-color: var(--red); background: #fff; }
+.ingredient-card.note-border { border-left-color: var(--purple); background: var(--purple-bg); }
+.ing-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+.ing-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+}
+.ing-name em {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.ing-desc {
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--dark);
+  font-weight: 300;
+}
+.ing-found {
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+.ing-found strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--orange);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+.allergen-tags {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+.allergen-tag {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.35rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.tag-nut      { background: #fde8c8; color: #804010; }
+.tag-gluten   { background: var(--purple-bg); color: var(--purple); }
+.tag-dairy    { background: #e8f0ff; color: #1a3880; }
+.tag-egg      { background: #fffadf; color: #705c00; }
+.tag-alcohol  { background: #f4e8ff; color: #5a1080; }
+.tag-citrus   { background: #fff8e0; color: #806010; }
+.tag-sulfite  { background: #ffe8f4; color: #780050; }
+.tag-na       { background: #e8f8e8; color: #1a6020; }
+
+/* Make inline notes resemble the private event callout boxes */
+.category > p[style] {
+  font-size: 0.82rem !important;
+  color: var(--muted) !important;
+  line-height: 1.7 !important;
+  margin-bottom: 1rem !important;
+  font-weight: 300 !important;
+}
+div[style*="background:#1a1209"] {
+  background: var(--purple-bg) !important;
+  border: 1px solid var(--purple-border) !important;
+  border-left: 3px solid var(--purple) !important;
+  border-radius: 0 6px 6px 0 !important;
+  padding: 1.2rem 1.4rem !important;
+}
+div[style*="background:#1a1209"] div {
+  color: var(--dark) !important;
+}
+div[style*="background:#1a1209"] div:first-child {
+  color: var(--purple) !important;
+}
+div[style*="background:#1a1209"] strong {
+  color: var(--purple) !important;
+}
+
+
+/* ─── SERVER LOOKUP / SEARCH ─── */
+.lookup-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 0.75rem 1rem 0.9rem;
+}
+.lookup-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.lookup-label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.lookup-label-row span:last-child { color: var(--orange); text-align: right; }
+.lookup-field {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.lookup-field input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lookup-field input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(212,98,42,0.1);
+}
+.lookup-field button {
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.75rem 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lookup-field button:hover { border-color: var(--orange); color: var(--orange); }
+.no-results {
+  display: none;
+  margin-top: 0.6rem;
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-light);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 4px 4px 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+  color: #7A3010;
+  line-height: 1.5;
+}
+.no-results.show { display: block; }
+.search-hidden { display: none !important; }
+.ingredient-card.search-match {
+  border-color: var(--orange-light);
+  border-left-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(212,98,42,0.08);
+}
+.category-source-pill {
+  display: block;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.category-source-pill:hover,
+.category-source-pill:focus {
+  background: var(--orange-pale);
+  color: var(--orange);
+  outline: none;
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+.category-source-pill:hover span,
+.category-source-pill:focus span { color: var(--orange); }
+.category[id] { scroll-margin-top: 7rem; }
+.glossary-page[id] { scroll-margin-top: 7rem; }
+
+@media (max-width: 700px) {
+  .ingredient-grid, .category-source-grid { grid-template-columns: 1fr; }
+  .lookup-label-row { flex-direction: column; gap: 0.2rem; }
+  .lookup-label-row span:last-child { text-align: left; }
+  .page-header, .cover-footer-bar, .page-footer { flex-direction: column; gap: 0.35rem; text-align: center; }
+  .page-header .doc-label { text-align: center; }
+}
+
+@media print {
+  @page { size: letter; margin: 0; }
+  html, body { width: 8.5in; margin: 0; padding: 0; background: #fff; }
+  .lookup-wrap { display: none; }
+  .document { max-width: none; width: 8.5in; margin: 0; }
+  .cover, .glossary-page {
+    width: 8.5in;
+    min-height: 11in;
+    box-shadow: none;
+    margin: 0;
+    border-bottom: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover:last-child, .glossary-page:last-child { page-break-after: auto; break-after: auto; }
+  .cover-body { padding: 0.55in 0.55in 0.35in; }
+  .page-header { padding: 0.22in 0.4in 0.18in; }
+  .page-content { padding: 0.25in 0.4in 0.28in; }
+  .page-footer, .cover-footer-bar { padding: 0.12in 0.4in; }
+  .ingredient-grid { gap: 0.08in; }
+  .ingredient-card { padding: 0.09in 0.11in; }
+  .ing-desc { font-size: 8.8pt; line-height: 1.38; }
+  .ing-name { font-size: 11pt; }
+  .ing-name em { font-size: 9pt; }
+  .ing-found { font-size: 7.4pt; }
+  .category { margin-bottom: 0.18in; }
+  .category-header { margin-bottom: 0.1in; }
+}
+
+/* Food glossary additions */
+:root { --orange: #D4622A; --orange-light: #E8855A; --orange-pale: #FFF4EC; }
+.tag-fish      { background: #fee2c8; color: #a04010; }
+.tag-shellfish { background: #ffe0e0; color: #901010; }
+.tag-soy       { background: #e8f4e8; color: #285028; }
+.tag-allium    { background: #e8f0f8; color: #1a3860; }
+.tag-coconut   { background: #f8f4e8; color: #5a4010; }
+.tag-nightshade { background: #f8e8e8; color: #780000; }
+.tag-pork      { background: #ffe8ec; color: #880020; }
+.tag-sesame    { background: #f0e0d0; color: #6a3a10; }
+.tag-mushroom  { background: #f0ece0; color: #4a3a10; }
+.tag-cilantro  { background: #e7f6ef; color: #176348; }
+.tag-gelatin   { background: #fff1e8; color: #9a4a18; }
+.tag-optional  { background: #eef2ff; color: #324c9a; }
+.glossary-table-wrap { overflow-x: auto; }
+table.allergen-map { width: 100%; border-collapse: collapse; font-size: 0.62rem; margin-bottom: 1.2rem; table-layout: fixed; }
+table.allergen-map th, table.allergen-map td { padding: 0.32rem 0.2rem !important; }
+table.allergen-map th:first-child, table.allergen-map td:first-child { width: 22%; }
+table.allergen-map th:not(:first-child), table.allergen-map td:not(:first-child) { width: 6%; }
+@media print {
+  table.allergen-map { font-size: 6.2pt; }
+  table.allergen-map th, table.allergen-map td { padding: 2.5pt 1.5pt !important; }
+  .page-content { padding: 0.22in 0.36in 0.25in; }
+}
+
+.glossary-page, .cover { overflow: visible !important; }
+@media print { .glossary-page, .cover { overflow: visible !important; } }
+</style>
+</head>
+<body><div class="lookup-wrap">
+<div class="lookup-inner">
+<div class="lookup-label-row">
+<span>Server Lookup</span>
+<span id="search-count">Type to search the food glossary</span>
+</div>
+<div class="lookup-field">
+<input autocomplete="off" id="glossary-search" placeholder="Search by ingredient, dish, allergen, dietary note, keyword…" spellcheck="false" type="search"/>
+<button aria-label="Clear search" id="clear-search" type="button">Clear</button>
+</div>
+<div aria-live="polite" class="no-results" id="no-results">No matches found. Try a broader word like “fish,” “coconut,” “gluten,” “curry,” “pork,” or “dessert.”</div>
+</div>
+</div>
+<div class="document">
+<!-- ══════════════════ COVER ══════════════════ -->
+<div class="cover">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="cover-body">
+<div class="cover-eyebrow">EEM Thai BBQ · Food Bible Series</div>
+<div class="cover-title">Food Ingredient<br/><em>Glossary</em></div>
+<div class="cover-subtitle">A searchable field guide to what's in the kitchen</div>
+<div class="cover-divider"></div>
+<div class="cover-description">Every dish, special, and dessert we serve is built from specific ingredients - some familiar, many not. This searchable glossary gives the floor a fast way to answer guest questions about what an ingredient is, where it appears, and which allergies or dietary restrictions it touches.<br/><br/>Use the lookup bar at the top when a guest mentions an allergy, ingredient, or dish. Search terms like "shellfish," "gelatin," "Pork Steak," "POG," "gluten," or "coconut" will surface the relevant cards.</div>
+<div class="category-source-grid"><a class="category-source-pill" data-clear-search="true" href="#section-aromatics-herbs" title="Jump to Aromatics &amp; Herbs"><span>Section</span>Aromatics &amp; Herbs</a><a class="category-source-pill" data-clear-search="true" href="#section-sauces-condiments" title="Jump to Sauces &amp; Condiments"><span>Section</span>Sauces &amp; Condiments</a><a class="category-source-pill" data-clear-search="true" href="#section-dairy-coconut" title="Jump to Dairy &amp; Coconut"><span>Section</span>Dairy &amp; Coconut</a><a class="category-source-pill" data-clear-search="true" href="#section-starches-flours-binders" title="Jump to Starches &amp; Binders"><span>Section</span>Starches &amp; Binders</a><a class="category-source-pill" data-clear-search="true" href="#section-produce-citrus" title="Jump to Produce &amp; Citrus"><span>Section</span>Produce &amp; Citrus</a><a class="category-source-pill" data-clear-search="true" href="#section-proteins" title="Jump to Proteins"><span>Section</span>Proteins</a><a class="category-source-pill" data-clear-search="true" href="#section-garnishes-toppings" title="Jump to Garnishes &amp; Toppings"><span>Section</span>Garnishes &amp; Toppings</a><a class="category-source-pill" data-clear-search="true" href="#section-specials-desserts" title="Jump to Specials &amp; Desserts"><span>Section</span>Specials &amp; Desserts</a><a class="category-source-pill" data-clear-search="true" href="#section-allergen-map-by-dish" title="Jump to Allergen Map"><span>Section</span>Allergen Map</a><a class="category-source-pill" data-clear-search="true" href="#section-allergy-protocol" title="Jump to Allergy Protocol"><span>Section</span>Allergy Protocol</a></div>
+</div>
+<div class="bottom-accent"></div>
+<div class="cover-footer-bar">
+<div class="logo">eem</div>
+<div class="address">3808 N Williams Ave · Portland, Oregon</div>
+</div>
+</div>
+<!-- ══════════════════ PAGE 1: AROMATICS & HERBS ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Ingredient Glossary · Aromatics &amp; Herbs</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Aromatics &amp; Herbs" id="section-aromatics-herbs">
+<div class="category-header">
+<div class="category-icon icon-aromatic">🌿</div>
+<div>
+<div class="category-label">Category 01</div>
+<div class="category-name">Aromatics &amp; Herbs</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Galangal <em>(kha)</em></div></div>
+<div class="ing-desc">A rhizome related to ginger but distinctly more piney, citrusy, and medicinal in flavor. Harder and denser than ginger with a pale ivory interior. The backbone of our massaman curry paste and also used in the chili jam for the cauliflower and in the ceviche nam jim. Not a substitute for ginger — a different ingredient entirely.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Hot Fried Cauliflower, Thai Ceviche</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Lemongrass <em>(takrai)</em></div></div>
+<div class="ing-desc">A tall grass with a bright, floral-citrus aroma. The lower stalk is used in pastes and braises; the outer layers are fibrous and inedible. Adds a clean lemony fragrance without acidity. Used across multiple dishes including the massaman paste, beet salad cream, and the sausage build.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Beet Salad, Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Thai Cardamom <em>(luk krawan)</em></div></div>
+<div class="ing-desc">A large, smoky, camphor-like cardamom pod — very different from the green cardamom used in Indian cooking. Adds a woody, slightly menthol depth to slow-braised dishes and spice pastes. One of the signature flavors in our massaman curry.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Makrut Lime Leaf <em>(bai makrut)</em></div></div>
+<div class="ing-desc">The fragrant double-leaf of the kaffir lime tree. Intensely floral and citrusy — nothing else smells quite like it. Used in the sausage mix to perfume the meat. The leaves themselves are not typically eaten; they're aromatics that infuse flavor during cooking. A distinctive marker of Southeast Asian cuisine.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Star Anise <em>(poi kak)</em></div></div>
+<div class="ing-desc">A star-shaped spice with a distinct licorice-anise flavor. Used whole in braises and pastes — contributes sweet, aromatic depth common in Southeast Asian and Chinese cooking. A small amount goes a long way.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cinnamon <em>(ob choei)</em></div></div>
+<div class="ing-desc">Used in stick form in our massaman curry, adding warm sweetness and complexity to the braising liquid. Thai and Vietnamese cinnamons (cassia) are more intensely flavored than the Ceylon variety common in Western baking.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Tamarind <em>(makham)</em></div></div>
+<div class="ing-desc">A sticky, sour paste from the fruit of the tamarind tree. Adds tangy depth and dark, complex sourness. Used in our massaman curry, the som tam dressing for papaya salad, the cauliflower chili jam, and the ceviche nam jim. Very different from vinegar — rounder and fruitier.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Papaya Salad, Hot Fried Cauliflower, Thai Ceviche</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">California Chili <em>(dried)</em></div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Large dried red chilies with mild, fruity heat and deep red color. Used to build the body of curry pastes — they add color and flavor complexity without overwhelming spice. Very different from bird's eye or Thai chilies in heat level.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Hot Fried Cauliflower (chili jam)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Anaheim Chili <em>(fresh &amp; charred)</em></div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">A mild to medium-heat green chili — much less spicy than Thai chilies, with a slightly sweet, grassy flavor. For the nam prik num, Anaheims are char-roasted until blackened, peeled, and blended. The char gives the dip its signature smokiness and depth. Always nightshade.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage (nam prik num)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Bird's Eye Chili <em>(prik kee noo)</em></div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Small, extremely hot chilies — the primary heat source for the papaya salad and used throughout our kitchen. Non-negotiable in the papaya salad (spice cannot be adjusted). A single bird's eye chili can be 10–100x hotter than a jalapeño. Also used in the ceviche nam jim and sausage nam prik num.</div>
+<div class="ing-found"><strong>Found in</strong> Papaya Salad, Thai Ceviche, Red Curry Sausage (nam prik num)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Mint <em>(saranae)</em></div></div>
+<div class="ing-desc">Fresh mint leaves used as a garnish and flavor element. Provides cooling contrast against richer or more acidic components. Thai mint is often spearmint — brighter and less sharp than peppermint.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad, Thai Ceviche</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Micro Cilantro / Cilantro</div></div>
+<div class="ing-desc">Micro cilantro is young cilantro harvested shortly after germination — delicate with concentrated herbal, citrusy flavor. Regular cilantro appears in the sweet &amp; sour sauce and ceviche. Both are approved modifiers on relevant dishes — guests who dislike cilantro can request it omitted.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad, Sweet &amp; Sour Chicken, Thai Ceviche, Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Krachai <em>(fingerroot)</em></div></div>
+<div class="ing-desc">A rhizome in the ginger family, lighter and more floral than ginger with an earthy, slightly sweet flavor. Used in the curry pastes for both red and green curry to add a layer of aromatic complexity distinct from galangal. A good talking point for guests curious about "what makes Thai curry taste like Thai curry."</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry w/ Roasted Veg, Green Curry w/ Crispy Pork</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Thai Basil <em>(horapha)</em></div></div>
+<div class="ing-desc">A peppery, anise-forward basil — distinct from the sweet basil used in Italian cooking. Used as a fresh garnish that wilts slightly from residual heat, releasing its licorice-like aroma. A signature herb in jungle curry and the krapao stir-fry.</div>
+<div class="ing-found"><strong>Found in</strong> Jungle Curry, Smoked Pork Krapao</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sawtooth Herb <em>(phak chi farang)</em></div></div>
+<div class="ing-desc">A long, serrated-edge herb similar to cilantro but more robust and more citrusy — sometimes called "culantro." Used as a fresh garnish on the jungle curry. For guests who like cilantro but want something bolder, this is a good talking point. For guests who dislike cilantro, flag this as a related flavor.</div>
+<div class="ing-found"><strong>Found in</strong> Jungle Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Jalapeño &amp; Serrano Chilies</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Fresh green chilies with mild-to-medium heat — much less spicy than bird's eye or Thai chilies. These are the fresh green chili component of the green curry paste, contributing to its brighter, fresher profile compared to red curry. Nightshade allergen applies.</div>
+<div class="ing-found"><strong>Found in</strong> Green Curry w/ Crispy Pork</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Coriander, Cumin &amp; White Pepper</div></div>
+<div class="ing-desc">A trio of warm, earthy spices used together in several curry pastes — coriander seed adds citrusy warmth, cumin adds depth, and white pepper adds a sharper, more pungent heat than black pepper. Generally allergen-free and a foundational part of our curry paste flavor profiles.</div>
+<div class="ing-found"><strong>Found in</strong> Green Curry, Jungle Curry</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Food Bible</span>
+<span>Food Ingredient Glossary · Page 1</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 2: SAUCES, CONDIMENTS & SWEETENERS ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Ingredient Glossary · Sauces, Condiments &amp; Sweeteners</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Sauces &amp; Condiments" id="section-sauces-condiments">
+<div class="category-header">
+<div class="category-icon icon-sauce">🫙</div>
+<div>
+<div class="category-label">Category 02</div>
+<div class="category-name">Sauces &amp; Condiments</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Fish Sauce <em>(nam pla)</em></div><div class="allergen-tags"><span class="allergen-tag tag-fish">Fish</span></div></div>
+<div class="ing-desc">The foundational seasoning of Thai cooking — made from fermented anchovies and salt. Salty, savory, deeply umami. Used as a flavor base in dressings, marinades, and sauces throughout our menu. Even a small amount means a dish contains fish. Always disclose to guests with fish allergies.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Papaya Salad, Thai Ceviche, Field Greens, Hot Fried Cauliflower, Red Curry Sausage</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Thin Soy Sauce <em>(si-ew khao)</em></div><div class="allergen-tags"><span class="allergen-tag tag-soy">Soy</span><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">A lighter, saltier soy sauce — the most common soy sauce in Thai cooking. Contains both soy (major allergen) and wheat (gluten). Not safe for celiac guests or soy-allergic guests. Used in the Yu Choy stir fry sauce and tamarind dressing, among other applications.</div>
+<div class="ing-found"><strong>Found in</strong> Yu Choy, Papaya Salad, Thai Ceviche, Field Greens</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Sweet Soy Sauce <em>(si-ew dam)</em></div><div class="allergen-tags"><span class="allergen-tag tag-soy">Soy</span><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">A thicker, sweeter, molasses-like soy sauce used in stir fry applications. Adds a glossy finish and caramel-sweet depth to the Yu Choy. Like thin soy, it contains both soy and gluten. The two soy sauces work together in the stir fry sauce — thin for salt, sweet for color and glaze.</div>
+<div class="ing-found"><strong>Found in</strong> Yu Choy (stir fry sauce)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Vegan Fish Sauce <em>(pineapple-based)</em></div></div>
+<div class="ing-desc">A fermented pineapple-based condiment that mimics the salty, funky, umami profile of fish sauce without any seafood. Used in the beet salad vinaigrette. Important for vegan guests — this is what makes that dish fish-free. Also contains pineapple, relevant for guests with pineapple sensitivity.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad (vinaigrette)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Soybean Oil</div><div class="allergen-tags"><span class="allergen-tag tag-soy">Soy</span></div></div>
+<div class="ing-desc">Our primary frying and cooking oil. Derived from soybeans — relevant for guests with soy allergies, though highly refined soybean oil is tolerated by many with soy allergies. Always check with the guest and kitchen for their specific sensitivity level. Used broadly across the kitchen.</div>
+<div class="ing-found"><strong>Found in</strong> Broadly across the kitchen — Yu Choy, Massaman, Field Greens, and more</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Garlic Oil / Shallot Oil</div><div class="allergen-tags"><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">Oils infused with garlic or shallots — used as flavor bases in sauces like the cauliflower hot sauce. More subtle than raw allium but still carry allium compounds. Guests with severe allium allergies or FODMAP sensitivities should be flagged to the kitchen.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower (hot sauce)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fried Chili Crisp</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">A condiment of fried chili flakes and aromatics in oil — adds texture, heat, and smoky depth. Used as a component in the cauliflower hot sauce alongside the chili jam. Contains nightshades. Often also contains allium and sesame depending on the brand — confirm with the kitchen for the specific product used.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower (hot sauce)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Chili Jam</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">A house-made sweet-spicy paste built from Thai chilies, California peppers, galangal, shallot, garlic, fish sauce, and tamarind. Rich, jammy, funky, and deeply layered. The heart of the cauliflower hot sauce. Contains fish sauce (fish allergen), allium, and nightshades — multiple allergen flags.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower (hot sauce build)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Nam Prik Num</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">A Northern Thai roasted green chili dip. Built from charred and peeled Anaheim chilis blended with Thai chili, shallot, garlic, fish sauce, lime juice, and salt. Smoky, tangy, funky, and complex. Served alongside the sausage for dipping. Contains fish sauce, alliums, and nightshades.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Mirin</div><div class="allergen-tags"><span class="allergen-tag tag-alcohol">Alcohol</span><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">A sweet Japanese rice wine used as a cooking condiment. Adds mild sweetness and a gentle glaze to sauces. Used in the cauliflower hot sauce. Contains alcohol and is typically made from glutinous rice — gluten-free by grain but may be processed with gluten; confirm for strict celiac guests.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower (hot sauce)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Shaoxing Rice Wine</div><div class="allergen-tags"><span class="allergen-tag tag-alcohol">Alcohol</span><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">A Chinese fermented rice wine used in stir fry cooking. Adds a subtle savory-sweet depth and helps deglaze the wok. Used in the Yu Choy stir fry sauce. Contains alcohol and gluten. Guests with alcohol sensitivities or gluten issues should be made aware it is present in the sauce.</div>
+<div class="ing-found"><strong>Found in</strong> Yu Choy (stir fry sauce)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">White Vinegar</div></div>
+<div class="ing-desc">A clean, sharp vinegar used in the cauliflower hot sauce for brightness, and as the pickling liquid base for shallots. Neutral enough not to overpower other flavors. Vegan, gluten-free, and allergen-free in standard form.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower, Pickled Shallots (Field Greens, Sausage)</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Shrimp Paste <em>(kapi)</em></div><div class="allergen-tags"><span class="allergen-tag tag-shellfish">Shellfish</span></div></div>
+<div class="ing-desc">A pungent, fermented paste made from ground shrimp and salt — a foundational ingredient in many Thai curry pastes, providing deep umami and saltiness. A major shellfish allergen. Used in white curry and jungle curry pastes. Green curry is shellfish free and does not contain shrimp paste. Always disclose proactively for shellfish-allergic guests — white curry and jungle curry cannot be made without it as the paste is pre-made.</div>
+<div class="ing-found"><strong>Found in</strong> White Curry, Jungle Curry</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Golden Mountain Soy Sauce</div><div class="allergen-tags"><span class="allergen-tag tag-soy">Soy</span><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">A Thai seasoning sauce similar to a lighter, slightly sweeter soy sauce — used for depth and saltiness. Found in the white curry burnt end sauce and the vegan chili jam for fried rice. Contains both soy and gluten — relevant for the white curry's "cannot be made gluten free" status.</div>
+<div class="ing-found"><strong>Found in</strong> White Curry (burnt end sauce), Roasted Mushroom Fried Rice (chili jam)</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Oyster Sauce</div><div class="allergen-tags"><span class="allergen-tag tag-shellfish">Shellfish</span><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">A thick, dark, savory sauce made from oyster extract — adds deep umami and a glossy finish. Used in the krapao sauce for the smoked pork dish. A shellfish allergen, separate from shrimp paste — guests with shellfish allergies should avoid this dish entirely. Also contains gluten, contributing to that dish's "cannot be made gluten free" status.</div>
+<div class="ing-found"><strong>Found in</strong> Smoked Pork Krapao</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Nam Prik Plaa</div><div class="allergen-tags"><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">A bright, punchy Thai dipping sauce made from fish sauce, lime juice and rind, shallot, and Thai chili. Served alongside the smoked pork krapao. Contains fish sauce and fresh citrus — the only citrus-containing element of that dish. Can be removed entirely as an approved modification ("NO NPP") for guests avoiding citrus, though the dish remains gluten-containing regardless.</div>
+<div class="ing-found"><strong>Found in</strong> Smoked Pork Krapao</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Molasses &amp; Dark Corn Syrup</div></div>
+<div class="ing-desc">Two deep, dark sweeteners used together in the white curry's burnt end sauce — they create the sticky, caramelized glaze that defines the dish. Molasses adds a slightly bitter, robust sweetness while dark corn syrup adds glossy stickiness. Generally allergen-free, though corn sensitivities (uncommon) should be noted.</div>
+<div class="ing-found"><strong>Found in</strong> White Curry (burnt end sauce)</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Vegan Chili Jam</div><div class="allergen-tags"><span class="allergen-tag tag-soy">Soy</span><span class="allergen-tag tag-allium">Allium</span><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">A plant-based version of our chili jam — built from Thai and California chilies, galangal, shallots, garlic, golden mountain soy, and tamarind, with no fish sauce. The key ingredient that makes the Roasted Mushroom Fried Rice fully vegan. Contains soy, allium, and nightshades, but no seafood — an important distinction from the standard chili jam used in Hot Fried Cauliflower and Chopped BBQ Fried Rice.</div>
+<div class="ing-found"><strong>Found in</strong> Roasted Mushroom Fried Rice</div>
+</div>
+</div>
+</div>
+<div class="category" data-section-name="Sweeteners" id="section-sweeteners">
+<div class="category-header">
+<div class="category-icon icon-pantry">🍯</div>
+<div>
+<div class="category-label">Category 03</div>
+<div class="category-name">Sweeteners</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Palm Sugar <em>(nam tan peep)</em></div></div>
+<div class="ing-desc">Unrefined sugar from the sap of palm trees. Less sweet than white sugar with a slight caramel, molasses-like depth. Used to balance sour and salty notes in Thai dishes — in the som tam dressing, ceviche nam jim, and tamarind dressing. Comes as discs or cylinders; must be grated or dissolved. Vegan-friendly.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Papaya Salad, Thai Ceviche, Field Greens</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Sugar (white &amp; others)</div></div>
+<div class="ing-desc">White granulated sugar is used in brines (sweet &amp; sour chicken), pickling liquids, and the stir fry sauce. Neutral and clean — no flavor beyond sweetness. Generally allergen-free.</div>
+<div class="ing-found"><strong>Found in</strong> Sweet &amp; Sour Chicken (brine), Yu Choy, Pickled Shallots</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Food Bible</span>
+<span>Food Ingredient Glossary · Page 2</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 3: DAIRY, STARCHES & PANTRY ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Ingredient Glossary · Dairy, Starches &amp; Pantry</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Dairy &amp; Coconut" id="section-dairy-coconut">
+<div class="category-header">
+<div class="category-icon icon-dairy">🥛</div>
+<div>
+<div class="category-label">Category 04</div>
+<div class="category-name">Dairy &amp; Coconut</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Coconut Cream <em>(hua kathi)</em></div><div class="allergen-tags"><span class="allergen-tag tag-coconut">Coconut</span></div></div>
+<div class="ing-desc">The thick, fatty layer pressed from fresh or dried coconut flesh. Richer and less watery than coconut milk. Used as the top layer of the massaman curry, thickened with rice flour. Coconut is classified as a tree nut by the FDA — always disclose to guests with tree nut allergies.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Field Greens (dressing)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Lemongrass Cream</div></div>
+<div class="ing-desc">A house-made coconut-based cream infused with lemongrass - the base of the beet salad. It is dairy-free and vegan; the lemongrass gives it a bright, floral citrus note that complements the earthiness of the beets.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Milk Powder</div><div class="allergen-tags"><span class="allergen-tag tag-dairy">Dairy</span></div></div>
+<div class="ing-desc">Dried whole or skim milk used as a binder and flavor enhancer in the sausage mix. Adds a subtle richness and helps bind the meat mixture. Integral to the sausage — it cannot be removed. Guests with dairy allergies cannot order the Red Curry Sausage. This is a non-negotiable allergen disclosure for that dish.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Toasted Coconut</div><div class="allergen-tags"><span class="allergen-tag tag-coconut">Coconut</span></div></div>
+<div class="ing-desc">Shredded or flaked coconut, toasted until golden. Used as a garnish on the field greens salad for texture and subtle sweetness. Tree nut allergen per FDA. Can be omitted on request as an approved modifier.</div>
+<div class="ing-found"><strong>Found in</strong> Field Greens Salad</div>
+</div>
+</div>
+</div>
+<div class="category" data-section-name="Starches, Flours &amp; Binders" id="section-starches-flours-binders">
+<div class="category-header">
+<div class="category-icon icon-pantry">🌾</div>
+<div>
+<div class="category-label">Category 05</div>
+<div class="category-name">Starches, Flours &amp; Binders</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Rice Flour <em>(paeng khao)</em></div></div>
+<div class="ing-desc">Ground rice used as a thickening agent and part of the tempura batter. Gluten-free. Used in the massaman curry coconut cream and in the cauliflower tempura batter alongside AP flour. Provides a lighter, crispier texture than wheat flour alone in fry applications.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Hot Fried Cauliflower (tempura batter)</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">All-Purpose Flour (AP)</div><div class="allergen-tags"><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">Standard wheat flour — a major source of gluten. Used in the cauliflower tempura batter and the sweet &amp; sour chicken breading. These dishes cannot be made gluten-free. Always flag for any guest who mentions celiac disease or gluten sensitivity before they order either item.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower, Sweet &amp; Sour Fried Chicken</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cornstarch</div></div>
+<div class="ing-desc">A fine starch derived from corn, used as a thickener and coating agent. Contributes to the crispy texture of fried dishes and glossy finish in stir fry sauces. Gluten-free by nature, but cross-contamination may occur in our kitchen. Present in the Yu Choy sauce and cauliflower batter.</div>
+<div class="ing-found"><strong>Found in</strong> Yu Choy (stir fry sauce), Hot Fried Cauliflower (tempura batter), Sweet &amp; Sour Chicken (breading)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Mushroom Powder</div><div class="allergen-tags"><span class="allergen-tag tag-mushroom">Mushroom</span></div></div>
+<div class="ing-desc">Dried, powdered mushroom — typically shiitake or porcini. Used as an umami booster and MSG-free flavor enhancer in the stir fry sauce and tempura batter. Adds savory depth without being identifiable as "mushroom" flavor. Relevant for guests with mushroom sensitivities, which while uncommon do exist.</div>
+<div class="ing-found"><strong>Found in</strong> Yu Choy (stir fry sauce), Hot Fried Cauliflower (tempura batter)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Red Curry Powder</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">A pre-ground blend of spices including dried chili, coriander, cumin, turmeric, and others — similar in spirit to a Thai red curry paste but in dry form. Used in the chicken breading for flavor and the sausage mix. Contains nightshades (dried chili). Adds warm, earthy heat rather than the fresh spice of chilies.</div>
+<div class="ing-found"><strong>Found in</strong> Sweet &amp; Sour Fried Chicken (breading), Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Turmeric</div></div>
+<div class="ing-desc">A bright yellow rhizome in the ginger family — earthy, slightly bitter, and deeply pigmented. Used in the sausage build for flavor and color. No known major allergens, though it can stain skin and surfaces. The yellow-orange color it produces is distinctive in dishes.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Paprika</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Dried, ground red pepper — used in the sausage mix alongside red curry powder for color and a mild, sweet pepper flavor. A nightshade. Smoked paprika adds smokiness; sweet paprika adds color without heat. Both are used in various parts of our kitchen.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Food Bible</span>
+<span>Food Ingredient Glossary · Page 3</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 4: PRODUCE, PROTEINS & GARNISHES ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Ingredient Glossary · Produce, Proteins &amp; Garnishes</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Produce &amp; Citrus" id="section-produce-citrus">
+<div class="category-header">
+<div class="category-icon icon-produce">🥗</div>
+<div>
+<div class="category-label">Category 06</div>
+<div class="category-name">Produce &amp; Citrus</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Yu Choy</div></div>
+<div class="ing-desc">A Chinese leafy green with tender stalks, small yellow flowers, and a slight peppery, mustard-green bite with a touch of natural sweetness. Less bitter than broccoli rabe, more delicate than mustard greens. The entire plant is edible — stalk, leaf, and flower bud. A common guest question: it's a cousin of bok choy but more tender and slightly bolder in flavor.</div>
+<div class="ing-found"><strong>Found in</strong> Wok-Fried Yu Choy</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cauliflower</div></div>
+<div class="ing-desc">A brassica vegetable with a dense, meaty texture that holds up well to frying. Par-cooked before being battered and fried to order — the par-cook ensures it's fully tender inside while the tempura batter crisps on the outside. A good option for guests avoiding meat, though this dish is not vegan (contains seafood via fish sauce).</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Green Papaya <em>(makok)</em></div></div>
+<div class="ing-desc">Unripe papaya, shredded and used in the papaya salad. Firm, neutral in flavor, and crunchy — the texture absorbs the dressing rather than contributing sweetness. Very different from the ripe orange papaya guests may know from fruit plates.</div>
+<div class="ing-found"><strong>Found in</strong> Papaya Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Longbeans</div></div>
+<div class="ing-desc">Similar to green beans but longer and slightly more grassy in flavor. Pounded directly into the papaya salad in the traditional pok pok method — they add crunch and a fresh vegetable note. Cut into pieces before pounding. Generally allergen-free.</div>
+<div class="ing-found"><strong>Found in</strong> Papaya Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Beets <em>(roasted)</em></div></div>
+<div class="ing-desc">Earthy, sweet root vegetables roasted to concentrate their flavor. Deep red or gold depending on variety. Provide natural sweetness and a striking visual contrast in the beet salad. Worth noting to guests: beets can temporarily discolor urine — a harmless but sometimes alarming effect.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Apple <em>(Honeycrisp or Fuji)</em></div></div>
+<div class="ing-desc">Thin-sliced raw apple used as a garnish element in the field greens salad. Contributes crisp texture and a clean, sweet-tart finish that balances the tangy tamarind dressing. Can be omitted on request as an approved modifier. Generally allergen-free.</div>
+<div class="ing-found"><strong>Found in</strong> Field Greens Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Lime / Yuzu <em>(citrus)</em></div><div class="allergen-tags"><span class="allergen-tag tag-citrus">Citrus</span></div></div>
+<div class="ing-desc">Fresh lime is used extensively for brightness and acidity across the menu. Yuzu is a Japanese citrus — more floral and complex than lime, less sharp than lemon. Used specifically in the ceviche nam jim for a distinctly aromatic citrus note. Both are fresh-squeezed. Citrus allergies are uncommon but real; confirm with guests who mention sensitivities.</div>
+<div class="ing-found"><strong>Found in</strong> Thai Ceviche (yuzu + lime), Papaya Salad, Field Greens, Red Curry Sausage (nam prik num)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Orange</div><div class="allergen-tags"><span class="allergen-tag tag-citrus">Citrus</span></div></div>
+<div class="ing-desc">Fresh orange segments and orange juice. Segments are used in the beet salad for color and sweetness; orange juice is a component of the ceviche nam jim for a rounder citrus profile. Citrus allergen applies.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad, Thai Ceviche (nam jim)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Tomato / Cherry Tomato</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Small tomatoes pounded into the papaya salad for acidity, color, and a burst of juiciness. A nightshade — relevant for guests with nightshade sensitivities. Once pounded into the salad, they cannot be removed.</div>
+<div class="ing-found"><strong>Found in</strong> Papaya Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Persian Cucumber / Salted Cucumber</div></div>
+<div class="ing-desc">Small, thin-skinned Persian cucumbers with a crisp texture and mild flavor. Used in the ceviche as a salted small dice — salting draws out moisture so the cucumber stays firm and doesn't water down the nam jim. Also served fresh alongside the sausage as a free garnish.</div>
+<div class="ing-found"><strong>Found in</strong> Thai Ceviche, Red Curry Sausage (free add)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Green Onion <em>(negi)</em></div><div class="allergen-tags"><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">Fresh green onions (scallions) — tossed in as a garnish on the hot fried cauliflower. A lighter, fresher allium than shallots or onions. Can be served on the side as an approved modifier. Always allium-family.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Shredded Cabbage</div></div>
+<div class="ing-desc">Raw shredded green cabbage used as a garnish base for both the hot fried cauliflower and the sweet &amp; sour chicken. Adds crunch and clean freshness that cuts through rich sauces. Allergen-free and vegan.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower, Sweet &amp; Sour Fried Chicken</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Little Gem Lettuce</div></div>
+<div class="ing-desc">A small, tender lettuce with compact heads — crispier than butter lettuce, more delicate than romaine. Served with the sausage as a free add for building lettuce wraps. Servers should walk guests through the wrap build: sausage slice, nam prik num, peanuts, pickled shallot — one bite tells the whole story.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage (free add)</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Mixed Field Greens</div></div>
+<div class="ing-desc">A seasonal blend of tender lettuces and baby greens — arugula, frisée, red leaf, and others depending on availability. The base of the Field Greens Salad. Generally allergen-free. Vegan and gluten-free.</div>
+<div class="ing-found"><strong>Found in</strong> Field Greens Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Napa Cabbage</div></div>
+<div class="ing-desc">A mild, tender Chinese cabbage with crinkled pale-green leaves — much softer and sweeter than green cabbage. Steamed and served as a base in the jungle curry, where it absorbs the bold broth while adding a cooling, mellow contrast to the heat.</div>
+<div class="ing-found"><strong>Found in</strong> Jungle Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Bok Choy</div></div>
+<div class="ing-desc">A Chinese cabbage with thick, crunchy white stalks and dark green leaves — milder and less peppery than its cousin yu choy. Steamed and used as a vegetable component in the red curry with roasted vegetables. Can be omitted as an approved modification for guests who don't care for it.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry w/ Roasted Veg</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Red Bell Pepper</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Sweet, crisp bell pepper served raw and cut into strips in the red curry with roasted vegetables — its raw crunch and sweetness contrast against the rich, cooked components of the bowl. A nightshade. Can be omitted as an approved modification.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry w/ Roasted Veg</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Cremini Mushrooms</div><div class="allergen-tags"><span class="allergen-tag tag-mushroom">Mushroom</span></div></div>
+<div class="ing-desc">Also called baby bella mushrooms — earthy, meaty, and slightly deeper in flavor than white button mushrooms. Roasted with soybean oil and salt. Used whole as the primary "protein" element in both the Red Curry w/ Roasted Veg and the Roasted Mushroom Fried Rice. The whole mushroom can be removed on request, though mushroom powder remains in the curry paste itself and cannot be removed.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry w/ Roasted Veg, Roasted Mushroom Fried Rice</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Shishito Peppers</div><div class="allergen-tags"><span class="allergen-tag tag-nightshade">Nightshade</span></div></div>
+<div class="ing-desc">Small, thin-walled green peppers with low-to-medium heat — most are mild, though occasionally one in a batch carries real spice (a fun fact for guests). Wok-charred until blistered, then sliced. Used in both fried rice dishes for a smoky, slightly bitter contrast to the sweetness of the rice and chili jam.</div>
+<div class="ing-found"><strong>Found in</strong> Roasted Mushroom Fried Rice, Chopped BBQ Fried Rice</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Jasmine Rice</div></div>
+<div class="ing-desc">A long-grain, fragrant rice with a subtly floral aroma — the standard rice across Thai cuisine. Used as the base for both fried rice dishes, wok-fired to order with sugar added for caramelization. Naturally gluten-free, though both fried rice dishes contain other gluten-bearing sauces (the mushroom fried rice cannot be made gluten free; confirm current status with kitchen for BBQ rice).</div>
+<div class="ing-found"><strong>Found in</strong> Roasted Mushroom Fried Rice, Chopped BBQ Fried Rice, Smoked Pork Krapao</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Food Bible</span>
+<span>Food Ingredient Glossary · Page 4</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 5: PROTEINS & GARNISHES ══════════════════ -->
+<div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Ingredient Glossary · Proteins &amp; Garnishes</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Proteins" id="section-proteins">
+<div class="category-header">
+<div class="category-icon icon-protein">🥩</div>
+<div>
+<div class="category-label">Category 07</div>
+<div class="category-name">Proteins</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Smoked Lamb Shoulder</div></div>
+<div class="ing-desc">Oak-smoked for 9–10 hours on an offset smoker until fall-apart tender. Lamb shoulder has more fat and connective tissue than leg — that marbling creates richness. The smoke flavor is subtle. For guests unfamiliar with lamb: slightly gamier and more savory than beef, incredibly tender at this cook time.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Brisket <em>(sliced &amp; chopped)</em></div></div>
+<div class="ing-desc">A fatty, well-marbled beef cut from the chest — the standard BBQ brisket cut. Smoked oak low-and-slow over an offset smoker. Used three ways across the menu: as the meat base in the sausage, sliced (one fatty "point" piece + two leaner "flat" pieces) in the jungle curry, and chopped into the BBQ fried rice. The contrast between the fatty point and lean flat is intentional — worth mentioning to guests who ask about the cuts.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage, Jungle Curry, Chopped BBQ Fried Rice</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Brisket Burnt Ends</div></div>
+<div class="ing-desc">The richest part of the brisket — smoked 12–15 hours over oak, cooled, cut into cubes, then tossed in a sticky molasses–golden mountain soy sauce and caramelized until glazed. The signature component of our White Curry. Deeply smoky, sweet, and savory with a sticky exterior and tender interior.</div>
+<div class="ing-found"><strong>Found in</strong> White Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Smoked Pulled Pork <em>(crispy)</em></div></div>
+<div class="ing-desc">Pork shoulder smoked 9–10 hours over oak, rested overnight, then pulled and crisped before service. The crisping step gives texture contrast against the soft, brothy green curry it's served with — pull-apart tender on the inside, with crispy edges where it meets the wok.</div>
+<div class="ing-found"><strong>Found in</strong> Green Curry w/ Crispy Pork</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Smoked Pork Belly <em>(burnt ends)</em></div></div>
+<div class="ing-desc">Pork belly smoked on an offset smoker for 8–9 hours, then finished in a foil "boat" in its own rendered fat for a deeply caramelized exterior and tender interior. Wok-tossed to order with Thai chilis and garlic for the krapao. Richer and fattier than brisket — a good descriptor for guests asking how it differs from the BBQ brisket dishes.</div>
+<div class="ing-found"><strong>Found in</strong> Smoked Pork Krapao</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Pork Casing</div><div class="allergen-tags"><span class="allergen-tag tag-pork">Pork</span></div></div>
+<div class="ing-desc">Natural sausage casing made from pork intestine. Gives the sausage its shape and snaps when bitten through. While the sausage meat is beef brisket, the casing is pork — relevant for guests who avoid pork for dietary, religious, or personal reasons. Always disclose if asked about pork content.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry Sausage</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Kanpachi <em>(Hawaiian amberjack)</em></div><div class="allergen-tags"><span class="allergen-tag tag-fish">Fish</span></div></div>
+<div class="ing-desc">A premium fish farmed in Hawaii — clean, mild, buttery flavor with a firm texture that holds up to the citrus curing in ceviche. Served raw. Always flag this as a raw fish dish when guests ask. Two ounces per order, five pieces. Dinner only — do not ring for lunch service.</div>
+<div class="ing-found"><strong>Found in</strong> Thai-Style Ceviche</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fried Chicken <em>(bone-in thigh)</em></div><div class="allergen-tags"><span class="allergen-tag tag-gluten">Gluten</span></div></div>
+<div class="ing-desc">Brined bone-in chicken thighs dredged in a red curry–spiced breading and fried in soybean oil. The brine (sugar, salt, water, 24–48 hrs) tenderizes deeply. The breading creates a shatteringly crisp crust. Contains gluten from AP flour and cornstarch. Not gluten-free under any circumstances.</div>
+<div class="ing-found"><strong>Found in</strong> Sweet &amp; Sour Fried Chicken</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Dried Shrimp <em>(goong haeng)</em></div><div class="allergen-tags"><span class="allergen-tag tag-shellfish">Shellfish</span></div></div>
+<div class="ing-desc">Small sun-dried shrimp with an intense, savory, briny flavor. Used in the papaya salad — they dissolve into the dressing rather than appearing as visible chunks. A major shellfish allergen. Even a small amount can trigger reactions. Always disclose proactively to anyone mentioning shellfish sensitivity — do not wait to be asked.</div>
+<div class="ing-found"><strong>Found in</strong> Papaya Salad</div>
+</div>
+</div>
+</div>
+<div class="category" data-section-name="Garnishes &amp; Toppings" id="section-garnishes-toppings">
+<div class="category-header">
+<div class="category-icon icon-garnish">✨</div>
+<div>
+<div class="category-label">Category 08</div>
+<div class="category-name">Garnishes &amp; Toppings</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<div class="ingredient-grid">
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Dry-Roasted Peanuts</div><div class="allergen-tags"><span class="allergen-tag tag-nut">Peanut</span></div></div>
+<div class="ing-desc">Peanuts roasted without oil to concentrate flavor and crunch. Used as a topping in the massaman curry, papaya salad, hot fried cauliflower, and sausage. A major allergen — peanut allergies can be severe and life-threatening. All dishes with peanuts allow removal or on-the-side as an approved mod. Cross-contamination cannot be guaranteed.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Papaya Salad, Hot Fried Cauliflower, Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Black Garlic</div><div class="allergen-tags"><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">Aged, fermented garlic that has turned black through a slow Maillard reaction — the flavor transforms into something deep, sweet, and molasses-like, with none of the sharpness of raw garlic. Used in the ceviche as dots or a smear on the plate. Allium family, same advisory applies.</div>
+<div class="ing-found"><strong>Found in</strong> Thai-Style Ceviche</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Fried Shallots</div><div class="allergen-tags"><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">Thinly sliced shallots fried until golden and crispy — a classic Thai garnish. Adds sweet, caramelized allium flavor and textural crunch. Shallots are in the allium family (onions, garlic, leeks). Relevant for guests with FODMAP sensitivities or allium intolerance.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry, Field Greens Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Pickled Shallots</div><div class="allergen-tags"><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">Shallots cold-pickled in white vinegar, sugar, salt, and water — bright, tangy, lightly sweet. House-made. Used in multiple dishes to balance richness or fatty components. Allium family. Can be omitted or served on the side as an approved modifier in all dishes they appear in.</div>
+<div class="ing-found"><strong>Found in</strong> Field Greens Salad, Thai Ceviche, Red Curry Sausage</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Roasted Onions</div><div class="allergen-tags"><span class="allergen-tag tag-allium">Allium</span></div></div>
+<div class="ing-desc">Onions roasted until sweet and jammy — used as a garnish and flavor element in the massaman curry. Allium family. An approved modifier — guests may have them removed or on the side.</div>
+<div class="ing-found"><strong>Found in</strong> Massaman Curry</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Chili Rice Puff</div></div>
+<div class="ing-desc">Puffed rice (or pad thai noodles, fried at high temp) dusted with chili powder, salt, and citric acid. Provides crunch and a mild savory-spice note in the beet salad. Made from rice, naturally gluten-free by grain — though kitchen cross-contamination may apply. The "flamin' hot"-inspired element of the dish.</div>
+<div class="ing-found"><strong>Found in</strong> Beet Salad</div>
+</div>
+<div class="ingredient-card">
+<div class="ing-top"><div class="ing-name">Vodka <em>(tempura)</em></div><div class="allergen-tags"><span class="allergen-tag tag-alcohol">Alcohol</span></div></div>
+<div class="ing-desc">Vodka is used in the tempura batter for the cauliflower. The alcohol evaporates rapidly in the hot oil, creating a lighter, crispier batter compared to water-based batters. The resulting dish contains negligible alcohol, but the presence of alcohol in the kitchen process should be disclosed to guests who avoid it entirely.</div>
+<div class="ing-found"><strong>Found in</strong> Hot Fried Cauliflower (tempura batter)</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Sesame Seeds <em>(toasted)</em></div><div class="allergen-tags"><span class="allergen-tag tag-sesame">Sesame</span></div></div>
+<div class="ing-desc">Toasted sesame seeds used as a finishing garnish on the red curry with roasted vegetables — adds a nutty crunch and visual finish. Sesame is one of the major FDA-recognized allergens. Can be omitted on request as an approved modification.</div>
+<div class="ing-found"><strong>Found in</strong> Red Curry w/ Roasted Veg</div>
+</div>
+<div class="ingredient-card alert-border">
+<div class="ing-top"><div class="ing-name">Fried Egg</div><div class="allergen-tags"><span class="allergen-tag tag-egg">Egg</span></div></div>
+<div class="ing-desc">Fried to order at high heat (420°F) in soybean oil for crispy, lacy edges and a runny yolk — served over the rice in the krapao. A standard component of that dish, not a garnish. Can be removed on request, or an extra egg can be added for a charge. Major egg allergen — always confirm before serving.</div>
+<div class="ing-found"><strong>Found in</strong> Smoked Pork Krapao (standard); Wok-Fried Yu Choy (on request)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Food Bible</span>
+<span>Food Ingredient Glossary · Page 5</span>
+</div>
+</div>
+<!-- ══════════════════ PAGE 6: ALLERGEN QUICK REFERENCE ══════════════════ -->
+<div class="glossary-page"><div class="top-bar"></div><div class="accent-bar"></div><div class="page-header"><div class="logo">eem</div><div class="doc-label">Food Glossary · Specials &amp; Desserts</div></div><div class="page-content"><div class="category" data-section-name="Specials and Desserts" id="section-specials-desserts"><div class="category-header"><div class="category-icon icon-protein">🔥</div><div><div class="category-label">Addendum</div><div class="category-name">Specials &amp; Desserts</div></div><div class="category-rule"></div></div><div class="ingredient-grid"><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Pork Steak Coppa <em>(Tuesday special)</em></div><div class="allergen-tags"><span class="allergen-tag tag-pork">Pork</span><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-nightshade">Nightshade</span></div></div><div class="ing-desc">A 6 oz cooked pork coppa steak smoked 5-8 hours over Lazzari mesquite charcoal, then sliced, glazed to order, and finished with toasted rice powder. Served as a hands-on Thai BBQ platter with apple som tam, nam prik num, lettuce, cucumber, cilantro, lime, and sticky rice.</div><div class="ing-found"><strong>Found in</strong> Pork Steak Tuesday Special</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Smoked Baby Back Ribs <em>(Wednesday special)</em></div><div class="allergen-tags"><span class="allergen-tag tag-pork">Pork</span><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-sesame">Sesame</span></div></div><div class="ing-desc">A half rack of pork baby back ribs, usually 6-7 ribs, smoked 5-8 hours over Lazzari mesquite charcoal. Finished with pork glaze, nam tok dressing, herb salad, fried shallots, toasted rice powder, and toasted sesame.</div><div class="ing-found"><strong>Found in</strong> Smoked Baby Back Ribs Wednesday Special</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Pork Glaze</div><div class="allergen-tags"><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span></div></div><div class="ing-desc">A syrupy glaze of palm sugar, fish sauce, lemongrass, garlic, and black pepper. It seasons and glosses the pork specials, adding sweet, salty, aromatic depth. Contains fish sauce and allium.</div><div class="ing-found"><strong>Found in</strong> Pork Steak, Smoked Baby Back Ribs</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">BBQ Mop</div><div class="allergen-tags"><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-nightshade">Nightshade</span></div></div><div class="ing-desc">A cooking mop made with white vinegar, beef tallow, red curry powder, and Worcestershire. It keeps the pork moist during smoking and adds savory depth. Worcestershire commonly contains anchovy and the red curry powder brings nightshade.</div><div class="ing-found"><strong>Found in</strong> Pork Steak, Smoked Baby Back Ribs</div></div><div class="ingredient-card"><div class="ing-top"><div class="ing-name">Toasted Rice Powder <em>(khao khua)</em></div></div><div class="ing-desc">Sticky rice toasted with aromatics like lemongrass and makrut lime leaf, then ground into a coarse powder. Adds nutty aroma, texture, and a classic nam tok / laab-style finish. Not a sticky rice side; it is used as seasoning and garnish.</div><div class="ing-found"><strong>Found in</strong> Pork Steak, Smoked Baby Back Ribs</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Apple Som Tam</div><div class="allergen-tags"><span class="allergen-tag tag-shellfish">Shellfish</span><span class="allergen-tag tag-nut">Peanut</span><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-nightshade">Nightshade</span></div></div><div class="ing-desc">A Tuesday-special salad built from apple, tomato, shallot, peanuts, long beans, galangal, Thai chili, dried shrimp, garlic, and tamarind-fish sauce dressing. Peanuts and shellfish are exclusive to this apple som tam on the Pork Steak platter and cannot be removed from that salad.</div><div class="ing-found"><strong>Found in</strong> Pork Steak Tuesday Special</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Nam Tok Dressing</div><div class="allergen-tags"><span class="allergen-tag tag-fish">Fish</span><span class="allergen-tag tag-allium">Allium</span><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-nightshade">Nightshade</span></div></div><div class="ing-desc">A bright, salty, spicy Thai dressing made with fish sauce, lime juice, garlic oil, sugar, and dried Thai chili powder. It gives the ribs their citrusy, savory, chile-lifted finish.</div><div class="ing-found"><strong>Found in</strong> Smoked Baby Back Ribs</div></div><div class="ingredient-card"><div class="ing-top"><div class="ing-name">Herb Salad <em>(ribs special)</em></div><div class="allergen-tags"><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-allium">Allium</span><span class="allergen-tag tag-cilantro">Cilantro</span></div></div><div class="ing-desc">A fresh herb and citrus salad with pomelo or grapefruit, sawtooth herb, dill, mint, sweet onion, and rice powder. It balances the richness of the ribs with brightness and texture.</div><div class="ing-found"><strong>Found in</strong> Smoked Baby Back Ribs</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">POG Sherbet <em>(dessert)</em></div><div class="allergen-tags"><span class="allergen-tag tag-coconut">Coconut</span><span class="allergen-tag tag-citrus">Citrus</span></div></div><div class="ing-desc">A vegan, dairy-free sherbet built from passion fruit puree, blood orange puree, guava puree, coconut milk, sugar, and glucose powder. POG stands for passion fruit, blood orange, and guava. Served as a scoop with an orchid garnish.</div><div class="ing-found"><strong>Found in</strong> POG Sherbet</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Coconut Panna Cotta <em>(dessert)</em></div><div class="allergen-tags"><span class="allergen-tag tag-coconut">Coconut</span><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-alcohol">Alcohol</span><span class="allergen-tag tag-sesame">Sesame</span><span class="allergen-tag tag-gelatin">Gelatin</span></div></div><div class="ing-desc">A chilled, set coconut-pandan panna cotta with lemongrass, mango granita, and black sesame. It is dairy free, gluten free, and egg free, but not vegan because the panna cotta is set with gelatin.</div><div class="ing-found"><strong>Found in</strong> Coconut Panna Cotta</div></div><div class="ingredient-card"><div class="ing-top"><div class="ing-name">Pandan</div></div><div class="ing-desc">A fragrant tropical leaf used to perfume coconut desserts. Its flavor is floral, grassy, vanilla-like, and distinctly Southeast Asian. In the panna cotta, it works with coconut and lemongrass to make the base aromatic without adding acidity.</div><div class="ing-found"><strong>Found in</strong> Coconut Panna Cotta</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Gelatin Sheets</div><div class="allergen-tags"><span class="allergen-tag tag-gelatin">Gelatin</span></div></div><div class="ing-desc">Animal collagen used to set the panna cotta into a silky chilled custard texture. This is the reason the dessert is not vegan or vegetarian even though it is dairy free.</div><div class="ing-found"><strong>Found in</strong> Coconut Panna Cotta</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Mango Granita</div><div class="allergen-tags"><span class="allergen-tag tag-citrus">Citrus</span><span class="allergen-tag tag-alcohol">Alcohol</span></div></div><div class="ing-desc">A frozen scraped-ice garnish made from mango puree, water, orange juice, lime, vodka, and sugar. It brings bright mango-citrus lift to the panna cotta and contains alcohol and citrus.</div><div class="ing-found"><strong>Found in</strong> Coconut Panna Cotta</div></div><div class="ingredient-card alert-border"><div class="ing-top"><div class="ing-name">Black Sesame</div><div class="allergen-tags"><span class="allergen-tag tag-sesame">Sesame</span><span class="allergen-tag tag-optional">Optional</span></div></div><div class="ing-desc">A crunchy sesame garnish on the Coconut Panna Cotta. It can be omitted on request, but if served it is a sesame allergen.</div><div class="ing-found"><strong>Found in</strong> Coconut Panna Cotta</div></div><div class="ingredient-card"><div class="ing-top"><div class="ing-name">Glucose Powder</div></div><div class="ing-desc">A refined sugar used in the POG sherbet to improve texture and scoopability. It helps keep the sherbet smooth rather than icy. Generally allergen-free.</div><div class="ing-found"><strong>Found in</strong> POG Sherbet</div></div><div class="ingredient-card"><div class="ing-top"><div class="ing-name">Orchid Garnish</div></div><div class="ing-desc">An edible-style decorative garnish used to finish the POG sherbet. It is a visual garnish only and does not change the core allergen profile of the dessert.</div><div class="ing-found"><strong>Found in</strong> POG Sherbet</div></div></div></div></div><div class="bottom-accent"></div><div class="page-footer"><span>EEM Thai BBQ · Food Bible</span><span>Food Ingredient Glossary · Page 6</span></div></div><div class="glossary-page">
+<div class="top-bar"></div>
+<div class="accent-bar"></div>
+<div class="page-header">
+<div class="logo">eem</div>
+<div class="doc-label">Ingredient Glossary · Allergen Quick Reference</div>
+</div>
+<div class="page-content">
+<div class="category" data-section-name="Allergen Map by Dish" id="section-allergen-map-by-dish">
+<div class="category-header">
+<div class="category-icon icon-spice">⚠️</div>
+<div>
+<div class="category-label">Quick Reference</div>
+<div class="category-name">Allergen Map by Dish</div>
+</div>
+<div class="category-rule"></div>
+</div>
+<p style="font-size:12.5px; color:#4a3e32; line-height:1.7; margin-bottom:20px;">Use this page to quickly cross-reference which allergens appear in which dishes. When a guest discloses a sensitivity or allergy, scan the relevant rows before the dish is ordered. When in doubt — ask the kitchen, not the guest to take the risk.</p>
+<div class="glossary-table-wrap"><table class="allergen-map" style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:24px;">
+<thead>
+<tr style="background:#1a1209; color:#fdf8f0;">
+<th style="padding:8px 10px; text-align:left; font-weight:600; letter-spacing:0.04em; font-family:'DM Sans',sans-serif; font-size:9.5px; text-transform:uppercase; min-width:130px;">Dish</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Fish</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Shell-fish</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Peanut</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Soy</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Gluten</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Allium</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Coconut</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Citrus</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Night-shade</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Dairy</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Alcohol</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Pork</th>
+<th style="padding:8px 5px; text-align:center; font-size:8.5px; font-family:'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:0.04em;">Sesame</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Massaman Curry</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Beet Salad</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">S&amp;S Fried Chicken</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Field Greens Salad</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Thai-Style Ceviche</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Papaya Salad</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Wok-Fried Yu Choy</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Hot Fried Cauliflower</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Red Curry Sausage</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Green Curry w/ Pork</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Jungle Curry w/ Brisket</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Red Curry w/ Roasted Veg</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">White Curry w/ Burnt Ends</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Roasted Mushroom Fried Rice</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Chopped BBQ Fried Rice</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;">
+<td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Smoked Pork Krapao</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td>
+<td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+<td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td>
+<td style="text-align:center; color:#ccc;"><span style="color:#c0374a; font-size:14px;">●</span></td>
+<td style="text-align:center; color:#ccc;">–</td>
+</tr>
+<tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;"><td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Pork Steak (Tue)</td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td><td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td></tr><tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;"><td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Baby Back Ribs (Wed)</td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td></tr><tr style="background:#fff7f0; border-bottom:1px solid #ecddc8;"><td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">POG Sherbet</td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td></tr><tr style="background:#fdf8f0; border-bottom:1px solid #ecddc8;"><td style="padding:8px 10px; font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#1a1209;">Coconut Panna Cotta</td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#c0374a; font-size:14px;">●</span></td><td style="text-align:center;"><span style="color:#ccc; font-size:16px;">-</span></td><td style="text-align:center;"><span style="color:#e8a020; font-size:12px; font-weight:700;">◑</span></td></tr></tbody>
+</table></div>
+<!-- LEGEND -->
+<div style="display:flex; gap:24px; align-items:center; margin-bottom:24px; flex-wrap:wrap;">
+<div style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:#4a3e32;"><span style="color:#c0374a; font-size:16px;">●</span> Present in dish</div>
+<div style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:#4a3e32;"><span style="color:#e8a020; font-size:14px; font-weight:700;">◑</span> Modifier available (removable)</div>
+<div style="display:flex; align-items:center; gap:8px; font-size:11.5px; color:#4a3e32;"><span style="color:#ccc; font-size:16px;">–</span> Not present</div>
+</div>
+<!-- STAFF NOTES BOX -->
+</div>
+</div>
+<div class="bottom-accent"></div>
+<div class="page-footer">
+<span>EEM Thai BBQ · Food Bible</span>
+<span>Food Ingredient Glossary · Page 7</span>
+</div>
+</div>
+<div class="glossary-page"><div class="top-bar"></div><div class="accent-bar"></div><div class="page-header"><div class="logo">eem</div><div class="doc-label">Food Glossary · Allergy Protocol</div></div><div class="page-content"><div class="category" data-section-name="Allergy Protocol Staff Notes" id="section-allergy-protocol"><div class="category-header"><div class="category-icon icon-spice">⚠️</div><div><div class="category-label">Staff Notes</div><div class="category-name">Allergy Protocol</div></div><div class="category-rule"></div></div><div style="background:#1a1209; padding:20px 22px;">
+<div style="font-size:9.5px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#e8a020; margin-bottom:12px;">Staff Notes — Allergy Protocol</div>
+<div style="font-size:12px; color:#d4c4ae; line-height:1.8;">
+<strong style="color:#fdf8f0;">Fish vs. shellfish are separate allergens.</strong> A guest allergic to shellfish may be fine with fish sauce - always confirm both. Never assume.<br/><br/>
+<strong style="color:#fdf8f0;">Soybean oil is in almost everything.</strong> Guests with severe soy allergies should be flagged to the kitchen immediately - it is our primary cooking oil.<br/><br/>
+<strong style="color:#fdf8f0;">Dried shrimp can be invisible.</strong> It dissolves into dressings like papaya salad and apple som tam. Always proactively disclose shellfish on those dishes.<br/><br/>
+<strong style="color:#fdf8f0;">The Red Curry Sausage contains pork casing and dairy.</strong> The meat is beef brisket, but the casing is pork intestine; milk powder is integral to the sausage mix and cannot be removed.<br/><br/>
+<strong style="color:#fdf8f0;">The ceviche is raw fish.</strong> Dinner only. Do not ring for lunch. Always tell the table before ordering, unprompted.<br/><br/>
+<strong style="color:#fdf8f0;">Shrimp paste vs. fish sauce vs. oyster sauce are separate seafood sources.</strong> White curry and jungle curry contain shrimp paste; green curry is shellfish free and does not contain shrimp paste. Krapao contains oyster sauce. These are pre-made sauce/paste components and cannot be removed.<br/><br/>
+<strong style="color:#fdf8f0;">White Curry and Smoked Pork Krapao cannot be made gluten free.</strong> White curry's burnt end sauce contains Golden Mountain soy sauce; krapao sauce contains oyster sauce. Both are integral.<br/><br/>
+<strong style="color:#fdf8f0;">Mushroom powder may remain even if whole mushrooms are removed.</strong> This matters most for guests with mushroom sensitivities asking about curry pastes.<br/><br/>
+<strong style="color:#fdf8f0;">Pork Steak apple som tam carries the peanut and shellfish flags.</strong> The pork platter itself contains seafood/fish, allium, citrus, soybean oil, nightshade, cilantro, and pork; peanuts and dried shrimp are specific to the apple som tam component.<br/><br/>
+<strong style="color:#fdf8f0;">Coconut Panna Cotta is dairy free, not vegan.</strong> Gelatin is the key guest-facing detail. Mango granita contains citrus and vodka; black sesame is optional.<br/><br/>
+<strong style="color:#fdf8f0;">POG Sherbet is vegan and dairy free, but contains coconut and citrus.</strong> POG means passion fruit, blood orange, and guava.
+</div></div></div></div><div class="bottom-accent"></div><div class="page-footer"><span>EEM Thai BBQ · Food Bible</span><span>Food Ingredient Glossary · Allergy Protocol</span></div></div></div>
+<script>
+(function() {
+  var input = document.getElementById('glossary-search');
+  var clearBtn = document.getElementById('clear-search');
+  var count = document.getElementById('search-count');
+  var noResults = document.getElementById('no-results');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ingredient-card'));
+  var categories = Array.prototype.slice.call(document.querySelectorAll('.category'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.glossary-page'));
+
+  function normalize(text) {
+    return (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function search() {
+    var raw = input.value || '';
+    var terms = normalize(raw).split(' ').filter(Boolean);
+
+    cards.forEach(function(card) {
+      card.classList.remove('search-hidden', 'search-match');
+    });
+    categories.forEach(function(category) { category.classList.remove('search-hidden'); });
+    pages.forEach(function(page) { page.classList.remove('search-hidden'); });
+    noResults.classList.remove('show');
+
+    if (!terms.length) {
+      count.textContent = 'Type to search the glossary';
+      return;
+    }
+
+    var visibleCards = 0;
+
+    categories.forEach(function(category) {
+      var sectionText = normalize(category.getAttribute('data-section-name') || category.textContent);
+      var sectionMatch = terms.every(function(term) { return sectionText.indexOf(term) !== -1; });
+      var categoryCards = Array.prototype.slice.call(category.querySelectorAll('.ingredient-card'));
+      var categoryHasMatch = false;
+
+      categoryCards.forEach(function(card) {
+        var cardText = normalize(card.textContent + ' ' + sectionText);
+        var cardMatch = sectionMatch || terms.every(function(term) { return cardText.indexOf(term) !== -1; });
+        if (cardMatch) {
+          card.classList.add('search-match');
+          categoryHasMatch = true;
+          visibleCards += 1;
+        } else {
+          card.classList.add('search-hidden');
+        }
+      });
+
+      if (!categoryHasMatch) category.classList.add('search-hidden');
+    });
+
+    pages.forEach(function(page) {
+      if (!page.querySelector('.category:not(.search-hidden)')) page.classList.add('search-hidden');
+    });
+
+    if (visibleCards === 0) {
+      noResults.classList.add('show');
+      count.textContent = '0 matches';
+    } else {
+      count.textContent = visibleCards + (visibleCards === 1 ? ' match' : ' matches');
+    }
+  }
+
+  function clearSearch() {
+    input.value = '';
+    search();
+  }
+
+  input.addEventListener('input', search);
+  clearBtn.addEventListener('click', function() {
+    clearSearch();
+    input.focus();
+  });
+
+  document.querySelectorAll('[data-clear-search="true"]').forEach(function(link) {
+    link.addEventListener('click', function() {
+      clearSearch();
+    });
+  });
+})();
+</script></body>
+</html>

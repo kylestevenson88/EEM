@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Fried Cauliflower - EEM Thai BBQ</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #fff;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .card {
+    width: 8.5in;
+    height: 11in;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-bar { height: 5px; background: #c0374a; flex: 0 0 auto; }
+  .accent-bar { height: 3px; background: #e8a020; flex: 0 0 auto; }
+
+  .header {
+    padding: 12px 34px 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .title-cluster { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .dish-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.05;
+  }
+
+  .title-pills { display: flex; gap: 5px; align-items: center; }
+
+  .title-pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1a5c35;
+    background: #ddf0e4;
+    white-space: nowrap;
+  }
+
+  .price-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .allergen-bar {
+    margin: 0 34px 7px;
+    border: 1px solid #c0374a;
+    border-radius: 8px;
+    padding: 6px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .allergen-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    margin-right: 4px;
+  }
+
+  .allergen-tag {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8b1a2a;
+    background: #f5dade;
+    border-radius: 20px;
+    padding: 2px 7px;
+  }
+
+  .allergen-tag.opt { color: #7a4800; background: #fdecd0; }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 34px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 195px;
+    flex: 0 0 auto;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #301005 0%, #7d3916 52%, #241107 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 195px;
+    overflow: hidden;
+  }
+
+  .photo-pane svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(70,29,12,0.92);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 2px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #3a2a1a;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 8.6px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .p-red    { background: #f5dade; color: #8b1a2a; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-green  { background: #ddf0e4; color: #1a5c35; }
+  .p-blue   { background: #dde8f5; color: #1a3a6e; }
+  .p-purple { background: #ecddf5; color: #4a1a6e; }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  .section-box {
+    margin: 7px 34px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 9px 21px 10px;
+    flex: 0 0 auto;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+  .knowledge p {
+    font-size: 11.2px;
+    color: #2a1a0a;
+    line-height: 1.52;
+  }
+
+  .knowledge em {
+    display: block;
+    font-size: 9.2px;
+    color: #b09070;
+    line-height: 1.45;
+    margin-top: 5px;
+  }
+
+  .callout {
+    background: #fdf3e0;
+    border: 1px solid #f0d8a0;
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+
+  .callout li {
+    font-size: 10px;
+    color: #2a1a0a;
+    line-height: 1.42;
+  }
+
+  .callout ul { list-style: none; }
+  .callout li { padding: 2px 0 2px 13px; position: relative; }
+  .callout li::before { content: '·'; position: absolute; left: 0; color: #e8a020; font-weight: 700; }
+
+  .prep-section {
+    margin: 7px 34px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .prep-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 8px 12px 8px;
+  }
+
+  .prep-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .prep-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.28;
+    color: #3a2a1a;
+  }
+
+  .prep-list li {
+    padding: 2.6px 0 2.6px 16px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+  }
+
+  .prep-list li:last-child { border-bottom: none; }
+  .prep-list li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 700;
+    font-size: 9.5px;
+    top: 3px;
+  }
+
+  .small-note {
+    font-size: 9px;
+    color: #b09070;
+    font-style: italic;
+    line-height: 1.35;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #eee3d4;
+  }
+
+  .mods-section {
+    margin: 7px 34px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 8px 21px 9px;
+    flex: 0 0 auto;
+  }
+
+  .mods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 20px; margin-top: 7px; }
+
+  .mod-type {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .mod-item {
+    font-size: 10.5px;
+    color: #3a2a1a;
+    padding: 3px 0;
+    border-bottom: 1px solid #f5ede0;
+    line-height: 1.35;
+  }
+
+  .mod-item:last-child { border-bottom: none; }
+  .locked { color:#8b1a2a; font-weight:700; }
+
+  .qr-section {
+    margin: 7px 34px 7px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 0 0 auto;
+  }
+
+  .qr-sq {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 9.8px; color: #5a4020; line-height: 1.42; }
+  .qr-copy strong { display: block; font-size: 10.2px; font-weight: 700; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { flex: 1; min-height: 0; }
+  .bottom-accent { height: 3px; background: #e8a020; flex: 0 0 auto; }
+  .bottom-bar { height: 5px; background: #c0374a; flex: 0 0 auto; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 6px 14px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+    flex: 0 0 auto;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="title-cluster">
+      <div class="dish-name">Hot Fried Cauliflower</div>
+      <div class="title-pills">
+        <span class="title-pill">Dairy Free</span>
+        <span class="title-pill">Egg Free</span>
+        <span class="title-pill">Citrus Free</span>
+      </div>
+    </div>
+    <div class="price-badge">$13</div>
+  </div>
+
+  <div class="allergen-bar">
+    <span class="allergen-label">Allergens ·</span>
+    <span class="allergen-tag">Seafood</span>
+    <span class="allergen-tag opt">Peanuts*</span>
+    <span class="allergen-tag">Gluten</span>
+    <span class="allergen-tag">Allium</span>
+    <span class="allergen-tag">Alcohol</span>
+    <span class="allergen-tag">Soybean Oil</span>
+    <span class="allergen-tag">Nightshade</span>
+    <span class="allergen-tag">Mushroom Powder</span>
+    <span class="allergen-tag">Cornstarch</span>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <svg viewBox="0 0 285 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="285" height="200" fill="#2b1006"/>
+        <ellipse cx="142" cy="130" rx="126" ry="72" fill="#7d3916" opacity="0.55"/>
+        <ellipse cx="142" cy="170" rx="106" ry="24" fill="#a97b4a" opacity="0.75"/>
+        <ellipse cx="142" cy="166" rx="106" ry="22" fill="#d8c28a"/>
+        <ellipse cx="142" cy="162" rx="96" ry="18" fill="#f1dfb0"/>
+        <ellipse cx="142" cy="164" rx="104" ry="22" fill="none" stroke="#b88758" stroke-width="1.4"/>
+        <!-- cabbage bed -->
+        <ellipse cx="142" cy="154" rx="83" ry="18" fill="#e6f0d5" opacity=".85"/>
+        <path d="M70 153 C103 137, 128 137, 160 153" stroke="#d9e9c6" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M116 153 C150 134, 178 138, 215 153" stroke="#eef5df" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M82 162 C119 151, 165 151, 207 162" stroke="#cfe3b8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+        <!-- crispy cauliflower clusters -->
+        <g opacity=".98">
+          <ellipse cx="99" cy="125" rx="24" ry="18" fill="#bb6f27" transform="rotate(-14,99,125)"/>
+          <ellipse cx="99" cy="119" rx="20" ry="14" fill="#de8f35" transform="rotate(-14,99,119)"/>
+          <circle cx="89" cy="116" r="8" fill="#eda64c"/>
+          <circle cx="103" cy="111" r="9" fill="#efa94d"/>
+          <circle cx="113" cy="119" r="8" fill="#df8c31"/>
+
+          <ellipse cx="132" cy="113" rx="25" ry="18" fill="#b96422" transform="rotate(6,132,113)"/>
+          <ellipse cx="132" cy="107" rx="21" ry="14" fill="#e09639" transform="rotate(6,132,107)"/>
+          <circle cx="122" cy="104" r="8" fill="#eeaa52"/>
+          <circle cx="137" cy="100" r="9" fill="#f0b05b"/>
+          <circle cx="148" cy="110" r="8" fill="#e08b30"/>
+
+          <ellipse cx="170" cy="122" rx="25" ry="18" fill="#b96924" transform="rotate(18,170,122)"/>
+          <ellipse cx="170" cy="116" rx="21" ry="14" fill="#df9036" transform="rotate(18,170,116)"/>
+          <circle cx="160" cy="113" r="8" fill="#eda54a"/>
+          <circle cx="174" cy="108" r="9" fill="#f0aa4d"/>
+          <circle cx="184" cy="118" r="8" fill="#df8b30"/>
+
+          <ellipse cx="116" cy="146" rx="25" ry="18" fill="#b96523" transform="rotate(-8,116,146)"/>
+          <ellipse cx="116" cy="140" rx="21" ry="14" fill="#e09336" transform="rotate(-8,116,140)"/>
+          <circle cx="106" cy="137" r="8" fill="#eca44b"/>
+          <circle cx="121" cy="132" r="9" fill="#f1ae55"/>
+          <circle cx="132" cy="142" r="8" fill="#df8d34"/>
+
+          <ellipse cx="153" cy="147" rx="26" ry="18" fill="#bd6b24" transform="rotate(7,153,147)"/>
+          <ellipse cx="153" cy="141" rx="22" ry="14" fill="#e39637" transform="rotate(7,153,141)"/>
+          <circle cx="143" cy="138" r="8" fill="#eda64b"/>
+          <circle cx="158" cy="133" r="9" fill="#f0ad55"/>
+          <circle cx="169" cy="143" r="8" fill="#df8d34"/>
+
+          <ellipse cx="188" cy="145" rx="24" ry="17" fill="#b65f21" transform="rotate(-11,188,145)"/>
+          <ellipse cx="188" cy="139" rx="20" ry="13" fill="#dd8c34" transform="rotate(-11,188,139)"/>
+          <circle cx="179" cy="136" r="8" fill="#eba14a"/>
+          <circle cx="192" cy="131" r="8" fill="#eea84f"/>
+          <circle cx="202" cy="140" r="7" fill="#da842e"/>
+        </g>
+        <!-- sauce gloss and char -->
+        <path d="M82 128 Q117 108 153 113 Q183 118 207 136" stroke="#b62a1a" stroke-width="3" fill="none" opacity=".5"/>
+        <path d="M98 151 Q132 136 171 144 Q191 148 209 154" stroke="#f0a03a" stroke-width="2" fill="none" opacity=".36"/>
+        <circle cx="94" cy="122" r="2" fill="#5b210b" opacity=".55"/>
+        <circle cx="141" cy="104" r="2.1" fill="#5b210b" opacity=".50"/>
+        <circle cx="171" cy="139" r="2" fill="#5b210b" opacity=".55"/>
+        <circle cx="194" cy="134" r="1.8" fill="#5b210b" opacity=".50"/>
+        <!-- peanuts and green onion -->
+        <ellipse cx="86" cy="145" rx="6" ry="3" fill="#c9933a" transform="rotate(-18,86,145)"/>
+        <ellipse cx="128" cy="154" rx="6" ry="3" fill="#d6a04a" transform="rotate(20,128,154)"/>
+        <ellipse cx="183" cy="154" rx="6" ry="3" fill="#c9933a" transform="rotate(36,183,154)"/>
+        <ellipse cx="153" cy="123" rx="6" ry="3" fill="#d6a04a" transform="rotate(-28,153,123)"/>
+        <circle cx="111" cy="132" r="2.2" fill="#65a84d"/>
+        <circle cx="147" cy="118" r="2" fill="#65a84d"/>
+        <circle cx="176" cy="133" r="2.1" fill="#65a84d"/>
+        <circle cx="136" cy="151" r="2" fill="#65a84d"/>
+        <!-- steam and heat -->
+        <path d="M110 88 Q105 79 111 70 Q116 61 110 52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M146 86 Q141 76 147 67 Q152 58 146 49" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M179 91 Q184 80 178 71 Q173 62 179 53" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M77 116 C91 112, 98 119, 104 129" stroke="#c51d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M206 115 C221 116, 227 126, 230 138" stroke="#c51d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="float-tag">Tempura Fried · Tossed to Order</div>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Tempura fried cauliflower tossed to order in a fiery, funky hot sauce with chili jam, fish sauce, peanuts, and green onion. Crispy, bold, savory, and spicy."</p>
+      </div>
+      <div class="divider-h"></div>
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-red">Spicy &amp; Fiery</span>
+          <span class="pill p-amber">Chili Jam</span>
+          <span class="pill p-purple">Funky Fish Sauce</span>
+          <span class="pill p-green">Crispy Tempura</span>
+          <span class="pill p-blue">Peanut Crunch</span>
+          <span class="pill p-red">Allium Heat</span>
+        </div>
+      </div>
+      <div class="divider-h"></div>
+      <div>
+        <div class="sec-eyebrow">Dietary Notes</div>
+        <div class="pills">
+          <span class="pill p-green">Dairy Free</span>
+          <span class="pill p-green">Egg Free</span>
+          <span class="pill p-green">Citrus Free</span>
+          <span class="pill p-amber">Optional Nut Free</span>
+          <span class="pill p-red">Not Gluten Free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box two-col">
+    <div class="knowledge">
+      <div class="sec-eyebrow">Know the Dish</div>
+      <div class="sec-head">Why this cauliflower works</div>
+      <p>Cauliflower is par-cooked, coated in tempura batter with vodka, mushroom powder, cornstarch, AP flour, and rice flour, then fried to order. The hot sauce layers garlic oil, shallot oil, fish sauce, mirin, vinegar, fried chili crisp, and chili jam.</p>
+      <em>Great for guests who want a crispy, spicy shareable vegetable dish with deep savory heat.</em>
+    </div>
+    <div class="callout">
+      <div class="sec-eyebrow" style="color:#c0374a;">Guest Navigation</div>
+      <ul>
+        <li><strong>Gluten-sensitive:</strong> cannot be made gluten free because of the tempura batter.</li>
+        <li><strong>Seafood:</strong> fish sauce is built into the hot sauce and chili jam.</li>
+        <li><strong>Peanuts:</strong> can be omitted or served on the side.</li>
+        <li><strong>Sauce:</strong> can be served on the side, with extra available on request.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prep-section">
+    <div class="prep-card">
+      <div class="prep-title">Plate Build</div>
+      <ul class="prep-list">
+        <li data-n="·">Shredded cabbage - garnish base on the plate</li>
+        <li data-n="·">Tempura fried cauliflower - par-cooked, battered, then fried to order</li>
+        <li data-n="·">Hot sauce - tossed with cauliflower unless modified</li>
+        <li data-n="·">Peanuts - toasted and chopped; omit or side on request</li>
+        <li data-n="·">Green onion - garnish, tossed in</li>
+      </ul>
+      <p class="small-note">Build order: cabbage first, then sauced cauliflower on top. Finish with peanuts and green onion unless modified.</p>
+    </div>
+
+    <div class="prep-card">
+      <div class="prep-title">Prep Notes</div>
+      <ul class="prep-list">
+        <li data-n="·"><strong>Tempura batter:</strong> vodka, mushroom powder, cornstarch, AP flour, and rice flour</li>
+        <li data-n="·"><strong>Hot sauce:</strong> garlic oil, shallot oil, fish sauce, mirin, white vinegar, fried chili crisp, and chili jam</li>
+        <li data-n="·"><strong>Chili jam:</strong> Thai chillies, California peppers, galangal, shallot, garlic, fish sauce, and tamarind</li>
+        <li data-n="·"><strong>Finish:</strong> fry to order, toss in hot sauce, plate over cabbage</li>
+      </ul>
+      <p class="small-note">Allergens: seafood, peanuts, gluten, allium, alcohol, soybean oil, nightshade, mushroom powder, and cornstarch.</p>
+    </div>
+  </div>
+
+  <div class="mods-section">
+    <div class="sec-eyebrow" style="margin-bottom:2px;">Approved Modifications</div>
+    <div class="mods-grid">
+      <div>
+        <div class="mod-type">No ·</div>
+        <div class="mod-item">Peanuts</div>
+      </div>
+      <div>
+        <div class="mod-type">On the Side ·</div>
+        <div class="mod-item">Peanuts</div>
+        <div class="mod-item">Negi / green onion</div>
+        <div class="mod-item">Sauce</div>
+      </div>
+      <div>
+        <div class="mod-type">Free Add ·</div>
+        <div class="mod-item">Extra sauce</div>
+      </div>
+    </div>
+    <p class="small-note">Cannot be made gluten free. No substitutions beyond approved mods.</p>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="38" height="38" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>The Hot Fried Cauliflower Process: Tempura, Sauce, and Plating Notes</strong>
+      Scan for the full walkthrough video. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

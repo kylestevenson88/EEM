@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathfinder N/A Negroni — EEM Thai BBQ</title>
+<meta name="description" content="Pathfinder N/A Negroni — EEM Thai BBQ, Portland">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 260px !important; }
+    .build-section { grid-template-columns: 1fr !important; }
+    .build-section > div:last-child { border-top: 1px solid #eee3d4; padding-top: 12px; margin-top: 4px; }
+    .header, .top-section, .build-section, .notes-section, .qr-section {
+      margin-left: 18px !important;
+      margin-right: 18px !important;
+    }
+  }
+
+  .top-bar { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  .header {
+    padding: 16px 38px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .na-badge {
+    background: #ddf0e4;
+    color: #1a5c35;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    align-self: center;
+    margin-top: 4px;
+  }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .top-section {
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    margin: 0 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8dece;
+    min-height: 300px;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #e84a1e 0%, #c03020 40%, #7a1a10 75%, #3d0808 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(192,55,74,0.82);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255,255,255,0.35);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .p-red   { background: #f5dade; color: #8b1a2a; }
+  .p-amber { background: #fdecd0; color: #7a4800; }
+  .p-green { background: #ddf0e4; color: #1a5c35; }
+  .p-blue  { background: #dde8f5; color: #1a3a6e; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .divider-h {
+    border: none;
+    border-top: 1px solid #eee3d4;
+  }
+
+  /* 21+ disclaimer box */
+  .disclaimer-box {
+    margin: 12px 38px 0;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-left: 3px solid #e8a020;
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .disclaimer-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .disclaimer-text {
+    font-size: 10.5px;
+    color: #5a4020;
+    line-height: 1.65;
+  }
+
+  .disclaimer-text strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #c0374a;
+    margin-bottom: 2px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Build section */
+  .build-section {
+    margin: 12px 38px 0;
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 12px;
+    padding: 14px 24px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+  }
+
+  .build-col-head {
+    grid-column: span 2;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .build-table tr { border-bottom: 1px solid #f0e8d8; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 5px 0; vertical-align: top; }
+
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 62px;
+  }
+
+  .build-table .ing { color: #2a1a0a; }
+
+  .build-table .note-row td {
+    color: #b09070;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 1px 0 4px;
+  }
+
+  /* Negroni notes section */
+  .notes-section {
+    margin: 12px 38px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .notes-card {
+    background: #fff;
+    border: 1px solid #e8dece;
+    border-radius: 10px;
+    padding: 11px 13px 13px;
+  }
+
+  .notes-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .notes-body {
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #3a2a1a;
+  }
+
+  .notes-body p { margin-bottom: 6px; }
+  .notes-body p:last-child { margin-bottom: 0; }
+
+  .contrast-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .contrast-item {
+    display: flex;
+    gap: 6px;
+    font-size: 10px;
+    line-height: 1.5;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .contrast-trad { background: #f5dade; }
+  .contrast-pf   { background: #ddf0e4; }
+
+  .contrast-label {
+    font-weight: 500;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-top: 1px;
+  }
+
+  .trad-label { color: #8b1a2a; }
+  .pf-label   { color: #1a5c35; }
+  .contrast-desc { color: #3a2a1a; }
+
+  /* QR section */
+  .qr-section {
+    margin: 12px 38px 20px;
+    background: #fff8ee;
+    border: 1px solid #f0d8b0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qr-sq {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10.5px; color: #5a4020; line-height: 1.6; }
+  .qr-copy strong { display: block; font-size: 11px; font-weight: 500; color: #c0374a; margin-bottom: 2px; }
+
+  .spacer { flex: 1; }
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+    border-top: 1px solid #eee3d4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <div class="header">
+    <div class="drink-name">
+      Pathfinder <em style="margin-left:6px;">Negroni</em>
+      <span class="na-badge">Non-Alcoholic</span>
+    </div>
+    <div class="glass-badge">Small Rocks Glass</div>
+  </div>
+
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Can Pour · On the Rocks</div>
+      <div class="photo-hint">Insert photo</div>
+      <!-- Rocks glass illustration -->
+      <svg width="130" height="220" viewBox="0 0 130 220">
+        <!-- glass body -->
+        <path d="M28 60 L20 185 Q20 195 30 195 L100 195 Q110 195 110 185 L102 60 Z" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+        <!-- ice cubes -->
+        <rect x="35" y="115" width="24" height="22" rx="3" fill="rgba(255,255,255,0.28)" transform="rotate(-8,47,126)"/>
+        <rect x="62" y="108" width="22" height="20" rx="3" fill="rgba(255,255,255,0.22)" transform="rotate(5,73,118)"/>
+        <rect x="48" y="130" width="20" height="19" rx="3" fill="rgba(255,255,255,0.18)" transform="rotate(-3,58,139)"/>
+        <!-- liquid fill -->
+        <path d="M30 100 L25 185 Q25 190 30 190 L100 190 Q105 190 105 185 L100 100 Z" fill="#c03020" opacity="0.72"/>
+        <!-- surface gloss -->
+        <path d="M30 100 L100 100" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <!-- can illustration -->
+        <rect x="80" y="48" width="32" height="60" rx="5" fill="#d84a1a" opacity="0.92"/>
+        <rect x="80" y="48" width="32" height="8" rx="5" fill="#c03818" opacity="0.7"/>
+        <rect x="80" y="100" width="32" height="8" rx="5" fill="#c03818" opacity="0.7"/>
+        <text x="96" y="72" font-family="sans-serif" font-size="5.5" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="700" letter-spacing="0.5">THE</text>
+        <text x="96" y="80" font-family="sans-serif" font-size="5.5" fill="rgba(255,255,255,0.9)" text-anchor="middle" font-weight="700" letter-spacing="0.5">PATHFINDER</text>
+        <text x="96" y="90" font-family="sans-serif" font-size="4.5" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="0.5">NEGRONI</text>
+        <!-- orange swatch resting on glass -->
+        <ellipse cx="62" cy="97" rx="18" ry="9" fill="#f07820" opacity="0.92" transform="rotate(-12,62,97)"/>
+        <ellipse cx="62" cy="97" rx="10" ry="5" fill="#faa040" opacity="0.45" transform="rotate(-12,62,97)"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"Bold, bittersweet, and beautifully complex — The Pathfinder Negroni delivers the spirit of the classic with zero alcohol. Poured right from the can over a few rocks, rubbed orange on the rim. All the ritual, none of the proof."</p>
+      </div>
+
+      <div class="divider-h"></div>
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-amber">Orange Peel</span>
+          <span class="pill p-red">Bittersweet</span>
+          <span class="pill p-green">Herbaceous Pine</span>
+          <span class="pill p-red">Mildly Bitter</span>
+          <span class="pill p-amber">Citrus Zest</span>
+          <span class="pill p-green">Botanical</span>
+        </div>
+        <p class="sub-note">Great for: N/A curious · negroni fans · bitter-forward lovers · designated driver who wants something serious</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21+ Disclaimer -->
+  <div class="disclaimer-box">
+    <div class="disclaimer-icon">⚠</div>
+    <div class="disclaimer-text">
+      <strong>Why 21+ for a Non-Alcoholic Drink?</strong>
+      The Pathfinder is made with 100% natural ingredients and contains less than 0.5% ABV — the legal threshold for "non-alcoholic" — but Oregon law still requires us to card for any product marketed as a cocktail alternative and sold at a licensed bar. We follow the same age verification for all cocktails, alcoholic or not, to stay in compliance. Guests under 21 are always welcome to ask about our non-licensed soft drinks.
+    </div>
+  </div>
+
+  <!-- Build Spec -->
+  <div class="build-section">
+    <div class="build-col-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink</div>
+      <div class="sec-head" style="margin:0;">Method: Pour Over Ice · Can Served Alongside</div>
+    </div>
+
+    <table class="build-table">
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400;">step 1</td>
+        <td class="ing">Pack rocks glass with 2–3 ice cubes</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400;">step 2</td>
+        <td class="ing">Rub orange swatch around the rim</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400;">step 3</td>
+        <td class="ing">Pour roughly half the can over the ice</td>
+      </tr>
+      <tr class="note-row">
+        <td colspan="2">— no shaking, no stirring, no dilution needed —</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400;">garnish</td>
+        <td class="ing">Rest orange swatch on ice in glass</td>
+      </tr>
+      <tr>
+        <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9.5px; color:#b09070; font-weight:400;">serve</td>
+        <td class="ing">Remaining can on the side</td>
+      </tr>
+    </table>
+
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:5px;">Notes for the Bar</div>
+      <ul style="list-style:none; padding:0; font-size:11px; color:#3a2a1a; line-height:1.7;">
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Rub the swatch firmly around the full rim — the orange oil is the aromatics for this drink.</li>
+        <li style="padding:4px 0 4px 14px; position:relative; border-bottom:1px solid #f0e8d8;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Don't overpour — guest finishes the rest from the can. Let them control it.</li>
+        <li style="padding:4px 0 4px 14px; position:relative;"><span style="position:absolute;left:0;color:#e8a020;">·</span>Serve the can label-forward so the guest sees The Pathfinder branding.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Negroni Notes -->
+  <div class="notes-section">
+    <div class="notes-card">
+      <div class="notes-title">What Is a Negroni?</div>
+      <div class="notes-body">
+        <p>The classic negroni is one of the most iconic cocktails in the world — equal parts gin, Campari, and sweet vermouth, stirred with ice and served over a single rock with an orange peel.</p>
+        <p>It's known for being uncompromisingly bitter-forward, aromatic, and spirit-driven. The kind of drink serious cocktail drinkers order to signal they mean business.</p>
+      </div>
+    </div>
+    <div class="notes-card">
+      <div class="notes-title">How This Is Different</div>
+      <div class="notes-body">
+        <p>The Pathfinder captures the bitter-botanical soul of a negroni without the alcohol. The profile is familiar — orange, herbal pine, mildly bitter — but it's lighter on the palate and slightly softer on the bitterness edge.</p>
+        <div class="contrast-row">
+          <div class="contrast-item contrast-trad">
+            <span class="contrast-label trad-label">Classic</span>
+            <span class="contrast-desc">Spirit-forward, warming, deep bitterness, boozy weight</span>
+          </div>
+          <div class="contrast-item contrast-pf">
+            <span class="contrast-label pf-label">Pathfinder</span>
+            <span class="contrast-desc">Botanical, refreshing, gentle bitterness, crisp finish</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="42" height="42" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Training Video — See a Drink Made</strong>
+      Scan to watch the build: ice selection, rim technique, pour, garnish placement, and can presentation. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;·&nbsp; Portland, Oregon &nbsp;·&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>

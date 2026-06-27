@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Pac — EEM Thai BBQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1a0e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; }
+    .top-section { grid-template-columns: 1fr !important; }
+    .photo-pane { min-height: 220px !important; }
+    .build-inner { grid-template-columns: 1fr !important; }
+    .build-inner > div:last-child { border-left: none !important; border-top: 1px solid #eee3d4; padding-left: 0 !important; padding-top: 12px; margin-top: 4px; }
+    .prep-section { grid-template-columns: 1fr !important; }
+  }
+
+  @media print {
+    @page { size: 8.5in 11in; margin: 0; }
+    body {
+      padding: 0 !important;
+      min-height: 11in;
+      height: 11in;
+      align-items: stretch;
+      background: #fdf8f0 !important;
+    }
+    .card {
+      max-width: none !important;
+      width: 8.5in !important;
+      height: 11in !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+    }
+    .photo-pane { min-height: 150px !important; }
+    .photo-pane svg { width: 85px !important; height: 170px !important; }
+    .info-pane { padding: 10px 22px !important; gap: 5px !important; }
+    .desc { line-height: 1.5 !important; font-size: 12px !important; }
+    .build-section { padding: 7px 38px 8px !important; }
+    .build-head { margin-bottom: 5px !important; padding-bottom: 4px !important; }
+    .build-table td { padding: 2.5px 0 !important; }
+    .bar-notes li { padding: 3px 0 3px 14px !important; }
+    .knowledge-section { padding: 6px 38px !important; gap: 12px !important; }
+    .knowledge-icon { width: 34px !important; height: 34px !important; }
+    .knowledge-title { font-size: 11px !important; margin-bottom: 2px !important; }
+    .knowledge-text { font-size: 10px !important; line-height: 1.5 !important; }
+    .prep-col { padding: 7px 22px 8px !important; }
+    .prep-col-title { margin-bottom: 4px !important; padding-bottom: 3px !important; font-size: 13px !important; }
+    .prep-ing-table td { padding: 2.5px 0 !important; }
+    .steps-list li { padding: 2px 0 2px 20px !important; }
+    .timer-callout { margin: 4px 0 0 !important; padding: 4px 9px !important; }
+    .qr-section { padding: 6px 38px !important; }
+    .digital-footer { padding: 6px !important; }
+  }
+
+  .card {
+    width: 100%;
+    max-width: 750px;
+    background: #fdf8f0;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ── TOP BARS ── */
+  .top-bar    { height: 5px; background: #c0374a; }
+  .accent-bar { height: 3px; background: #e8a020; }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 11px 38px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drink-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #c0374a;
+    line-height: 1.1;
+  }
+  .drink-name em { color: #e8a020; font-style: italic; }
+
+  .glass-badge {
+    background: #c0374a;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── TOP SECTION: photo + info, full-width flush ── */
+  .top-section {
+    display: grid;
+    grid-template-columns: 335px 1fr;
+    border-top: 1px solid #e8dece;
+    border-bottom: 1px solid #e8dece;
+  }
+
+  .photo-pane {
+    background: linear-gradient(160deg, #2e1a3d 0%, #6e2a1a 35%, #b85a28 65%, #e8a020 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 260px;
+  }
+
+  .float-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: rgba(42,26,14,0.75);
+    color: #fff;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .photo-hint {
+    position: absolute;
+    top: 10px; right: 10px;
+    color: rgba(255,255,255,0.4);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .info-pane {
+    background: #fff;
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border-left: 1px solid #e8dece;
+  }
+
+  .sec-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 3px;
+  }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #3a2a1a;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+
+  .pill {
+    border-radius: 3px;
+    padding: 3px 10px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+  .p-red    { background: #f5dade; color: #8b1a2a; }
+  .p-amber  { background: #fdecd0; color: #7a4800; }
+  .p-green  { background: #ddf0e4; color: #1a5c35; }
+  .p-blue   { background: #dde8f5; color: #1a3a6e; }
+  .p-purple { background: #eeecfd; color: #3a2a7a; }
+
+  .sub-note {
+    font-size: 9.5px;
+    color: #9a7a50;
+    line-height: 1.6;
+    margin-top: 3px;
+  }
+
+  .divider-h { border: none; border-top: 1px solid #eee3d4; }
+
+  /* ── BUILD SECTION: full-width, no card border ── */
+  .build-section {
+    padding: 12px 38px 14px;
+    border-bottom: 1px solid #e8dece;
+  }
+
+  .build-head {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .build-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+
+  .build-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .build-table tr { border-bottom: 1px solid #f0e8d8; }
+  .build-table tr:last-child { border-bottom: none; }
+  .build-table td { padding: 4px 0; vertical-align: top; }
+  .build-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 62px;
+  }
+  .build-table .ing { color: #2a1a0a; }
+  .build-table .note-row td {
+    color: #b09070;
+    font-size: 9.5px;
+    font-style: italic;
+    padding: 2px 0 4px;
+  }
+
+  .bar-notes-head {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 8px;
+  }
+
+  .bar-notes {
+    list-style: none;
+    padding: 0;
+    font-size: 11px;
+    color: #3a2a1a;
+    line-height: 1.65;
+  }
+  .bar-notes li {
+    padding: 4px 0 4px 14px;
+    position: relative;
+    border-bottom: 1px solid #f0e8d8;
+  }
+  .bar-notes li:last-child { border-bottom: none; }
+  .bar-notes li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: bold;
+  }
+
+  /* ── KNOWLEDGE BOX ── */
+  .knowledge-section {
+    padding: 11px 38px;
+    border-bottom: 1px solid #e8dece;
+    background: #f0f8f0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .knowledge-icon {
+    width: 42px;
+    height: 42px;
+    background: #2a6a3a;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .knowledge-body {}
+
+  .knowledge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a5c35;
+    margin-bottom: 4px;
+  }
+
+  .knowledge-text {
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: #2a3a2a;
+  }
+
+  .knowledge-section-sherry {
+    background: #fbeee0;
+  }
+  .knowledge-icon-sherry {
+    background: #8b2a1a;
+  }
+  .knowledge-title-sherry {
+    color: #8b2a1a;
+  }
+  .knowledge-section-sherry .knowledge-text {
+    color: #4a2e1a;
+  }
+
+  /* ── PREP SECTION ── */
+  .prep-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #e8dece;
+  }
+
+  .prep-col {
+    padding: 12px 22px 14px;
+  }
+
+  .prep-col:first-child {
+    border-right: 1px solid #e8dece;
+  }
+
+  .prep-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 7px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee3d4;
+  }
+
+  .batch-badge {
+    display: inline-block;
+    background: #f5dade;
+    color: #8b1a2a;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+
+  /* prep ingredient table — same style as build spec */
+  .prep-ing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .prep-ing-table tr { border-bottom: 1px solid #f0e8d8; }
+  .prep-ing-table tr:last-child { border-bottom: none; }
+  .prep-ing-table td { padding: 4px 0; vertical-align: top; }
+  .prep-ing-table .meas {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    width: 58px;
+    white-space: nowrap;
+  }
+  .prep-ing-table .ing { color: #2a1a0a; font-size: 10.5px; }
+  .prep-ing-table .note-row td {
+    color: #b09070;
+    font-size: 9px;
+    font-style: italic;
+    padding: 1px 0 3px;
+  }
+
+  .steps-eyebrow {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8a020;
+    margin-bottom: 6px;
+    margin-top: 2px;
+  }
+
+  .steps-list {
+    list-style: none;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #3a2a1a;
+    counter-reset: step-counter;
+  }
+  .steps-list li {
+    padding: 3px 0 3px 20px;
+    position: relative;
+    border-bottom: 1px solid #f5ede0;
+    counter-increment: step-counter;
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .steps-list li::before {
+    content: counter(step-counter) ".";
+    position: absolute;
+    left: 0;
+    color: #e8a020;
+    font-weight: 500;
+    font-size: 9.5px;
+    top: 4px;
+  }
+
+  .change-note { color: #b09070; font-style: italic; font-size: 9px; }
+  .batch-yields {
+    font-size: 9px;
+    color: #9a7a50;
+    font-style: italic;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid #f0e8d8;
+  }
+
+  /* timer callout for the wakame infusion */
+  .timer-callout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fdecd0;
+    border: 1px solid #f0d4a0;
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin: 8px 0;
+  }
+  .timer-callout .timer-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .timer-callout .timer-text {
+    font-size: 10px;
+    color: #7a4800;
+    line-height: 1.5;
+  }
+  .timer-callout .timer-text strong { color: #5a3400; }
+
+  /* ── QR SECTION ── */
+  .qr-section {
+    padding: 11px 38px;
+    background: #fffbf2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid #e8dece;
+  }
+
+  .qr-sq {
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: #1a1a1a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-copy { font-size: 10.5px; color: #5a4020; line-height: 1.6; }
+  .qr-copy strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c0374a;
+    margin-bottom: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .bottom-accent { height: 3px; background: #e8a020; }
+  .bottom-bar    { height: 5px; background: #c0374a; }
+
+  .digital-footer {
+    text-align: center;
+    padding: 11px;
+    font-size: 9.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #c0374a;
+    background: #fdf8f0;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="accent-bar"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="drink-name">3 <em>Pac</em></div>
+    <div class="glass-badge">Rocks Glass</div>
+  </div>
+
+  <!-- TOP SECTION -->
+  <div class="top-section">
+    <div class="photo-pane">
+      <div class="float-tag">Rye &amp; Sherry, Stirred</div>
+      <div class="photo-hint">Insert photo</div>
+      <svg width="130" height="260" viewBox="0 0 150 290">
+        <rect x="28" y="100" width="94" height="160" rx="5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+        <rect x="30" y="102" width="90" height="156" rx="3" fill="#5a2a14" opacity="0.82"/>
+        <rect x="42" y="120" width="28" height="22" rx="3" fill="rgba(255,255,255,0.16)"/>
+        <rect x="82" y="160" width="24" height="20" rx="3" fill="rgba(255,255,255,0.13)"/>
+        <rect x="58" y="200" width="22" height="18" rx="3" fill="rgba(255,255,255,0.12)"/>
+        <ellipse cx="107" cy="96" rx="22" ry="11" fill="#f07820" opacity="0.92" transform="rotate(-18,107,96)"/>
+        <ellipse cx="107" cy="96" rx="11" ry="5.5" fill="#faa040" opacity="0.5" transform="rotate(-18,107,96)"/>
+        <rect x="36" y="110" width="14" height="55" rx="3" fill="rgba(255,255,255,0.09)"/>
+      </svg>
+    </div>
+
+    <div class="info-pane">
+      <div>
+        <div class="sec-eyebrow">For the Guest</div>
+        <p class="desc">"A spirit-forward sipper built on our house rye and Wakame-infused vermouth blend, rounded out with a spoon of rich sherry and a few dashes of orange bitters. Stirred, citrus-finished, and built for sipping slow."</p>
+      </div>
+
+      <hr class="divider-h">
+
+      <div>
+        <div class="sec-eyebrow">Flavor Profile</div>
+        <div class="sec-head">What to listen for</div>
+        <div class="pills">
+          <span class="pill p-blue">Rye</span>
+          <span class="pill p-amber">Citrus</span>
+          <span class="pill p-green">Briny</span>
+          <span class="pill p-red">Raisin</span>
+          <span class="pill p-purple">Spiced</span>
+          <span class="pill p-amber">Nutty</span>
+        </div>
+        <p class="sub-note">Great for: Old Fashioned fans · spirit-forward lovers · whiskey drinkers ready to branch out</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILD SECTION -->
+  <div class="build-section">
+    <div class="build-head">
+      <div class="sec-eyebrow" style="margin-bottom:2px;">Build Spec — Single Drink</div>
+      <div style="font-family:'Playfair Display',serif; font-size:14px; font-weight:700; color:#c0374a;">Method: Stir &middot; Double Strain over Ice</div>
+    </div>
+    <div class="build-inner">
+      <table class="build-table">
+        <tr>
+          <td class="meas">2&frac12; oz</td>
+          <td class="ing">3 Pac batch blend</td>
+        </tr>
+        <tr>
+          <td class="meas">1 bar spoon</td>
+          <td class="ing">Sherry (Lustau Pedro Xim&eacute;nez San Emilio)</td>
+        </tr>
+        <tr>
+          <td class="meas">3 dashes</td>
+          <td class="ing">Regan's orange bitters</td>
+        </tr>
+        <tr class="note-row">
+          <td colspan="2">— stir with ice &middot; double strain over a couple cubes —</td>
+        </tr>
+        <tr>
+          <td class="meas" style="font-family:'DM Sans',sans-serif; font-size:9px; color:#b09070; font-weight:400;">garnish</td>
+          <td class="ing">Orange swatch — expressed &amp; rim-rubbed</td>
+        </tr>
+      </table>
+
+      <div style="border-left:1px solid #eee3d4; padding-left:24px;">
+        <div class="bar-notes-head">Notes for the Bar</div>
+        <ul class="bar-notes">
+          <li>One bar spoon of sherry only — this is a rounding note, not a pour, it'll throw the balance if over-poured.</li>
+          <li>Stir, don't shake — this is a spirit-forward, stirred build start to finish.</li>
+          <li>Express orange swatch over the drink, then rub it around the rim like an old fashioned.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAKAME KNOWLEDGE BOX -->
+  <div class="knowledge-section">
+    <div class="knowledge-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M5 20c2-1 3-3 3-5 0-3-2-4-2-7 0-2 1-4 3-5 0 3-1 4-1 6 0 3 2 4 2 7 0 2-1 4-3 5z" fill="rgba(255,255,255,0.85)"/>
+        <path d="M12 21c2-1 3-4 3-6 0-4-3-5-3-9 0-2 1-4 2-6 1 3 0 5 0 7 0 4 3 5 3 9 0 2-1 4-3 6z" fill="rgba(255,255,255,0.6)"/>
+        <path d="M18 19c1.5-1 2-3 2-4 0-2-1.5-3-1.5-5 0-1.5 0.5-3 1.5-4 0 2-0.5 3-0.5 4.5 0 2 1.5 3 1.5 5.5 0 1.5-1 2.5-2 3.5z" fill="rgba(255,255,255,0.45)"/>
+      </svg>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-title">What is Wakame Vermouth? — Staff Knowledge</div>
+      <p class="knowledge-text">Wakame is a sea vegetable used widely in Japanese cooking — most familiar to guests as the seaweed in miso soup or seaweed salad. We infuse it directly into sweet vermouth, which pulls out a savory, briny, almost umami quality that plays beautifully against rye whiskey. It's a subtle background note, not a seafood flavor up front — more depth and salinity than anything overtly "ocean." This is what gives the 3 Pac its distinct, savory edge.</p>
+    </div>
+  </div>
+
+  <!-- SHERRY KNOWLEDGE BOX -->
+  <div class="knowledge-section knowledge-section-sherry">
+    <div class="knowledge-icon knowledge-icon-sherry">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M7 3h10v2.5c0 1.5-1 2.8-2.3 3.5L13 10v6.5l4 2v2h-10v-2l4-2V10l-1.7-1c-1.3-.7-2.3-2-2.3-3.5V3z" fill="rgba(255,255,255,0.85)"/>
+        <rect x="7" y="3" width="10" height="1.6" rx="0.6" fill="rgba(255,255,255,0.6)"/>
+      </svg>
+    </div>
+    <div class="knowledge-body">
+      <div class="knowledge-title knowledge-title-sherry">What is Sherry? — Staff Knowledge</div>
+      <p class="knowledge-text">Sherry is a fortified wine from southern Spain — wine that's had extra spirit added, then aged. Pedro Ximénez (PX) is the darkest, sweetest style: rich, raisined, and syrupy, almost like a wine made from dried grapes (because it is). Here it's used by the bar spoon, not the ounce — just enough to round out the drink with raisin and dried-fruit depth without turning it sweet. Think of it as seasoning the whiskey, not flavoring a separate component.</p>
+    </div>
+  </div>
+
+
+  <!-- PREP SECTION -->
+  <div class="prep-section">
+    <!-- 3 Pac Batch Blend -->
+    <div class="prep-col">
+      <div class="batch-badge">Batch Prep</div>
+      <div class="prep-col-title">3 Pac Batch Blend</div>
+      <table class="prep-ing-table">
+        <tr>
+          <td class="meas">1.5 L</td>
+          <td class="ing">George Dickel Rye Whiskey</td>
+        </tr>
+        <tr>
+          <td class="meas">500 ml</td>
+          <td class="ing">Wakame vermouth (house-infused)</td>
+        </tr>
+        <tr>
+          <td class="meas">500 ml</td>
+          <td class="ing">Sweet vermouth</td>
+        </tr>
+      </table>
+      <div class="steps-eyebrow">Steps</div>
+      <ol class="steps-list">
+        <li>Combine all ingredients in a container and stir until fully incorporated.</li>
+        <li>Bottle, label with name and date, and store refrigerated.</li>
+      </ol>
+      <p class="batch-yields">Yields approx. 2500 ml &middot; 2&frac12; oz per serve</p>
+    </div>
+
+    <!-- Wakame Vermouth Infusion -->
+    <div class="prep-col">
+      <div class="prep-col-title">Wakame Vermouth Infusion</div>
+      <table class="prep-ing-table">
+        <tr>
+          <td class="meas">750 ml</td>
+          <td class="ing">Sweet vermouth (1 bottle)</td>
+        </tr>
+        <tr>
+          <td class="meas">1 oz</td>
+          <td class="ing">Dry wakame, by weight (bar scale)</td>
+        </tr>
+      </table>
+      <div class="steps-eyebrow">Steps</div>
+      <ol class="steps-list">
+        <li>Weigh 1 oz dry wakame on the bar scale per 750ml bottle of sweet vermouth.</li>
+        <li>Combine vermouth and dry wakame in a container.</li>
+        <li>Set a timer and let infuse for <strong>exactly 1 hour</strong> — do not eyeball this one.</li>
+        <li>Strain with a regular strainer only — a fine strain pulls out the flavor we just built.</li>
+        <li>Return liquid to the original vermouth bottle. Label with name and date.</li>
+      </ol>
+      <div class="timer-callout">
+        <svg class="timer-icon" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="13" r="8" stroke="#c0374a" stroke-width="1.8"/>
+          <path d="M12 9v4l3 2" stroke="#c0374a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 2h6" stroke="#c0374a" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="timer-text"><strong>Exactly 1 hour, timed.</strong> Under-infusing skips the flavor; over-infusing turns vegetal.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR SECTION -->
+  <div class="qr-section">
+    <div class="qr-sq">
+      <svg width="38" height="38" viewBox="0 0 52 52" fill="none">
+        <rect x="3" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="3" width="19" height="19" rx="2" fill="white"/>
+        <rect x="34" y="7" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="3" y="30" width="19" height="19" rx="2" fill="white"/>
+        <rect x="7" y="34" width="11" height="11" rx="1" fill="#1a1a1a"/>
+        <rect x="30" y="30" width="6" height="6" fill="white"/>
+        <rect x="40" y="30" width="6" height="6" fill="white"/>
+        <rect x="30" y="40" width="6" height="6" fill="white"/>
+        <rect x="44" y="44" width="8" height="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="qr-copy">
+      <strong>Prep Video — Watch Before Your First Build</strong>
+      See the drink made, the Wakame vermouth process, and the batch blend. Replace this QR with your actual video link before printing.
+    </div>
+  </div>
+
+  <div class="bottom-accent"></div>
+  <div class="bottom-bar"></div>
+  <div class="digital-footer">EEM Thai BBQ &nbsp;&middot;&nbsp; Portland, Oregon &nbsp;&middot;&nbsp; 3808 N Williams Ave</div>
+</div>
+</body>
+</html>
